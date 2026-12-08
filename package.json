@@ -1,0 +1,47 @@
+{
+  "name": "push-doctor-monorepo",
+  "private": true,
+  "description": "Monorepo for react-native-push-doctor, android-oem-settings and react-native-push-doctor-miui",
+  "workspaces": [
+    "packages/android-oem-settings",
+    "packages/react-native-push-doctor",
+    "packages/react-native-push-doctor-miui",
+    "example"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint \"packages/*/src/**/*.{js,ts,tsx}\" \"packages/*/plugin/**/*.{js,ts}\" \"example/src/**/*.{ts,tsx}\" \"example/App.tsx\"",
+    "test": "npm run test --workspaces --if-present",
+    "validate:dataset": "npm run validate --workspace android-oem-settings"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^2.1.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
+    "@react-native/eslint-config": "0.88.2",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-ft-flow": "^3.0.11",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^29.7.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/preset-typescript": "^7.27.0",
+    "babel-jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  }
+}

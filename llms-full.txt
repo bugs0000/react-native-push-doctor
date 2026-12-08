@@ -1,0 +1,1826 @@
+# react-native-push-doctor (monorepo)
+
+> Find out why push notifications do not arrive on a React Native user's phone (Android OEM battery killers on Xiaomi/HyperOS, Samsung, OPPO, vivo, Huawei, Honor, OnePlus; blocked channels; POST_NOTIFICATIONS; FCM high priority downgraded; iOS Focus, Scheduled Summary, provisional) and fix it in one tap. TurboModule + Expo config plugin + drop-in UI + Google Play policy lint CLI.
+
+This file is the "full" variant from https://llmstxt.org: every listed document, concatenated, with absolute links.
+Source: https://github.com/farisbasha/react-native-push-doctor
+
+
+---
+
+<!-- file: README.md -->
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/.github/assets/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/.github/assets/logo-light.svg" alt="react-native-push-doctor logo: a notification bell inside a segmented health ring" width="112">
+</picture>
+
+# react-native-push-doctor
+
+**Find out why push notifications don't arrive on a user's phone, then fix it in one tap.**<br>
+Android OEM battery killers (Xiaomi / HyperOS, Samsung, OPPO, vivo, Huawei, Honor, OnePlus, realme), blocked channels,
+FCM priority downgrades and iOS settings, plus a Google Play policy lint for CI.
+
+[![npm version](https://img.shields.io/npm/v/react-native-push-doctor?style=flat-square&color=3049D1)](https://www.npmjs.com/package/react-native-push-doctor)
+[![npm downloads](https://img.shields.io/npm/dm/react-native-push-doctor?style=flat-square)](https://www.npmjs.com/package/react-native-push-doctor)
+[![license MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/farisbasha/react-native-push-doctor/blob/main/LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-push-doctor/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-push-doctor/actions/workflows/ci.yml)
+[![New Architecture](https://img.shields.io/badge/New%20Architecture-TurboModule-6E56CF?style=flat-square)](https://reactnative.dev/architecture/landing-page)
+[![Expo](https://img.shields.io/badge/Expo-config%20plugin-000020?style=flat-square&logo=expo)](#expo)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-3ddc84?style=flat-square)](#what-it-checks)
+
+<img src="https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/overview-rn.png" alt="The notification health screen three times: Android in light theme listing problems ranked by impact, iOS in dark theme with Time Sensitive and Scheduled Summary problems, and a real screenshot from a Samsung Galaxy A22 on Android 13 showing three settings to fix" width="100%">
+
+</div>
+
+You send a push from FCM or APNs and the server says `success`, but the phone shows nothing. On Android the
+usual cause is a setting the user never knowingly changed: the maker's autostart switch, a "Restricted" battery
+mode, a muted channel, a "sleeping apps" list. On iOS it is Focus, Scheduled Summary or a provisional
+authorization. `react-native-push-doctor` reads every one of these settings **on the device**, ranks them by how
+likely they are to drop **your** kind of push (chat, calling, alarm, delivery, reminders, marketing), and opens
+the exact settings screen to fix each one, with fallbacks when that screen does not exist on the user's ROM.
+
+- **`diagnose()`** returns a typed, ranked report. Every item has a status, a severity, a confidence and the
+  Android or Apple API it was read from. A setting that cannot be read is `unknown`, never a guessed `ok`.
+- **`fix(item)`** opens the right screen (maker screen first, then stock Android, then App info), reports
+  which one actually opened, and checks again when the user comes back.
+- **FCM priority-downgrade detector**: tells you when FCM delivered your high-priority messages as normal
+  priority, which is how chat and delivery pushes end up minutes late.
+- **Drop-in "notification health" screen** (`react-native-push-doctor/ui`), themeable, translatable,
+  accessible. The logic also works headless (`useDiagnosis()`).
+- **Open OEM dataset**: maker screens come from [`android-oem-settings`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/android-oem-settings)
+  (29 makers, 196 candidate screens, 390 source citations, CC BY 4.0), not from hard-coded `switch` statements.
+- **Play-policy safe by default**: the library adds no restricted permission. `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`,
+  `USE_FULL_SCREEN_INTENT`, `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` are each one config flag away, with a build warning.
+- **CLI doctor**: `npx react-native-push-doctor` lints your project and push payloads for Google Play policy and
+  push setup problems, says which library added each risky permission, and outputs text, JSON, SARIF or GitHub annotations.
+
+**Support:** React Native 0.76+ with the New Architecture (TurboModule, bridgeless), Expo SDK 52+ (development
+build or prebuild, not Expo Go), Android 7+ (API 24), iOS: React Native's minimum (15.1 on 0.76). The CLI needs Node 18+.
+
+## Contents
+
+- [30-second quick start](#30-second-quick-start)
+- [How it compares](#how-it-compares-to-the-alternatives)
+- [Problems it solves](#problems-it-solves)
+- [Install](#install) ([Expo](#expo), [bare React Native](#bare-react-native))
+- [Usage](#usage)
+- [What it checks](#what-it-checks) · [Tested on a real device](#tested-on-a-real-device)
+- [API reference](#api-reference)
+- [Config plugin options](#config-plugin-options)
+- [Notification health screen (UI)](#notification-health-screen-react-native-push-doctorui)
+- [CLI doctor](#cli-doctor-npx-react-native-push-doctor)
+- [Google Play policy](#google-play-policy)
+- [What this cannot do](#what-this-cannot-do)
+- [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Migration guides](#migration-guides)
+- [Packages in this repo](#packages-in-this-repo) · [For AI agents](#for-ai-agents) · [Contributing](#contributing)
+
+## 30-second quick start
+
+```sh
+npx expo install react-native-push-doctor      # Expo (then rebuild your dev client)
+npm install react-native-push-doctor           # bare React Native (then: cd ios && pod install)
+```
+
+```tsx
+import { NotificationHealthScreen } from 'react-native-push-doctor/ui';
+
+export function NotificationSettings() {
+  return <NotificationHealthScreen appName="Chat" profile="chat" channels={['messages']} />;
+}
+```
+
+Or headless:
+
+```ts
+import { diagnose, fix } from 'react-native-push-doctor';
+
+const report = await diagnose({ profile: 'chat', channels: ['messages'] });
+const worst = report.items.find((i) => i.status === 'problem');
+if (worst) {
+  const result = await fix(worst); // opens the right screen, re-checks when the user returns
+  console.log(result.opened?.kind, result.stateChanged); // 'oem' | 'aosp' | 'generic' ..., true | false | 'unknown'
+}
+```
+
+Before you ship, in CI:
+
+```sh
+npx react-native-push-doctor --profile chat --sarif -o push-doctor.sarif
+```
+
+## How it compares to the alternatives
+
+Compared with the battery / OEM-settings APIs React Native developers use today. Facts are from each project's
+source code and issue tracker as of **7 Dec 2026** (versions in the header). "—" means the API does not offer it; "Not assessed" means we did not check it.
+
+| | **react-native-push-doctor** 0.1 | [react-native-notify-kit](https://github.com/marcocrupi/react-native-notify-kit) 10.10.3 (Notifee successor) battery APIs | [react-native-battery-optimization-check](https://github.com/losthakkun/react-native-battery-optimization-check) | [react-native-background-guardian](https://github.com/ivangonzalezg/react-native-background-guardian) 1.3.1 | [AutoStarter](https://github.com/judemanutd/AutoStarter) (Android, Kotlin) |
+|---|---|---|---|---|---|
+| Purpose | Diagnose + fix push delivery | Notification display library; battery helpers are one part | Battery optimization check | Wake locks + battery helpers | Open the autostart screen |
+| Battery state model | Unrestricted / Optimized / Restricted (`isIgnoringBatteryOptimizations` + `isBackgroundRestricted`) | Boolean `isBatteryOptimizationEnabled()` (see Notifee [#1061](https://github.com/invertase/notifee/issues/1061), `isBatteryOptimizationEnabled` reports true on Android 14+ devices that allow background usage) | Boolean | Boolean | — |
+| Maker screens | Data: 29 makers, ordered candidates per purpose (autostart, battery, background activity, app launch, sleeping apps…), every candidate sourced | Hard-coded brand `switch` (12 brands) | — | Hard-coded manufacturer table (12) | Hard-coded brand table (10); last commit 2021-07 |
+| ROM detection (HyperOS vs MIUI, ColorOS vs realme UI, MagicOS vs EMUI…) | Yes, from system properties | Brand only | — | Manufacturer only | Brand only |
+| Tells you which screen actually opened | Yes: `opened.kind` = `oem` / `aosp` / `generic`, plus every attempt | `Promise<void>` | `void` | Resolves `true` even when only the generic fallback opened | Returns `Boolean`; rethrows `SecurityException` (AutoStarter [#84](https://github.com/judemanutd/AutoStarter/issues/84), Huawei `USE_COMPONENT` guard) |
+| Re-checks after the user returns | Yes (`stateChanged`) | — | — | — | — |
+| Unreadable settings (autostart, sleeping apps) | `unknown` + user attestation, never a fake boolean | `getPowerManagerInfo().activity` names the first candidate even when it does not exist on the device | — | — | — |
+| Channels, POST_NOTIFICATIONS, DnD, exact alarms, full-screen intent, standby bucket, Data Saver, hibernation, kill history | All in one ranked report | Primitives for channels, alarms, full-screen intent | — | Doze / power-save booleans | — |
+| iOS (authorization, Time Sensitive, Focus, Scheduled Summary, Low Power, Background App Refresh) | Yes, same report shape | Not assessed | — | — | — |
+| FCM high-priority downgrade detector | Yes | — | — | — | — |
+| Adds `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` to your manifest | No (opt-in flag) | Not assessed | Not assessed | **Yes**, always | Not assessed |
+| Play-policy lint CLI (JSON / SARIF) | Yes | — | — | — | — |
+| Licence | MIT (dataset CC BY 4.0) | Apache-2.0 | MIT | MIT | MIT |
+
+react-native-notify-kit is a full notification library (display, triggers, FCM mode). push-doctor does not
+display notifications; use it **next to** notify-kit, Notifee, expo-notifications or React Native Firebase.
+
+## Problems it solves
+
+### React Native notifications not received on Xiaomi / Samsung / OPPO / vivo
+
+Also: Redmi, POCO, HyperOS, MIUI, realme, OnePlus, iQOO, Huawei, Honor, Tecno, Infinix. Symptoms:
+"notifications only arrive when I open the app", "FCM not received when the app is killed / closed / swiped
+away", "notifications stop after a reboot".
+
+These makers add their own background limits on top of Android's Doze: autostart switches (MIUI / HyperOS
+Security app, ColorOS startup manager, vivo background power, EMUI / MagicOS app launch), Samsung
+"Sleeping apps" and "Deep sleeping apps", and per-app battery savers. None of them has a public read API.
+push-doctor reports them as `oem.autostart`, `oem.background-activity`, `oem.app-launch`, `oem.sleeping-apps`
+and `oem.battery`, ranks them by the maker's aggressiveness, and `fix()` opens the maker's screen for that ROM
+version. For a real MIUI / HyperOS autostart read, add the opt-in
+[`react-native-push-doctor-miui`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor-miui) probe.
+
+### FCM high priority message downgraded to normal priority
+
+FCM lowers high-priority messages to normal when the app does not show a notification for them
+(`RemoteMessage.getOriginalPriority() != getPriority()`). Normal-priority messages wait for Doze maintenance
+windows. Record each message and `diagnose()` reports `fcm.priority.downgraded` with the ratio:
+
+```ts
+import messaging from '@react-native-firebase/messaging';
+import { recordRemoteMessage } from 'react-native-push-doctor';
+
+messaging().onMessage(recordRemoteMessage);
+messaging().setBackgroundMessageHandler(async (m) => { recordRemoteMessage(m); });
+```
+
+### "isIgnoringBatteryOptimizations returns false" / battery optimization: Unrestricted vs Optimized vs Restricted
+
+Android 12+ has three per-app battery modes. `isIgnoringBatteryOptimizations()` is `true` only for
+**Unrestricted**, so a boolean cannot tell "Optimized" (usually fine) from "Restricted" (jobs and alarms do not
+run, foreground services cannot start). push-doctor reports `android.battery.restricted` and
+`android.battery.optimized` separately and opens the per-app battery page (`VIEW_ADVANCED_POWER_USAGE_DETAIL`),
+not the global list.
+
+### Android 13 POST_NOTIFICATIONS permission denied / notifications blocked
+
+`android.notifications.permission-denied` (runtime permission), `android.notifications.blocked` (app switch),
+`android.notifications.paused` (Digital Wellbeing "Pause app"). `fix()` shows the permission dialog when Android
+still allows it, otherwise opens the app's notification settings.
+
+### Notification channel blocked / importance NONE / channel does not exist
+
+Pass your channel ids: `diagnose({ channels: ['messages', { id: 'calls', role: 'alerts' }] })`. You get
+`android.channel.missing`, `android.channel.blocked`, `android.channel.low-importance` (an "alerts" channel
+below `IMPORTANCE_HIGH` never shows heads-up) and `android.channel-group.blocked`, each with the channel id as
+`subject`, and `fix()` opens that channel's settings.
+
+### App in the RESTRICTED / RARE standby bucket, Data Saver, "pause app activity if unused"
+
+`android.standby.bucket` (`UsageStatsManager.getAppStandbyBucket()`), `android.data-saver.restricted`,
+`android.hibernation.eligible`, `android.battery.saver-on`, and `android.process.killed`
+(`ApplicationExitInfo` history: OEM kills, user force-stops and freezer kills in the last 7 days).
+
+### iOS notifications not showing: denied, provisional, Focus, Scheduled Summary, Low Power Mode
+
+`ios.notifications.denied`, `ios.notifications.provisional` (quiet delivery), `ios.scheduled-summary.enabled`,
+`ios.focus.active`, `ios.time-sensitive.disabled`, `ios.low-power-mode.on`, `ios.background-refresh.disabled`
+(silent pushes), `apns.registration.missing`, and the per-style switches (alerts, sound, badge, lock screen,
+Notification Center).
+
+### Google Play rejected USE_FULL_SCREEN_INTENT / USE_EXACT_ALARM / REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+
+Run the CLI. It tells you **which library** merged the permission into your manifest (for example a
+notification or timer library) and prints the `tools:node="remove"` line that drops it. See
+[CLI doctor](#cli-doctor-npx-react-native-push-doctor).
+
+### Exact errors this package handles
+
+| Error or symptom | Where it comes from | What push-doctor does |
+|---|---|---|
+| `android.content.ActivityNotFoundException: Unable to find explicit activity class {com.miui.securitycenter/...}` | An OEM screen that does not exist on this ROM version | Catches it, records the attempt, tries the next candidate, ends at App info |
+| `java.lang.SecurityException: Permission Denial: starting Intent ...` (AutoStarter #84, Huawei `USE_COMPONENT`) | A screen that resolves but is guarded | Same: caught, recorded as `security-exception`, next candidate |
+| `getPowerManagerInfo().activity` is `null` (Notifee [#780](https://github.com/invertase/notifee/issues/780)) | Likely a missing `<queries>` entry on apps targeting Android 11+ (the issue does not state the Android version) | The library manifest declares `<queries>` generated from the dataset's real package names; resolving is a hint, never a gate |
+| Wrong Samsung settings page (AutoStarter [#86](https://github.com/judemanutd/AutoStarter/issues/86)) | "Sleeping apps" opened instead of "Never sleeping apps" | Every dataset candidate has a `purpose` and an `opensFor`; a device run that lands on the wrong page is recorded in `verified[]` with `result: wrong-page` (the dataset ships with no records yet) |
+| `MissingForegroundServiceTypeException`, `no valid "aps-environment" entitlement string found for application` | Project setup | CLI rules `manifest.fgs-type-missing`, `plist.aps-environment-missing` |
+
+## Install
+
+```sh
+npm install react-native-push-doctor
+# optional, for the drop-in screen's ring and icons:
+npm install react-native-svg
+```
+
+### Expo
+
+```sh
+npx expo install react-native-push-doctor
+```
+
+```json
+{ "expo": { "plugins": ["react-native-push-doctor"] } }
+```
+
+Then rebuild the development build (`npx expo prebuild` or EAS Build). In **Expo Go** the native module is not
+present: `diagnose()` returns a single `device.info` item that says so, and the UI shows "Couldn't check this
+phone". Plugin options are in [Config plugin options](#config-plugin-options).
+
+### Bare React Native
+
+Autolinking does the rest. Run `cd ios && pod install` and rebuild. The New Architecture must be on (default
+since React Native 0.76). For the restricted options, see the [bare equivalents](#bare-react-native-equivalents).
+
+## Usage
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/.github/assets/how-it-works-dark.svg">
+  <img src="https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/.github/assets/how-it-works-light.svg" alt="How it works: 1. diagnose() reads every notification setting on the device. 2. Ranked issues, sorted by how likely each one drops your push. 3. fix(item) opens the exact settings screen, with fallbacks. 4. Check again: reads the setting again when the user returns." width="640">
+</picture>
+</p>
+
+### Diagnose and fix
+
+```ts
+import { diagnose, fix, attest } from 'react-native-push-doctor';
+
+const report = await diagnose({
+  profile: 'delivery-orders',
+  channels: ['orders', { id: 'promotions', role: 'default' }],
+});
+
+report.score;            // 0..100 (100 = nothing found)
+report.device.romName;   // "HyperOS"
+report.counts;           // { problem: 3, unknown: 2, ok: 14, not_applicable: 6 }
+
+for (const item of report.items) {
+  // items are sorted: problems first, then severity, then confidence
+  console.log(item.id, item.status, item.severity, item.confidence, item.source.api);
+}
+
+const autostart = report.items.find((i) => i.id === 'oem.autostart');
+if (autostart) {
+  await fix(autostart);          // opens the autostart screen for this ROM
+  await attest(autostart, true); // the user says "I turned it on" (status stays 'unknown', no score penalty)
+}
+```
+
+### React hook
+
+```tsx
+import { useDiagnosis } from 'react-native-push-doctor';
+
+function NotificationHealth() {
+  const { report, loading, error, fix, fixing, attest, refresh } = useDiagnosis({ profile: 'chat' });
+  if (loading || !report) return <Spinner />;
+  return report.items
+    .filter((i) => i.status === 'problem' || i.status === 'unknown')
+    .map((i) => (
+      <Row key={i.id + (i.subject ?? '')} title={i.title} busy={fixing === i.id} onPress={() => fix(i)} />
+    ));
+}
+```
+
+The hook re-runs when the app returns to the foreground (`refreshOnForeground`, default `true`).
+
+### Drop-in screen
+
+```tsx
+import { NotificationHealthScreen } from 'react-native-push-doctor/ui';
+
+<NotificationHealthScreen appName="Ring" profile="calling" channels={['calls']} />;
+```
+
+See [Notification health screen](#notification-health-screen-react-native-push-doctorui) for every prop.
+
+### Add-on and custom probes
+
+```ts
+import { diagnose, registerProbe } from 'react-native-push-doctor';
+import { miuiProbe } from 'react-native-push-doctor-miui';
+
+await diagnose({ probes: [miuiProbe()] });
+
+// Your own check, ranked and sorted like the built-in ones:
+registerProbe({
+  id: 'custom.server-token',
+  platforms: ['android', 'ios'],
+  async run() {
+    const ok = await myServerHasToken();
+    return [{
+      id: 'custom.server-token', title: 'Server has no push token', detail: '...',
+      status: ok ? 'ok' : 'problem', severity: 'high', baseSeverity: 'high', confidence: 'certain',
+      source: { api: 'GET /me/push-token', url: 'https://example.com/docs', kind: 'probe' },
+      evidence: {}, platform: 'android',
+    }];
+  },
+});
+```
+
+### Expo notifications and FCM
+
+```ts
+// expo-notifications
+import * as Notifications from 'expo-notifications';
+import { recordExpoNotification } from 'react-native-push-doctor';
+Notifications.addNotificationReceivedListener(recordExpoNotification);
+```
+
+If you own a `FirebaseMessagingService`, call `PushDoctorFcm.record(this, message)` from Kotlin
+(`com.pushdoctor.PushDoctorFcm`). Otherwise set `fcmPriorityReceiver: true` in the plugin to add a passive
+receiver that only records priorities.
+
+### Testing
+
+```ts
+jest.mock('react-native-push-doctor', () => require('react-native-push-doctor/mock'));
+```
+
+## What it checks
+
+Every item has `status` (`problem` | `ok` | `unknown` | `not_applicable`), `severity` (`critical` … `info`,
+re-ranked by your profile), `confidence` (`certain` | `likely` | `heuristic`) and `source` (the API and its
+documentation URL).
+
+| Area | Item ids |
+| --- | --- |
+| Android permission and app switch | `android.notifications.permission-denied`, `android.notifications.blocked`, `android.notifications.paused` |
+| Channels | `android.channel.missing`, `android.channel.blocked`, `android.channel.low-importance`, `android.channel-group.blocked` |
+| Battery and background | `android.battery.restricted`, `android.battery.optimized`, `android.battery.saver-on`, `android.standby.bucket`, `android.hibernation.eligible`, `android.data-saver.restricted` |
+| Process deaths and reboots | `android.process.killed`, `android.boot.autostart-blocked` (opt-in `bootReceiver` heuristic) |
+| Special access | `android.exact-alarm.denied`, `android.fsi.denied`, `android.dnd.active` |
+| Transport | `android.gms.unavailable`, `fcm.token.missing`, `fcm.priority.downgraded` |
+| OEM (dataset) | `oem.autostart`, `oem.background-activity`, `oem.app-launch`, `oem.sleeping-apps`, `oem.battery`, `oem.miui.optimization-off`, `oem.sony.stamina` |
+| iOS | `ios.notifications.denied`, `ios.notifications.not-determined`, `ios.notifications.provisional`, `ios.alerts.disabled`, `ios.alert-style.none`, `ios.sound.disabled`, `ios.badge.disabled`, `ios.lockscreen.disabled`, `ios.notification-center.disabled`, `ios.time-sensitive.disabled`, `ios.critical-alerts.disabled`, `ios.scheduled-summary.enabled`, `ios.background-refresh.disabled`, `ios.low-power-mode.on`, `ios.focus.active`, `apns.registration.missing` |
+| Device | `device.info` |
+| Add-ons | `probe.*` (e.g. `probe.miui.autostart`), `custom.*` (yours) |
+
+Ids are stable. `RUNTIME_ITEM_IDS` exports the list.
+
+### Profiles
+
+A profile shifts severities for what your app does. For example `calling` raises `android.fsi.denied` by two
+levels and every `oem.*` item by one; `marketing` lowers battery and OEM items. The full table is
+`PROFILE_WEIGHTS`.
+
+| Profile | Raises | Lowers |
+|---|---|---|
+| `chat` | FCM downgrade, low-importance channel | exact alarms |
+| `calling` | full-screen intent (+2), DnD, battery, standby bucket, OEM, FCM downgrade, channel importance, iOS Time Sensitive, Focus, iOS alert style | exact alarms |
+| `alarm` | exact alarms, full-screen intent (+2), DnD, battery, OEM, boot heuristic, iOS Critical Alerts (+2), Time Sensitive, Focus | FCM downgrade |
+| `delivery-orders` | channel importance, battery, OEM, FCM downgrade, iOS Time Sensitive, Scheduled Summary, iOS alert style | exact alarms |
+| `reminders` | iOS Scheduled Summary, Time Sensitive, boot heuristic | FCM downgrade |
+| `marketing` | — | battery, standby bucket, OEM, full-screen intent, exact alarms, FCM downgrade, DnD, iOS Time Sensitive, Scheduled Summary, Focus, process kills |
+
+Custom: `diagnose({ profile: { base: 'chat', name: 'my-app', weights: { 'oem.*': 1, 'android.dnd.active': -1 } } })`.
+Shifts are in severity levels (positive raises, negative lowers) and the result stays between `critical` and `info`; exact ids beat prefixes, longer prefixes beat shorter ones.
+
+## Tested on a real device
+
+Every `diagnose()` and `fix()` flow below was run on a **Samsung Galaxy A22 (SM-A226B), Android 13, One UI 5.1**,
+with a debug build of the example app. Each phone state was set with `adb`, then checked against the report.
+The full log is in [DEVICE-RESULTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/DEVICE-RESULTS.md).
+
+| Area | What was run | Result |
+|---|---|---|
+| `diagnose()` | Fresh install, permission granted and denied, battery Restricted / Optimized / Unrestricted, standby buckets `rare` and `restricted`, hibernation, low-importance and missing channels, process-kill history, exact alarms, full-screen intent (not applicable below API 34), Data Saver | 12 of 13 pass; the Data Saver check found a bug (below), fixed and re-checked |
+| `fix()` | Battery page and the system battery dialog, Samsung sleeping apps and battery screens, autostart fallback to App info, unused-app restrictions, the permission dialog (allow, deny, deny twice) and fix-all across 6 items | Pass, 10 of 10 |
+| MIUI add-on on a non-Xiaomi phone | Returns `not_xiaomi`, adds no items, no hidden-API log lines | Pass |
+| `android-oem-settings` screens | 32 Samsung and AOSP candidates tried with `verify-on-device.mjs`, each result reviewed by hand | 21 opened the right page |
+
+What the run also found:
+
+- **A bug, now fixed.** The Data Saver check returned `unknown` because `getRestrictBackgroundStatus()` needs
+  `ACCESS_NETWORK_STATE`. The library now declares that normal permission, and the check was re-run on the next build.
+- **Samsung's Settings back stack.** Some Samsung Settings pages open in the Settings app's own task, so BACK can
+  land on an earlier Settings page instead of your app. `fix()` still resolves and re-checks when the user
+  switches back.
+- **Not every candidate opens.** The China-ROM and legacy Samsung paths are missing on this global ROM,
+  `aosp.dnd.policy-access-detail` opens the general Do Not Disturb page, and the channel page cannot be launched
+  from a shell (the in-app `fix()` opens it).
+
+This is one phone. Other makers, other Android versions and iOS have not been run on a device yet. If you run
+the example app on another phone, a [device report](https://github.com/farisbasha/react-native-push-doctor/issues/new)
+is very welcome.
+
+## API reference
+
+All functions are exported from `react-native-push-doctor`. Types are in the same entry (and in
+`react-native-push-doctor/contract` without React Native imports).
+
+### Functions
+
+| Function | Returns | What it does |
+|---|---|---|
+| `diagnose(options?)` | `Promise<DiagnosisReport>` | Runs every check. Never throws for device state: unreadable values become `unknown`. |
+| `fix(itemOrId, options?)` | `Promise<FixResult>` | Runs `item.fix`: permission dialog, or settings screens in order (maker → stock Android → App info), catching `ActivityNotFoundException` / `SecurityException`. Waits for the user to return, then re-checks. Accepts an item, `"id"` or `"id#subject"`. |
+| `openSettings(purpose \| purpose[], { channelId? })` | `Promise<{ opened, attempts }>` | Opens the best screen for a purpose (`autostart`, `battery`, `battery-optimization`, `battery-usage-detail`, `background-activity`, `app-launch`, `sleeping-apps`, `notifications`, `channel-notifications`, `exact-alarm`, `full-screen-intent`, `app-details`, …). iOS: `notifications` opens the app's notification settings, anything else the app's settings. |
+| `useDiagnosis(options?)` | `UseDiagnosisResult` | React hook: `report`, `loading`, `error`, `refresh()`, `fix()`, `fixing`, `lastFix`, `attest()`. |
+| `requestNotificationPermission({ ios? })` | `Promise<'granted' \| 'denied' \| 'blocked' \| 'unavailable'>` | Shows the notification permission dialog (Android 13+ `POST_NOTIFICATIONS`, iOS authorization) when the system still allows it. `ios` is a list of authorization options (default alert, sound, badge). |
+| `attest(itemOrId, value)` | `Promise<void>` | Stores the user's answer for an item that cannot be read. Status stays `unknown`; attested-`true` items carry no score penalty. |
+| `clearAttestations()` | `Promise<void>` | Forget all answers. |
+| `getLastReport()` | `DiagnosisReport \| null` | The last report from this JS runtime. |
+| `registerProbe(probe)` | `() => void` (unregister) | Add a probe to every `diagnose()` call. `getRegisteredProbes()` lists them. |
+| `recordRemoteMessage(message)` | `boolean` | Feed a React Native Firebase `RemoteMessage` to the FCM downgrade detector (Android only; keeps the last 50). Returns `true` when it was recorded, `false` when it was ignored (iOS, native module missing, or no `priority` / `originalPriority`). |
+| `recordExpoNotification(notification)` | `boolean` | Same for `expo-notifications`. |
+| `clearPriorityHistory()` | `Promise<void>` | Clear the FCM priority history. |
+| `configureDatasetRefresh(options \| null)` | `void` | Turn the signed remote dataset refresh on (or off with `null`). **Off by default.** |
+| `refreshDataset(force?)` | `Promise<DatasetRefreshResult>` | Fetch, verify (ed25519) and cache a newer dataset. Never throws. |
+| `getDataset()` / `getBundledDataset()` | `OemDataset` | The dataset in use / the one shipped in the package. |
+| `configureTelemetry(options \| null)` | `void` | Opt-in anonymous fix-outcome events to **your** endpoint or callback. No default endpoint exists. |
+| `flushTelemetry()` | `Promise<number>` | Send queued events now; returns how many. |
+| `PROFILE_WEIGHTS`, `BASE_SEVERITY`, `rankItem`, `resolveWeights`, `weightFor`, `shiftSeverity`, `compareItems`, `scoreItems` | | The ranking model, for your own UIs and tests. |
+| `RUNTIME_ITEM_IDS`, `PROFILES`, `SEVERITIES`, `STATUSES`, `CONFIDENCES`, `itemKey(item)` | | Constants and helpers. |
+| `PushDoctorError` | class | `code` + `message` for programmer errors (for example, the native module missing in `fix()`). |
+| `LIBRARY_VERSION` | `string` | Package version. |
+
+### `DiagnoseOptions`
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `profile` | `'chat' \| 'calling' \| 'alarm' \| 'delivery-orders' \| 'reminders' \| 'marketing' \| CustomProfile` | none (base severities) | Re-ranks severities for your app type |
+| `channels` | `(string \| { id, role?: 'alerts' \| 'default' \| 'silent' })[]` | `[]` | Channels to audit (Android 8+). `alerts` channels must be `IMPORTANCE_HIGH` or more |
+| `include` / `exclude` | `string[]` | all | Item ids, exact or `'prefix.*'` (e.g. `'oem.*'`) |
+| `usesExactAlarms` | `boolean` | auto: `true` when `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` is declared | Turns `android.exact-alarm.denied` on or off |
+| `usesFullScreenIntent` | `boolean` | auto: `true` when `USE_FULL_SCREEN_INTENT` is declared | Turns `android.fsi.denied` on or off |
+| `usesSilentPush` | `boolean` | `false` | iOS: Background App Refresh and Low Power Mode matter for `content-available` pushes |
+| `checkFcmToken` | `boolean` | `true` | Read the FCM token when Firebase Messaging is linked |
+| `timeoutMs` | `number` | `3000` | Per-probe timeout; a timed-out probe gives `unknown` |
+| `probes` | `DiagnosisProbe[]` | `[]` | Add-on probes for this call (plus the registered ones) |
+| `dataset` | `OemDataset` | bundled or refreshed | Use your own dataset |
+| `includeHealthy` | `boolean` | `true` | Include `ok` and `not_applicable` items |
+
+`useDiagnosis(options)` takes the same options plus `auto` (run on mount, default `true`) and
+`refreshOnForeground` (default `true`).
+
+### `FixOptions`
+
+| Option | Default | What it does |
+|---|---|---|
+| `recheck` | `true` | Wait for the app to return to the foreground, then re-check the item |
+| `recheckTimeoutMs` | `120000` | Stop waiting after this long (`stateChanged` becomes `'unknown'`) |
+| `channelId` | the item's `subject` | Channel for channel fixes |
+| `iosPermissionOptions` | alert, sound, badge | iOS: authorization options for a `request-permission` fix (`alert`, `sound`, `badge`, `carPlay`, `provisional`, `criticalAlert`, `providesAppNotificationSettings`) |
+
+### Result types (short)
+
+```ts
+interface DiagnosisReport {
+  schemaVersion: 1;
+  items: DiagnosisItem[];          // problems first, then severity, confidence, id
+  score: number;                   // 0..100
+  profile: string | null;
+  device: { platform; manufacturer; brand; model; rom; romName; romVersion; sdkInt; osVersion; region?;
+            makerKey; makerName; aggressiveness };
+  datasetVersion: string; datasetSource: 'bundled' | 'remote' | 'custom';
+  generatedAt: string; libraryVersion: string; durationMs: number;
+  counts: Record<'ok' | 'problem' | 'unknown' | 'not_applicable', number>;
+}
+
+interface DiagnosisItem {
+  id: string; subject?: string; title: string; detail: string;
+  severity: Severity; baseSeverity: Severity; status: Status; confidence: Confidence;
+  source: { api: string; url: string; kind?: 'api' | 'heuristic' | 'userAttested' | 'probe' | 'dataset' };
+  evidence: Record<string, unknown>;          // raw values: sdkInt, importance, bucket...
+  platform: 'android' | 'ios';
+  category?: 'notifications' | 'power' | 'oem' | 'transport' | 'special-access' | 'device';
+  fix?: { kind: 'open-settings' | 'request-permission' | 'request-restricted' | 'manual'; purpose?; label: string;
+          candidates?: string[]; permission?; channelId?; requires?; manualSteps?: string[]; url?;
+          available?: boolean; unavailableReason?: 'restricted-flag-off' | 'no-screen' | 'platform' | 'native-unavailable' };
+  attested?: { value: boolean; at: string };
+}
+
+interface FixResult {
+  itemId: string; subject?: string;
+  opened: { candidateId: string; kind: 'oem' | 'aosp' | 'generic' | 'permission-dialog' | 'ios-settings'; purpose? } | null;
+  attempts: { candidateId: string; outcome: 'opened' | 'not-found' | 'security-exception' | 'error' | 'skipped'; error? }[];
+  stateChanged: boolean | 'unknown';
+  before: DiagnosisItem; after?: DiagnosisItem; durationMs: number;
+}
+```
+
+The full, frozen contract with comments is
+[`packages/react-native-push-doctor/src/contract.ts`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/src/contract.ts)
+(change log: [CONTRACT.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRACT.md)).
+
+### Signed dataset refresh (opt-in)
+
+```ts
+import { configureDatasetRefresh, refreshDataset } from 'react-native-push-doctor';
+
+configureDatasetRefresh({ url: 'https://your-cdn.example/android-oem-settings.signed.json' });
+const r = await refreshDataset(); // 'updated' | 'not-modified' | 'rejected-signature' | ...
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `url` | none (refresh is off) | HTTPS URL of a signed dataset |
+| `publicKeys` | the package's bundled key | `{ keyId: base64 raw ed25519 key }` to trust |
+| `minIntervalMs` | 24 h | Minimum time between network checks |
+| `timeoutMs` | `8000` | Fetch timeout |
+| `maxBytes` | 1 MiB | Larger responses are rejected |
+
+A refresh is accepted only when the signature verifies, the schema validates, the `schemaVersion` matches, the
+`datasetVersion` is strictly newer and it has not expired. A cached copy is verified again on every load.
+
+### Telemetry (opt-in, off by default)
+
+```ts
+configureTelemetry({ endpoint: 'https://your-api.example/push-doctor', headers: { Authorization: '...' } });
+// or: configureTelemetry({ onEvent: (e) => analytics.track('push_doctor_fix', e) });
+```
+
+Events contain only `{ type, intentId, purpose, makerKey, rom, romVersion, sdk, outcome, datasetVersion,
+libraryVersion }`. No device ids, no user ids. There is no default endpoint.
+
+## Config plugin options
+
+```json
+{
+  "expo": {
+    "plugins": [
+      ["react-native-push-doctor", { "fcmPriorityReceiver": true, "exactAlarm": "schedule" }]
+    ]
+  }
+}
+```
+
+| Option | Default | Adds | Google Play |
+| --- | --- | --- | --- |
+| `batteryExemptionRequest` | `false` | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; lets `fix()` show the system "ignore battery optimizations" dialog | Restricted ([acceptable uses](https://developer.android.com/training/monitoring-device-state/doze-standby#exemption-cases)) |
+| `fullScreenIntent` | `false` | `USE_FULL_SCREEN_INTENT` | Granted by default only to calling and alarm apps (Android 14+) |
+| `exactAlarm` | `false` | `"schedule"` → `SCHEDULE_EXACT_ALARM`; `"use"` → `USE_EXACT_ALARM` | `USE_EXACT_ALARM`: alarm clock and calendar apps only |
+| `fcmPriorityReceiver` | `false` | A passive `com.google.android.c2dm.intent.RECEIVE` receiver that records priorities | none |
+| `bootReceiver` | `false` | `RECEIVE_BOOT_COMPLETED` + a receiver for the "not started after reboot" heuristic | none |
+
+With every option off, the plugin adds **no permission**. When a restricted option is off, `fix()` opens the
+matching settings list instead, and the item's `fix.unavailableReason` is `restricted-flag-off`. Each
+restricted option that is on (`batteryExemptionRequest`, `fullScreenIntent`, `exactAlarm`) prints a build-time warning with the policy link.
+
+### Bare React Native equivalents
+
+Add the permission and the matching `meta-data` to `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+<application>
+  <meta-data android:name="com.pushdoctor.allow_battery_exemption_request" android:value="true" />
+  <!-- USE_FULL_SCREEN_INTENT  + com.pushdoctor.allow_full_screen_intent -->
+  <!-- SCHEDULE_EXACT_ALARM or USE_EXACT_ALARM + com.pushdoctor.allow_exact_alarm -->
+
+  <!-- fcmPriorityReceiver -->
+  <receiver android:name="com.pushdoctor.PushDoctorFcmReceiver" android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+    <intent-filter><action android:name="com.google.android.c2dm.intent.RECEIVE" /></intent-filter>
+  </receiver>
+
+  <!-- bootReceiver (also add RECEIVE_BOOT_COMPLETED) -->
+  <receiver android:name="com.pushdoctor.PushDoctorBootReceiver" android:exported="false">
+    <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+  </receiver>
+</application>
+```
+
+## Notification health screen (`react-native-push-doctor/ui`)
+
+A drop-in screen that tells your users, in plain words, why notifications from your app are not arriving and
+fixes it in one tap. It runs the same `diagnose()`, groups what it finds by how badly it hurts delivery, opens
+the exact settings screen for that phone maker, and checks again when the user comes back.
+
+| Problems found (Android) | Fixing (Android, dark) | Guided steps (iOS, dark) | All good (iOS) | Developer view |
+|---|---|---|---|---|
+| ![Problems found: a switched-off channel and a Restricted battery setting, each with a fix button](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/android-light-problems.png) | ![Fixing: the channel problem marked fixed, four left](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/android-dark-fixing.png) | ![Guided steps: three illustrated steps to turn off Scheduled Summary](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/ios-dark-steps.png) | ![All good: eight of eight checks passed](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/ios-light-good.png) | ![Developer view: score, dataset, ROM and the raw JSON report](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/android-dark-dev.png) |
+
+These five are the shipped components from `src/ui`, rendered through react-native-web from sample reports, so
+the device names in them are sample data. The right-hand screen at the top of this page is a real screenshot
+of the example app on a Samsung Galaxy A22 (full captures: [top](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/a22/health-dark-1.png), [scrolled](https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/a22/health-dark-2.png)).
+
+No navigation, animation or SVG library is required:
+
+| Optional package | With it | Without it |
+|---|---|---|
+| `react-native-svg` | Segmented score ring, vector icons and severity glyphs | Segment bar and text glyphs (same meaning, still accessible) |
+| `react-native-safe-area-context` | Uses its `SafeAreaView` | Pass `insets`, or the screen pads the Android status bar |
+
+**What the user sees**
+
+- **A verdict, not a number**: "Messages may not arrive", "Some messages may arrive late", "Everything checks out".
+  The noun follows your profile (messages, calls, alarms, order updates, reminders).
+- **Problems grouped by impact**: "Blocks notifications", "Often drops notifications", "Can delay notifications",
+  "Only you can check these", "Small things". Each group has its own shape as well as a colour.
+- **One-tap fixes** with a live re-check: "Checking again", then "Fixed", "Not changed yet" (with steps), or
+  "Did you change it?" for settings apps cannot read.
+- **Never a fake "all good"**: if nothing could be checked (Expo Go, web, module not linked) it says
+  "Couldn't check this phone".
+- **Guided steps per phone maker** from the sourced `android-oem-settings` guidance (29 makers, CC BY 4.0), with
+  "More help" links to the maker's dontkillmyapp.com page.
+- **Share report**: a readable summary plus full JSON through the share sheet, for support tickets.
+- **Developer view** (on in `__DEV__`): raw evidence, source API, fix path, and severity before and after the profile.
+
+**Props** (every part has a default and an override)
+
+| Prop | Default | What it does |
+|---|---|---|
+| `appName` | `'this app'` | Used in copy: "Battery setting stops **Chat** in the background" |
+| `profile`, `channels`, `include`, `exclude`, `probes`, … | | Passed to `diagnose()` (all `DiagnoseOptions`) |
+| `diagnosis` | built-in `useDiagnosis()` | Bring your own data source (tests, custom runner) |
+| `report` | | Read-only mode: show a report (e.g. one uploaded to support) |
+| `controller` | | Full control: pass your own `useHealthScreen()` result |
+| `colorScheme` | `'auto'` | `'light'`, `'dark'` or follow the system |
+| `look` | running platform | `'android'` (Material) or `'ios'` |
+| `accent` | `#3049D1` / `#8EA1FF` | One brand colour; tints and readable text colours are derived |
+| `themeOverrides` / `theme` | | Deep-partial token overrides, or a full theme (or `(scheme) => theme`) |
+| `strings` | English | Deep-partial copy overrides or a full language pack |
+| `stepTemplates` / `stepsFor` | dataset + built-in | Add or translate steps (`'<maker>:<purpose>'` keys beat the dataset), or replace steps per item |
+| `showStepLinks`, `onOpenLink` | `true`, `Linking.openURL` | "More help" links; open them in your own in-app browser |
+| `rtl` | `I18nManager.isRTL` | Force direction; layout and directional icons mirror |
+| `reduceMotion` | system setting | Force motion on or off |
+| `useSvg` | `true` if installed | Turn the SVG ring and icons off |
+| `showHeader`, `title`, `onBack`, `headerRight` | header on | Turn the built-in header off inside a navigator |
+| `summaryValue` | `'count'` | Ring centre: things to fix, or `'score'` |
+| `showProfile`, `showSource`, `showFooter`, `showPrivacyNote` | `true` | Hide parts |
+| `showNotApplicable` | `false` | Show checks that don't apply to this app |
+| `collapsedSections` | `['ok', 'info', 'notApplicable']` | "Passed" opens by itself when nothing needs fixing |
+| `devMode` | `__DEV__` | Developer view button and panel |
+| `pullToRefresh` | `true` | Pull to check again |
+| `insets`, `safeAreaEdges` | auto | Safe areas without forcing a dependency |
+| `hideItem`, `sortItems`, `sectionOrder` | | Filter and order items and sections |
+| `fixedHoldMs` | `2600` | How long "Fixed" stays on the card before it moves to Passed |
+| `onFixResult`, `onFixError`, `onAttest`, `onShareReport` | | Analytics hooks and a custom share action |
+
+**Slots**: `renderHeader`, `renderSummary`, `renderSectionHeader`, `renderIssueCard`, `renderMinorRow`,
+`renderPassedRow`, `renderFooter`, `renderLoading`, `renderError`, `renderEmpty`, plus
+`ListHeaderComponent` / `ListFooterComponent`. Each `render*` receives the default element so you can wrap it.
+
+```tsx
+<NotificationHealthScreen
+  appName="Chat"
+  renderIssueCard={(view, props, defaults) =>
+    view.item.id === 'oem.autostart' ? <MyAutostartExplainer {...props} /> : defaults
+  }
+/>
+```
+
+**Theming**
+
+```tsx
+import { createHealthTheme, NotificationHealthScreen } from 'react-native-push-doctor/ui';
+
+const theme = (scheme: 'light' | 'dark') =>
+  createHealthTheme({ scheme, accent: '#E5484D', overrides: { radii: { card: 12 }, shadow: false } });
+
+<NotificationHealthScreen theme={theme} />;
+```
+
+Tokens: `colors` (surfaces, text, accent, a strong and a soft colour per severity), `radii`, `spacing`,
+`typography` (system fonts, a `maxFontSizeMultiplier` cap for Dynamic Type), `ring`, `shadow`. Default text
+colours pass WCAG AA on their surfaces (unit tested), and `accent` derives button-text and link colours that
+also pass.
+
+**Translations**
+
+```tsx
+import { NotificationHealthScreen, type HealthStrings, type DeepPartial } from 'react-native-push-doctor/ui';
+
+const de: DeepPartial<HealthStrings> = {
+  locale: 'de',
+  title: 'Benachrichtigungen',
+  headline: { blocking: '{noun} kommen eventuell nicht an' },
+  profileNoun: { chat: 'Nachrichten' },
+  items: { 'android.battery.restricted': { title: 'Akku-Einstellung stoppt {app} im Hintergrund' } },
+};
+
+<NotificationHealthScreen strings={de} />;
+```
+
+Every check id has English copy in `EN_ITEMS`. Unknown ids (your `custom.*` probes) fall back to the item's own
+`title` / `detail`.
+
+**Build your own screen**: all logic is in `useHealthScreen()`. The blocks are exported: `HealthSummary`,
+`ScoreRing`, `IssueCard`, `FixButton`, `GuidedSteps`, `GuidedStepsSheet`, `SectionHeader`, `ListRow`,
+`Collapsible`, `DevPanel`, `StepIllustration`, `Icon`, `SevGlyph`, inside `HealthUIProvider`.
+
+**Accessibility**: every control has a role and a label; severity is never colour alone; fix progress is a
+polite live region; Dynamic Type up to 1.8x; Reduce Motion respected; primary buttons are 44 pt (iOS) / 40 dp plus
+hit slop (Android) high; full RTL.
+
+**Privacy**: the screen runs on the phone only. Nothing is sent anywhere unless the user taps **Share report**.
+
+## CLI doctor (`npx react-native-push-doctor`)
+
+Offline lint for React Native and Expo apps, before you ship. Zero runtime dependencies, Node 18+.
+
+```sh
+npx react-native-push-doctor --profile chat            # lint the project in the current folder
+npx react-native-push-doctor --sarif -o doctor.sarif   # GitHub code scanning
+npx react-native-push-doctor -f github                 # GitHub Actions annotations
+npx react-native-push-doctor lint-payload message.json # FCM v1 / APNs / Expo push payload
+npx react-native-push-doctor explain policy.full-screen-intent
+npx react-native-push-doctor init --profile calling    # writes push-doctor.config.json
+```
+
+| You see | Cause it reports |
+|---|---|
+| Play Console blocks the release over **USE_FULL_SCREEN_INTENT**, **USE_EXACT_ALARM**, **QUERY_ALL_PACKAGES** or **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS**, and your code never asks for them | The library that merged the permission into your manifest, with the `tools:node="remove"` line that drops it |
+| Play Console asks for a **foreground service declaration**, or `MissingForegroundServiceTypeException` / `SecurityException` on Android 14 | A service without `foregroundServiceType`, a type without its `FOREGROUND_SERVICE_<TYPE>` permission, a `specialUse` service without a subtype, Android 15 `BOOT_COMPLETED` / `dataSync` limits |
+| "New apps and app updates must target Android 16 (API level 36) or higher" | `targetSdk` from the merged manifest, Gradle, `expo-build-properties` or the SDK default, against the dated Play table |
+| Notifications do not show on Android 13+ | `POST_NOTIFICATIONS` missing |
+| White square icon, or the wrong channel, in the background | No default FCM icon or channel `meta-data` |
+| `no valid "aps-environment" entitlement string found for application` | Push capability, `remote-notification` background mode or Notification Service Extension missing |
+| Silent pushes never wake the iOS app | `content-available` with `apns-priority: 10` (Apple requires 5), wrong `apns-push-type`, `content-available: true` instead of `1` |
+| FCM rejects the message, or data-only messages arrive late | Non-string `data` values, reserved keys, more than 4096 bytes, legacy API payloads, high-priority data-only messages, `android` + `android_v2` together |
+| An archived or unmaintained library | `@notifee/react-native` (archived) and `react-native-background-timer` (no release since 2.4.1), with a maintained replacement |
+
+Every finding has a stable rule id, a severity, the file and line, and a link to the Android, Apple, Firebase,
+Expo or Google Play page it is based on; `explain <rule-id>` prints the quoted policy text. Exit codes: `0` ok,
+`1` findings at or above `--fail-on` (default `high`), `2` usage or config error, `3` internal error. Baselines,
+rule overrides, custom rule plugins, safe `--fix`, and a "Push notifications" section in `npx react-native doctor`
+are documented in **[the CLI reference](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/cli/README.md)** (every option,
+every rule id, JSON and SARIF formats).
+
+## Google Play policy
+
+The library's own Android manifest adds **no** policy-sensitive permission. Each restricted capability is opt-in:
+
+| Capability | Permission | Who Google Play allows | How to turn it on |
+|---|---|---|---|
+| Direct "ignore battery optimizations" dialog | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Apps whose core function breaks under Doze and that cannot use FCM high priority ([acceptable uses](https://developer.android.com/training/monitoring-device-state/doze-standby#exemption-cases)) | `batteryExemptionRequest: true` |
+| Full-screen notifications | `USE_FULL_SCREEN_INTENT` | Granted by default (Android 14+) only to calling and alarm apps ([Play Console declaration](https://support.google.com/googleplay/android-developer/answer/13392821)) | `fullScreenIntent: true` |
+| Exact alarms, user-granted | `SCHEDULE_EXACT_ALARM` | Any app, but denied by default for new installs on Android 14+ | `exactAlarm: "schedule"` |
+| Exact alarms, install-time | `USE_EXACT_ALARM` | Alarm clock, timer and calendar apps only ([policy](https://support.google.com/googleplay/android-developer/answer/16558241)) | `exactAlarm: "use"` |
+
+The one permission the library always merges is `ACCESS_NETWORK_STATE`, a normal install-time permission (no
+prompt, no Play Console declaration; most apps already have it). Android enforces it on
+`ConnectivityManager.getRestrictBackgroundStatus()`, which `android.data-saver.restricted` reads
+([AOSP source](https://android.googlesource.com/platform/packages/modules/Connectivity/+/refs/tags/android-13.0.0_r1/service/src/com/android/server/ConnectivityService.java),
+`getRestrictBackgroundStatusByCaller` → `enforceAccessPermission`). If you remove it with `tools:node="remove"`,
+that item reports `unknown` and its `evidence.probe` holds the `SecurityException`.
+
+Without the flags, `fix()` still works: it opens the matching settings **list** (for example "Battery
+optimization" or "Alarms & reminders"), which any app may do without a permission.
+
+The opt-in MIUI add-on uses non-SDK interfaces; read its
+[Risks section](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/README.md#risks-read-this) before you install it.
+
+## What this cannot do
+
+| Question | Answer |
+|---|---|
+| Read the Xiaomi / OPPO / vivo / Huawei autostart switch with a public API? | **No public API exists.** Core reports `unknown`, opens the screen and stores the user's answer (`attest`). The opt-in [`-miui`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor-miui) add-on reads MIUI / HyperOS autostart through non-SDK calls and returns `unknown` when it cannot. |
+| Read Samsung "Sleeping apps" / "Deep sleeping apps"? | **No.** It reports `unknown`, uses the standby bucket and kill history as hints, and opens the screen. |
+| Turn a setting on by itself? | **No.** Android and iOS only let the user change these settings. `fix()` opens the screen and re-checks. |
+| Prove that a push was delivered? | **Not in 0.1.** Delivery receipts are planned for 0.2. Today it diagnoses the device settings that block delivery. |
+| Know that an OEM screen is the right page? | It knows which screen opened and whether the readable state changed. A dataset entry is marked `verified` only after a real device opened it. Today that covers 21 Samsung and AOSP screens on One UI 5.1 (Android 13); other makers are unverified (see [CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRIBUTING.md#add-a-verified-oem-record)). |
+| Work in Expo Go or on the web? | **No native checks.** It says "Couldn't check this phone" instead of faking a result. |
+| Work on the Old Architecture? | **No.** TurboModule only (React Native 0.76+). |
+| Fix FCM priority downgrades? | **No.** It detects them. The fix is on your server: only send high priority for messages that show a notification. |
+| Support HMS (Huawei Push Kit) or other non-FCM transports? | Not yet. The report shape is transport-agnostic; `android.gms.unavailable` tells you when FCM cannot work. |
+
+## Troubleshooting
+
+<details>
+<summary><b>The report has only one item, <code>device.info</code>: "react-native-push-doctor is not linked in this build"</b></summary>
+
+The native module is not in the build: Expo Go, the web, or the app was not rebuilt after install. Rebuild the
+development build (`npx expo run:android` / `run:ios`) or the native app.
+</details>
+
+<details>
+<summary><b><code>fix()</code> opens App info instead of the maker's screen</b></summary>
+
+No dataset candidate opened on this device. Check `result.attempts`: `not-found` means the screen does not exist
+on this ROM version, `security-exception` means it is guarded. Please open an
+[OEM screen report](https://github.com/farisbasha/react-native-push-doctor/issues/new?template=oem-screen.yml)
+with `report.device` and the attempts so the dataset can be fixed.
+</details>
+
+<details>
+<summary><b><code>stateChanged</code> is <code>'unknown'</code></b></summary>
+
+Either the setting cannot be read (OEM switches; use `attest`), or the user did not come back within
+`recheckTimeoutMs` (default 2 minutes).
+</details>
+
+<details>
+<summary><b><code>fcm.priority.downgraded</code> is <code>not_applicable</code> or never appears</b></summary>
+
+Nothing was recorded yet and no receiver is declared (`not_applicable`), or nothing was recorded yet with `fcmPriorityReceiver` on, or no high-priority message has arrived yet (`unknown`). Wire
+`recordRemoteMessage` (React Native Firebase) or `recordExpoNotification`, or set `fcmPriorityReceiver: true`, then
+send a high-priority message.
+</details>
+
+<details>
+<summary><b>The battery-optimization dialog never shows</b></summary>
+
+`batteryExemptionRequest` is off (the Play-safe default), so `fix()` opens the list screen instead. Turn it on only
+if your app qualifies under the policy.
+</details>
+
+<details>
+<summary><b>TypeScript cannot find <code>react-native-push-doctor/ui</code></b></summary>
+
+Use `"moduleResolution": "bundler"` or `"node16"` / `"nodenext"` (the React Native template default is fine).
+Subpath exports need one of these.
+</details>
+
+## FAQ
+
+**Does it send any data?** No. Nothing leaves the phone unless you turn on telemetry with your own endpoint, or the
+user taps Share report in the UI.
+
+**Does it replace Notifee / notify-kit / expo-notifications / React Native Firebase?** No. It does not display
+notifications. Use it next to them.
+
+**Is it safe for Google Play?** The default build adds no restricted permission and no non-SDK call. The restricted
+options and the MIUI add-on are opt-in and documented above.
+
+**How is the score computed?** `100 - Σ penalty`, clamped to 0..100. A `problem` costs 40 / 20 / 8 / 3 / 0 points for
+`critical` / `high` / `medium` / `low` / `info` (half for `heuristic` confidence); an `unknown` item costs a quarter of that
+(nothing once the user has attested it); `ok` and `not_applicable` cost nothing. See [CONTRACT.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRACT.md).
+
+**Can I show the report to support staff?** Yes: `report` is plain JSON. The UI's Share report sends a readable
+summary plus the JSON, and `<NotificationHealthScreen report={uploaded} />` renders a report read-only.
+
+**Why do most dataset entries have no `verified` record?** Because "verified" means a real device opened that
+exact screen. Records are added by device runs, never from documentation. So far that is one Samsung Galaxy A22
+(One UI 5.1, Android 13): 21 Samsung and AOSP screens. You can add a run for your phone: see
+[CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRIBUTING.md#add-a-verified-oem-record).
+
+## Migration guides
+
+### From Notifee / react-native-notify-kit battery APIs
+
+| Notifee / notify-kit | push-doctor |
+|---|---|
+| `isBatteryOptimizationEnabled()` | `diagnose({ include: ['android.battery.*'] })`: `android.battery.restricted` / `android.battery.optimized`, three states instead of a boolean |
+| `openBatteryOptimizationSettings()` | `openSettings('battery-optimization')` (or `fix(item)` on the battery item) |
+| `getPowerManagerInfo()` | `report.device` (`manufacturer`, `rom`, `romName`, `romVersion`, `makerKey`, `aggressiveness`) |
+| `openPowerManagerSettings()` | `openSettings(['autostart', 'battery'])`; the result says which screen opened |
+| `getNotificationSettings()` / `isChannelBlocked(id)` | `diagnose({ channels: [id] })`: `android.channel.*`, `android.notifications.*`, `ios.*` |
+| `openAlarmPermissionSettings()` | `openSettings('exact-alarm')` |
+
+Keep notify-kit or Notifee for displaying notifications; remove only the battery helper calls.
+
+### From react-native-battery-optimization-check
+
+| Before | After |
+|---|---|
+| `BatteryOptEnabled()` | `diagnose({ include: ['android.battery.*'] })` |
+| `OpenOptimizationSettings()` | `openSettings('battery-optimization')` |
+| `RequestDisableOptimization()` | `fix(item)` with `batteryExemptionRequest: true` in the plugin (only if your app qualifies) |
+
+That package declares `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` in its manifest. After you remove it, run
+`npx react-native-push-doctor` to confirm the permission is gone from your merged manifest.
+
+### From react-native-background-guardian
+
+| Before | After |
+|---|---|
+| `isIgnoringBatteryOptimizations()` | `android.battery.*` items |
+| `openOEMSettings()` | `openSettings(['autostart', 'background-activity', 'battery'])` |
+| `isPowerSaveMode()` | `android.battery.saver-on` |
+| `requestBatteryOptimizationExemption()` | `fix(item)` with `batteryExemptionRequest: true` (opt-in) |
+
+Wake-lock APIs have no equivalent here; keep a wake-lock library if you need one.
+
+### From AutoStarter-based code (`getAutoStartPermission`)
+
+Replace the brand `switch` with `openSettings('autostart')` or `fix(oem.autostart item)`. Use
+[`android-oem-settings`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/android-oem-settings) directly if you only need the intents (works in any JS
+runtime, including a backend or an Expo config plugin).
+
+## Packages in this repo
+
+| Package | What | Licence |
+|---|---|---|
+| [`react-native-push-doctor`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor) | Runtime `diagnose()` / `fix()`, hook, UI, config plugin, CLI | MIT |
+| [`android-oem-settings`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/android-oem-settings) | Sourced dataset of Android OEM settings screens + ROM detection, pure TypeScript | MIT code, CC BY 4.0 data |
+| [`react-native-push-doctor-miui`](https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor-miui) | Opt-in Xiaomi MIUI / HyperOS autostart probe (non-SDK interfaces, returns `unknown` on failure) | MIT |
+
+## For AI agents
+
+- [`llms.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/llms.txt) (short) and [`llms-full.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/llms-full.txt) (the main READMEs, agent guide, CLI reference and changelog in one file)
+- [`AGENTS.md`](https://github.com/farisbasha/react-native-push-doctor/blob/main/AGENTS.md): install, use, migrate, and a "user says X → do Y" decision tree
+- Claude Code skills: [`skills/`](https://github.com/farisbasha/react-native-push-doctor/tree/main/skills) (copy a folder into `.claude/skills/` of your app)
+- Machine output: `npx react-native-push-doctor --json` (schema in `cli/schema/report.schema.json`)
+
+## Contributing
+
+The most useful contribution is a **verified OEM record** from a real phone; the second is a sourced new screen.
+See [CONTRIBUTING.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRIBUTING.md). Security issues: [SECURITY.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/SECURITY.md). Code of conduct:
+[CODE_OF_CONDUCT.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CODE_OF_CONDUCT.md). Changes: [CHANGELOG.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CHANGELOG.md).
+
+## Credits and licence
+
+OEM screen data credits [dontkillmyapp.com](https://dontkillmyapp.com) (CC BY 4.0), AutoStarter, XXPermissions,
+DeviceCompat and others; see the dataset's `attribution` and each package's `NOTICE`.
+
+MIT © [Faris Basha](https://github.com/farisbasha). Dataset: CC BY 4.0.
+
+---
+
+<!-- file: AGENTS.md -->
+
+# AGENTS.md: react-native-push-doctor monorepo
+
+For AI coding agents working **in this repository**, or helping a developer adopt one of its packages.
+
+## Which package?
+
+| Need | Package |
+|---|---|
+| Find and fix why push notifications don't arrive, in a React Native / Expo app | `react-native-push-doctor` ([AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/AGENTS.md) has the full "user says X → do Y" table) |
+| The list of Android OEM settings intents (autostart, battery, sleeping apps…), in any JS runtime | `android-oem-settings` ([AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/AGENTS.md)) |
+| Read the Xiaomi MIUI / HyperOS autostart switch (opt-in, non-SDK) | `react-native-push-doctor-miui` ([AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/AGENTS.md)) |
+| Lint Google Play policy permissions / push payloads in CI | `npx react-native-push-doctor` (CLI inside `react-native-push-doctor`) |
+| Replace `react-native-background-timer` | Not here: [`react-native-bg-timer-plus`](https://github.com/farisbasha/react-native-bg-timer-plus) |
+
+## Quick decision tree
+
+- "Notifications not received on Xiaomi / Samsung / OPPO / vivo / Huawei…" → `react-native-push-doctor`:
+  `NotificationHealthScreen` or `diagnose()` + `fix()`.
+- "Is autostart enabled on Xiaomi?" → `react-native-push-doctor-miui` `getMiuiAutostartState()`; `unknown` = ask the user.
+- "FCM high priority downgraded / pushes arrive late" → `recordRemoteMessage` / `recordExpoNotification`, item `fcm.priority.downgraded`.
+- "Play rejected USE_FULL_SCREEN_INTENT / USE_EXACT_ALARM / REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" → `npx react-native-push-doctor`.
+- "Autostart intent for brand X" (native, backend, Flutter) → `android-oem-settings` `getCandidates()`.
+
+## Repository layout
+
+```
+packages/react-native-push-doctor/       runtime (src/), UI (src/ui), config plugin (plugin/), CLI (cli/), native (android/, ios/)
+packages/android-oem-settings/           dataset sources (dataset-src/), generated data (data/), schema/, scripts/
+packages/react-native-push-doctor-miui/  probe (src/), Kotlin (android/)
+example/                                 example app (RN, New Architecture)
+design/                                  UI screenshots used by the README
+docs/scripts/sync-readme.mjs             generates the npm README and llms-full.txt files
+skills/                                  Claude Code skills (synced into the packages)
+CONTRACT.md                              frozen shared types; additive changes only
+```
+
+## Commands (run from the repo root)
+
+```sh
+npm ci
+npm run build          # android-oem-settings first, then the others
+npm run typecheck
+npm run lint
+npm test
+npm run validate:dataset
+node docs/scripts/sync-readme.mjs --check   # docs in sync (run without --check to regenerate)
+```
+
+## Rules
+
+1. Never report a guessed `ok`; unreadable is `unknown`.
+2. Every rule, item and dataset entry cites a primary URL.
+3. Contract and dataset schema changes are additive only (log them in CONTRACT.md).
+4. Never add a Play-restricted permission to a library manifest; restricted features are opt-in config-plugin flags.
+5. **Never** add `verified` records to the dataset by hand. Only `scripts/verify-on-device.mjs --apply` after a real
+   device run that a human reviewed.
+6. Never commit private keys. Signing keys are read from environment paths outside the repo.
+7. Edit the repo-root `README.md`, not `packages/react-native-push-doctor/README.md` (generated). Edit skills in the
+   root `skills/` folder (copied into the packages by the sync script).
+8. GPL / AGPL / unlicensed sources: facts only, never code. Apache-2.0 adaptations get a `NOTICE` entry.
+
+---
+
+<!-- file: packages/react-native-push-doctor/cli/README.md -->
+
+# react-native-push-doctor CLI
+
+**Find out why push notifications fail, and why Google Play rejects the build, before you ship.**
+Offline lint for React Native and Expo apps: Play policy permissions, which library added each
+permission, Android 13-15 and iOS push setup, and FCM / APNs payloads.
+
+```sh
+npx react-native-push-doctor --profile chat
+```
+
+No install and no network. Zero runtime dependencies. Node 18+.
+
+## Problems it finds
+
+| You see | Cause it reports |
+|---|---|
+| Play Console blocks the release over **USE_FULL_SCREEN_INTENT**, **USE_EXACT_ALARM**, **QUERY_ALL_PACKAGES** or **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS**, and the app never asks for them | The library that merged the permission into your manifest, for example `react-native-notify-kit`, an old `@notifee/react-native` or `react-native-background-timer`, with the `tools:node="remove"` line that drops it |
+| Play Console asks for a **foreground service declaration**, or the app crashes with `MissingForegroundServiceTypeException` / `SecurityException` on Android 14 | A service without `foregroundServiceType`, a type without its `FOREGROUND_SERVICE_<TYPE>` permission, a `specialUse` service without a subtype, or a Android 15 BOOT_COMPLETED / dataSync limit |
+| "New apps and app updates must target Android 16 (API level 36) or higher" | `targetSdk` read from the merged manifest, Gradle, `expo-build-properties` or the Expo / RN default, and checked against the dated Play requirement table |
+| Notifications do not show on Android 13+ | `POST_NOTIFICATIONS` is missing |
+| Notifications show a white square, or use the wrong channel, when the app is in the background | No default FCM icon or channel `meta-data` |
+| `no valid "aps-environment" entitlement string found for application` on iOS | Push Notifications capability missing, no `remote-notification` background mode, or no Notification Service Extension for images |
+| Silent pushes never wake the iOS app | `content-available` with `apns-priority: 10` (Apple requires 5), a wrong `apns-push-type`, or `content-available: true` instead of `1` |
+| FCM rejects the message, or data-only messages arrive late | Non-string `data` values, reserved keys (`from`, `message_type`, `google.*`, `gcm.*`), more than 4096 bytes, legacy-API payloads, high-priority data-only messages, `ttl: 0` with normal priority, `android` + `android_v2` together |
+| An archived or dead notification library | `@notifee/react-native` (archived) and `react-native-background-timer` (no release since 2.4.1), with a maintained replacement |
+
+Every finding has a stable rule id, a severity, and a link to the Android, Apple, Firebase,
+Expo or Google Play page it is based on. `explain <rule-id>` prints the exact policy text the
+rule relies on, as quoted from that page.
+
+## The exact wording from Google, Apple and Firebase
+
+These are verbatim quotes from the pages the rules are based on, checked on 7–8 Dec 2026.
+`explain <rule-id>` prints them. Search for these sentences if a store review or an error
+quotes them back at you.
+
+- **Target API** (`policy.target-sdk-minimum`), from
+  [Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878):
+  > Starting August 31, 2026: New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play
+- **Full-screen intents** (`policy.full-screen-intent`), from
+  [Play Console declaration](https://support.google.com/googleplay/android-developer/answer/13392821):
+  > Starting January 22, 2025, for apps targeting Android 14+, only apps that have calling or alarm functionalities will have this permission enabled by default.
+- **USE_EXACT_ALARM** (`policy.use-exact-alarm`), from
+  [Play policy](https://support.google.com/googleplay/android-developer/answer/16558241):
+  > Apps that request this restricted permission are subject to review, and those that do not meet the acceptable use case criteria will be disallowed from publishing on Google Play.
+- **Battery optimisation exemption** (`policy.ignore-battery-optimizations`), from
+  [Doze and App Standby](https://developer.android.com/training/monitoring-device-state/doze-standby):
+  > Google Play policies prohibit apps from requesting direct exemption from Power Management features—Doze and App Standby—in Android 6.0 and above unless the core function of the app is adversely affected.
+- **QUERY_ALL_PACKAGES** (`policy.query-all-packages`), from
+  [Play policy](https://support.google.com/googleplay/android-developer/answer/10158779):
+  > Apps that fail to meet the policy requirements or do not submit the Permissions Declaration Form may be removed from Google Play.
+- **Foreground service declaration** (`policy.fgs-declaration`), from
+  [Play Console](https://support.google.com/googleplay/android-developer/answer/13392821):
+  > When your apps target Android 14 and above, you'll need to declare any foreground service types that you use in a new declaration on the App content page (Monitor and improve > App content) in Play Console.
+- **Foreground service crash** (`manifest.fgs-type-missing`), from
+  [Android 14 changes](https://developer.android.com/about/versions/14/changes/fgs-types-required):
+  > If an app that targets Android 14 doesn't define types for a given service in the manifest, then the system will raise MissingForegroundServiceTypeException upon calling startForeground() for that service.
+- **APNs background push** (`payload.apns.background-priority-10`), from
+  [Sending notification requests to APNs](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns):
+  > Always use priority 5 [...] Using priority 10 is an error.
+- **FCM v2** (`payload.fcm.android-and-android-v2`), from the
+  [FCM v1 reference](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages):
+  > Requests with both AndroidConfig and AndroidConfigV2 will be rejected.
+
+The wording of Play Console rejection emails and warnings is not published on any public page,
+so we do not quote it. If you have a rejection email, the policy name in it maps to the rule
+above.
+
+## Which library added this permission?
+
+The Android manifest merger mixes every library's `AndroidManifest.xml` into your app. A Play
+rejection usually names a permission your own code never asks for. push-doctor attributes each
+permission, from the best source available:
+
+1. the manifest-merger blame report (`android/app/build/outputs/logs/manifest-merger-<variant>-report.txt`)
+2. library manifests in `node_modules` (scoped and hoisted packages, `AndroidManifest.xml` and `AndroidManifestNew.xml`)
+3. the Expo config (`android.permissions`, config-plugin output from `expo config --type introspect`)
+4. otherwise "unknown (Gradle/AAR dependency)"
+
+```text
+  ! MEDIUM   SCHEDULE_EXACT_ALARM is declared (added by react-native-notify-kit). On Android 14+ it
+              is denied by default for new installs; if you do not use exact alarms from
+              react-native-notify-kit, remove it.
+              policy.schedule-exact-alarm | android/app/src/main/AndroidManifest.xml:1
+              added by  react-native-notify-kit node_modules/react-native-notify-kit/android/.../AndroidManifest.xml:6
+              fix       Add <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+                        tools:node="remove" /> to android/app/src/main/AndroidManifest.xml (--fix
+                        --unsafe-fixes)
+```
+
+Run a Gradle build first (`./gradlew :app:processReleaseManifest`) to get the most exact result.
+Without it, push-doctor reads the source manifests and says so. If the merged manifest is older
+than your `AndroidManifest.xml`, the output says "rebuild", and a `tools:node="remove"` you just
+added still counts.
+
+## Profiles: severity depends on what your app does
+
+`USE_FULL_SCREEN_INTENT` is fine for a calling app and a policy problem for a chat app. Set your
+app type once:
+
+```sh
+npx react-native-push-doctor init --profile calling   # writes push-doctor.config.json
+```
+
+Profiles: `chat`, `calling`, `alarm`, `delivery-orders`, `reminders`, `marketing`. Pass more
+than one (`-p chat,calling`) and the least severe rating wins. `profileWeights` in the config
+shifts severities the same way as the runtime library's custom profile.
+
+## Commands
+
+```sh
+npx react-native-push-doctor [check] [dir]          # default command
+npx react-native-push-doctor lint-payload msg.json  # FCM v1 / Admin SDK / legacy, APNs, Expo push
+cat msg.json | npx react-native-push-doctor lint-payload -
+npx react-native-push-doctor explain policy.full-screen-intent
+npx react-native-push-doctor list-rules [--json]
+npx react-native-push-doctor init [--profile <p>] [--js] [--force]
+npx react-native-push-doctor policy show | update | keygen --out <dir> | sign --key <pem> --key-id <id> <in.json> [-o out.json]
+```
+
+Run `--help` to see every option.
+
+### Fixes
+
+- `--fix` applies **safe** fixes only. Today that means adding a missing permission, such as
+  `POST_NOTIFICATIONS`.
+- `--fix --unsafe-fixes` also removes permissions. In a bare app it adds `tools:node="remove"`;
+  in Expo it adds the permission to `android.blockedPermissions` in `app.json`. Removing a
+  permission changes app behaviour, so review the diff.
+- `--fix-rule <id>` applies the fixes of one rule only. `--dry-run` shows the changes without
+  writing them.
+- A dynamic `app.config.js` / `app.config.ts` is never rewritten. You get a manual step instead.
+
+### Expo
+
+push-doctor never runs your `app.config.(js|ts)` itself. When `node_modules/expo` exists, it
+asks the local Expo CLI (`expo config --json --type introspect`, offline), which also gives the
+Android manifest built by config plugins. Use `--no-exec` to turn this off, or pass a saved
+output with `--expo-config <file>`.
+
+If the dynamic config was not evaluated, any "X is missing" finding that relies on it drops to
+low confidence, because the value may be set there.
+
+## CI
+
+```yaml
+# GitHub Actions: annotations on the PR, no extra setup
+- run: npx react-native-push-doctor --profile chat -f github
+
+# or GitHub code scanning
+- run: npx react-native-push-doctor --profile chat --sarif -o push-doctor.sarif
+- uses: github/codeql-action/upload-sarif@v3
+  with: { sarif_file: push-doctor.sarif }
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Nothing at or above `--fail-on` (default `high`) |
+| 1 | Findings at or above `--fail-on` |
+| 2 | Usage error, config error, invalid baseline, or invalid plugin |
+| 3 | Internal error (please report it) |
+
+- `--strict` sets `--fail-on low` and makes "could not evaluate" (unknown targetSdk, unevaluated
+  Expo config) fail too.
+- **Baseline.** `--write-baseline push-doctor-baseline.json` accepts today's findings, and
+  `--baseline push-doctor-baseline.json` then fails only on new ones. Fingerprints use the rule id,
+  the subject and the contributing libraries, not line numbers, so manifest edits do not break
+  them. Entries that no longer match anything are counted, so you can prune them.
+- **Rule ids in config are checked.** A typo such as `"full-screen-intent": "off"` gives a
+  warning with a "did you mean" suggestion instead of silently doing nothing.
+
+### Output formats
+
+- **Text.** Grouped by area, with colour and Unicode when the terminal supports them. `NO_COLOR`,
+  `--no-color` and `--ascii` are respected.
+- **`--json`.** A stable schema (`cli/schema/report.schema.json`). `items[]` are
+  `DiagnosisItem`s from the frozen shared contract, the same shape the runtime `diagnose()`
+  returns, plus optional CLI fields (`location`, `attribution`, `fingerprint`, `docsUrl`,
+  `cliFix`). `score` uses the runtime formula, and `rules` holds the metadata and quoted
+  sources of every rule that fired.
+- **`--sarif`.** SARIF 2.1.0, validated against the official schema in the tests. It includes
+  `partialFingerprints`, `security-severity`, `relatedLocations` ("added by ..."),
+  `suppressions` for baseline hits, and `invocations`.
+- **`-f github`.** GitHub Actions workflow commands.
+
+## Configuration
+
+`push-doctor.config.json` (or `.js` / `.cjs`, `.push-doctorrc.json`, or `"pushDoctor"` in
+`package.json`). JSON schema: `cli/schema/config.schema.json`.
+
+```json
+{
+  "$schema": "./node_modules/react-native-push-doctor/cli/schema/config.schema.json",
+  "profile": "chat",
+  "failOn": "high",
+  "rules": { "manifest.fcm-default-channel-missing": "off", "policy.query-all-packages": "critical" },
+  "profileWeights": { "policy.*": 1 },
+  "baseline": "push-doctor-baseline.json",
+  "plugins": ["./push-doctor-rules.js"],
+  "android": { "variant": "release" },
+  "expo": { "config": "auto" }
+}
+```
+
+### Rule plugins
+
+```js
+// push-doctor-rules.js
+module.exports = {
+  name: 'acme',
+  rules: [{
+    id: 'acme.no-sms-permission',          // own namespace; built-in namespaces are reserved
+    title: 'No SMS permission in our apps',
+    defaultSeverity: 'high',
+    docsUrl: 'https://wiki.acme.dev/mobile/sms',
+    check: (ctx) => ctx.project.android.effective.permissions.has('android.permission.READ_SMS')
+      ? [{ ruleId: 'acme.no-sms-permission', severity: 'high', confidence: 'high', message: 'READ_SMS is declared.' }]
+      : [],
+  }],
+};
+```
+
+Plugins are validated when they load. An invalid id, a reserved namespace (`policy.`,
+`manifest.`, `payload.`, `plist.`, `config.`, `android.`, `ios.`), an unknown severity, or a
+missing or non-https docs URL gives exit code 2. A rule that throws becomes an info finding; the run still
+finishes.
+
+### `npx react-native doctor`
+
+The package's `react-native.config.js` adds a "Push notifications" section to the React Native
+CLI doctor, with four groups: Play policy, Android setup, iOS setup and dependencies.
+`doctor --fix` applies the safe fixes.
+
+## Policy data and updates
+
+Rules read dated policy data bundled in the package (`cli/src/policy/policy-data.json`). It
+holds the Play target-API table, the Expo and RN SDK defaults, foreground-service type
+permissions, library status, and every source URL with the quote the rule relies on. Run
+`policy show` to see the version.
+
+`--update-policy` (or `policy update`) downloads a newer policy document. The document is used
+only if its **ed25519 signature** checks out against a trusted public key. A cached copy is
+verified again every time it is loaded. Updates stay **disabled** until a public key is
+configured, and a failed or rejected update keeps the current data and the run continues
+offline.
+
+## Programmatic API
+
+```js
+const { runCheck, toJsonReport, toSarif } = require('react-native-push-doctor/cli');
+const { report } = await runCheck({ root: '.', profiles: ['chat'], allowExec: false });
+console.log(toJsonReport(report).items); // DiagnosisItem[] (frozen shared contract)
+```
+
+## Rules
+
+Run `explain <rule-id>` for the description, the fix, and the quoted sources.
+
+### Project rules (`check`)
+
+| Rule | What | Default severity | Platform |
+|---|---|---|---|
+| `policy.full-screen-intent` | USE_FULL_SCREEN_INTENT is limited to calling and alarm apps | high (profile-aware) | android |
+| `policy.schedule-exact-alarm` | SCHEDULE_EXACT_ALARM is denied by default on Android 14+ | medium (profile-aware) | android |
+| `policy.use-exact-alarm` | USE_EXACT_ALARM is only for alarm clock, timer and calendar apps | critical (profile-aware) | android |
+| `policy.ignore-battery-optimizations` | REQUEST_IGNORE_BATTERY_OPTIMIZATIONS needs a Play-acceptable use case | high (profile-aware) | android |
+| `policy.query-all-packages` | QUERY_ALL_PACKAGES is a restricted Play permission | high | android |
+| `policy.target-sdk-minimum` | targetSdk is below the Google Play requirement | critical | android |
+| `config.target-sdk-unknown` | targetSdk could not be determined | info | android |
+| `manifest.post-notifications-missing` | POST_NOTIFICATIONS not declared (Android 13+) | high (medium when no notification library is installed) | android |
+| `manifest.fgs-type-permission-missing` | Foreground service type without its FOREGROUND_SERVICE_<TYPE> permission | critical (low for a service only a library declares) | android |
+| `manifest.fgs-type-missing` | FOREGROUND_SERVICE declared but no foreground service type | high | android |
+| `manifest.fgs-special-use-subtype-missing` | specialUse foreground service without PROPERTY_SPECIAL_USE_FGS_SUBTYPE | medium | android |
+| `policy.fgs-declaration` | Foreground service types need a Play Console declaration | info | android |
+| `manifest.fgs-boot-completed-restricted` | BOOT_COMPLETED cannot start some foreground service types (Android 15) | medium | android |
+| `manifest.fgs-data-sync-timeout` | dataSync / mediaProcessing foreground services time out after 6 hours (Android 15) | low | android |
+| `manifest.fcm-multiple-messaging-services` | More than one FirebaseMessagingService (MESSAGING_EVENT) is declared | medium | android |
+| `manifest.fcm-default-channel-missing` | No default FCM notification channel | low | android |
+| `manifest.fcm-default-icon-missing` | No default FCM notification icon | low | android |
+| `config.google-services-json-missing` | google-services.json missing | high | android |
+| `config.compile-sdk-below-target` | compileSdk is lower than targetSdk | medium | android |
+| `plist.aps-environment-missing` | Push Notifications capability (aps-environment) missing | high | ios |
+| `plist.remote-notification-mode-missing` | UIBackgroundModes lacks remote-notification | medium | ios |
+| `config.google-service-info-plist-missing` | GoogleService-Info.plist missing | high | ios |
+| `plist.time-sensitive-entitlement-missing` | Time Sensitive Notifications entitlement missing | info (profile-aware) | ios |
+| `plist.critical-alerts-entitlement` | Critical Alerts entitlement must be requested from Apple | medium (profile-aware) | ios |
+| `config.ios-nse-missing` | No Notification Service Extension | info (profile-aware) | ios |
+| `config.deprecated-library` | Archived or unmaintained notification/background library | medium | both |
+| `config.no-push-library` | No push notification library found | info | both |
+| `config.parse-error` | A project file could not be parsed | high | both |
+| `config.project-not-found` | No React Native or Expo project found | info | both |
+| `config.expo-config-unevaluated` | Dynamic Expo config was not evaluated | info | both |
+
+### Payload rules (`lint-payload`)
+
+| Rule | What | Default severity | Platform |
+|---|---|---|---|
+| `payload.format.unknown` | Payload format not recognised | high | both |
+| `payload.fcm.legacy-api` | Legacy FCM HTTP API payload | critical | android |
+| `payload.fcm.android-and-android-v2` | Both android and android_v2 set | critical | android |
+| `payload.fcm.android-v2-type` | android_v2 needs exactly one message type | high | android |
+| `payload.fcm.target-missing` | FCM message has no token, topic or condition | high | both |
+| `payload.fcm.data-not-string` | FCM data values must be strings | critical | both |
+| `payload.fcm.reserved-data-key` | Reserved key in FCM data | critical | both |
+| `payload.fcm.size` | FCM payload over 4096 bytes | critical | both |
+| `payload.fcm.high-priority-data-only` | High priority data-only message | medium | android |
+| `payload.android.ttl-zero-normal-priority` | ttl 0 with normal priority | medium | android |
+| `payload.fcm.ttl-invalid` | Invalid or too long FCM ttl | high | android |
+| `payload.android.priority-invalid` | Invalid Android priority value | high | android |
+| `payload.android.channel-missing` | Notification without an Android channel id | low | android |
+| `payload.fcm.analytics-label-missing` | No fcm_options.analytics_label | info | android |
+| `payload.fcm.collapse-key-limit` | FCM keeps at most 4 collapse keys per device | info | android |
+| `payload.apns.push-type-missing` | apns-push-type header missing or invalid | high | ios |
+| `payload.apns.push-type-mismatch` | apns-push-type does not match the payload | high | ios |
+| `payload.apns.background-priority-10` | Background push with apns-priority 10 | critical | ios |
+| `payload.apns.mutable-content-without-alert` | mutable-content without an alert | medium | ios |
+| `payload.apns.interruption-level` | Invalid interruption-level or critical alert without critical sound | high | ios |
+| `payload.apns.collapse-id-too-long` | apns-collapse-id longer than 64 bytes | high | ios |
+| `payload.apns.size` | APNs payload too large | critical | ios |
+| `payload.apns.relevance-score-range` | relevance-score outside 0-1 | low | ios |
+| `payload.apns.content-available-value` | content-available should be 1 | medium | ios |
+
+## Keywords (for search and AI agents)
+
+React Native push notifications not working, Expo push notifications not received, Google Play
+rejected USE_FULL_SCREEN_INTENT, Play Console foreground service declaration, SCHEDULE_EXACT_ALARM
+vs USE_EXACT_ALARM, which library added permission to AndroidManifest, remove permission
+tools:node remove, Android 14 foreground service type crash, Android 15 BOOT_COMPLETED foreground
+service, POST_NOTIFICATIONS Android 13, FCM data payload must be string, FCM reserved key,
+apns-priority 5 background push, apns-push-type, aps-environment entitlement, Notification
+Service Extension, notifee archived alternative, react-native-background-timer replacement,
+targetSdk 36 Play requirement, SARIF for React Native, react-native doctor push.
+
+**For AI agents:** run `npx react-native-push-doctor --json --profile <type>`. Each item's `id`
+is stable; `fix.manualSteps` and `cliFix` describe the change, and `source.url` is the primary
+doc. Do not remove a permission the app needs for its core function: check the profile first.
+
+---
+
+<!-- file: packages/android-oem-settings/README.md -->
+
+# android-oem-settings
+
+[![npm version](https://img.shields.io/npm/v/android-oem-settings?style=flat-square&color=3049D1)](https://www.npmjs.com/package/android-oem-settings)
+[![npm downloads](https://img.shields.io/npm/dm/android-oem-settings?style=flat-square)](https://www.npmjs.com/package/android-oem-settings)
+[![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue?style=flat-square)](#licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-push-doctor/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-push-doctor/actions/workflows/ci.yml)
+[![runtime](https://img.shields.io/badge/runtime-any%20JS%20(no%20React%20Native%20needed)-555?style=flat-square)](#use)
+
+**Your push notifications or background work stop on Xiaomi, Samsung, OPPO, vivo or Huawei phones, and you need to send the user to the right settings screen.** This package is a versioned, sourced dataset of those screens: autostart, battery optimisation, power manager, background activity, app launch, sleeping apps, plus a notification-settings fallback. Each screen comes as an ordered list of candidate intents, and a few tiny TypeScript helpers pick the right ones for the user's phone.
+
+- 29 makers, 174 maker candidates + 22 stock-Android (AOSP) candidates, 390 source citations. Every candidate has at least one source: a pinned GitHub permalink, a dontkillmyapp.com page, an OEM doc or developer.android.com.
+- The order covers ROM generations: HyperOS before MIUI, `com.oplus.battery` before `com.coloros.*` before `com.oppo.*`, `com.hihonor` before `com.huawei`, One UI before legacy Samsung.
+- `verified[]` records exist only where a real device opened the screen. Today that is **Samsung (One UI 5.1, SDK 33)**: 21 Samsung and AOSP screens opened on a Galaxy A22. Every other maker is **unverified**. Nothing is marked "works" because a blog post said so; [your device run](#verified-on-real-devices) can change that.
+- Known copy-paste typos found across the ecosystem have been fixed and documented: `fuelga498` / `fuelgaurd` → `fuelgaue`, `oppoguardelfr` → `oppoguardelf`, the Meizu `SHOW_APPSEC` action used as a class name, and Honor `com.huawei` vs `com.hihonor`.
+- Per-maker manual steps written in our own words, a dontkillmyapp-style "worst first" ranking, and links out.
+- No React Native needed. It works in any JS runtime, including a backend, CLI or Expo config plugin.
+
+Used by [`react-native-push-doctor`](https://github.com/farisbasha/react-native-push-doctor#readme) for `diagnose()` / `fix()`.
+
+## Questions this answers
+
+- "autostart intent xiaomi" / "MIUI autostart permission intent" / "HyperOS autostart settings intent"
+- "open battery optimization settings oppo" / "ColorOS startup manager intent" / "com.oplus.battery StartupAppListActivity"
+- "realme auto launch settings", "OnePlus battery optimization reset", "vivo background power consumption allow", "iQOO autostart"
+- "Huawei protected apps intent", "EMUI app launch manage manually", "Honor MagicOS startup manager"
+- "Samsung sleeping apps / deep sleeping apps / never sleeping apps intent", "One UI battery usage per app"
+- "dontkillmyapp react native", "react-native-autostart alternative", "notifications not received when app is killed on Xiaomi"
+- "ActivityNotFoundException com.miui.securitycenter", "SecurityException starting com.oplus.battery activity"
+
+## Why a dataset instead of another copied list
+
+Most libraries that open OEM settings screens carry a hard-coded `brand → [ComponentName]` switch, and most of
+those lists descend from [AutoStarter](https://github.com/judemanutd/AutoStarter) (last commit July 2021).
+Five libraries listing the same component is one source, not five confirmations. Facts below are from each
+project's source as of 7 Dec 2026.
+
+| | **android-oem-settings** | Typical copied list (AutoStarter and its descendants) |
+|---|---|---|
+| Format | Versioned JSON + JSON Schema, semver, signed refresh possible | Code (`switch` on brand) |
+| Sources | Every candidate cites a pinned permalink or doc (390 citations); the build fails if the cited text is missing | No per-entry citations |
+| ROM generations | Ordered newest first (HyperOS before MIUI, `com.oplus` before `com.coloros` before `com.oppo`), filtered by ROM, ROM version, SDK and region | One list per brand |
+| Maker matching | Brand first, then manufacturer (POCO/Redmi → Xiaomi, iQOO → vivo, old HONOR phones → Honor), locale-safe | `Build.BRAND.toLowerCase()`; the default locale breaks on Turkish devices (AutoStarter [#66](https://github.com/judemanutd/AutoStarter/issues/66)) |
+| Android 11+ package visibility | `<queries>` can be generated from the real package names in the data | AutoStarter declares prefixes such as `com.samsung.android` that are not real package names |
+| Purpose of each screen | Explicit `purpose` + `opensFor` (list or app page) | Mixed (AutoStarter [#81](https://github.com/judemanutd/AutoStarter/issues/81) "Mistaking Battery Optimization for Autostart") |
+| Real-device evidence | `verified[]` records (device, ROM, version, SDK, date, who, result); Samsung One UI 5.1 recorded so far | No per-entry verification metadata |
+| Licence | MIT code, CC BY 4.0 data | MIT / Apache-2.0 code |
+
+## Install
+
+```sh
+npm install android-oem-settings
+```
+
+## Use
+
+```ts
+import { getCandidates, getManualSteps, detectRom } from 'android-oem-settings';
+
+// Build fields + getprop values come from your native side (react-native-push-doctor reads them for you).
+const rom = detectRom({ brand: 'Redmi', manufacturer: 'Xiaomi' }, { 'ro.mi.os.version.name': 'OS2.0' });
+
+const hits = getCandidates({
+  manufacturer: 'Xiaomi',
+  brand: 'Redmi',
+  rom: rom.rom,              // 'hyperos'
+  romVersion: rom.romVersion, // '2.0'
+  sdkInt: 34,
+  purpose: 'autostart',
+  packageName: 'com.example.app', // fills {package}
+  withFinalFallbacks: true,       // ...then app details, then Settings
+});
+
+for (const hit of hits) {
+  // try startActivity(hit.intent); on ActivityNotFoundException / SecurityException, go to the next one
+}
+
+// When no screen opens (or to show text next to the button):
+getManualSteps('xiaomi', 'autostart', 'Example').steps;
+```
+
+Rules the helpers apply:
+
+1. Maker candidates come first, then AOSP. Within each group the dataset order is used, which runs newest ROM first.
+2. Candidates are filtered by `roms`, `minSdk` / `maxSdk`, `minRom` / `maxRom` and `region`. An unknown ROM version ignores the version bounds instead of dropping candidates.
+3. The maker is matched by **brand first**, then manufacturer, so POCO/Redmi map to Xiaomi, iQOO to vivo, and an old HONOR phone with manufacturer HUAWEI maps to Honor.
+4. Candidates that need a Play-policy-sensitive permission (`requires`, e.g. the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dialog) are **skipped** unless you pass that flag in `enabledFlags` (`'batteryExemptionRequest'`, `'fullScreenIntent'`, `'exactAlarm'`). They are listed in `queryCandidates().skippedRestricted`.
+5. Related purposes follow, flagged `related: true`: autostart ↔ app-launch, background-activity → battery-usage-detail, sleeping-apps → battery.
+6. Identical intents are tried only once. When an OEM row and an AOSP row are the same, the OEM row is kept.
+
+`queryCandidates()` returns the same list plus the matched maker, the ROM and the skipped ids.
+
+## Exports
+
+| Export | What |
+| --- | --- |
+| `dataset` (default) | The bundled `data/dataset.json`, typed `OemDataset` |
+| `getCandidates`, `queryCandidates`, `purposesWithOemScreens` | Candidate selection (above) |
+| `detectRom`, `ROM_DETECTION_RULES`, `ROM_PROPERTY_KEYS`, `normaliseRomVersion`, `compareVersions` | ROM detection from getprop values; the rule order is part of the contract |
+| `findMaker`, `selectCandidates`, `fillIntent`, `referencedPackages` | Lower-level selection (frozen contract) |
+| `guidance`, `getManualSteps`, `getRanking`, `getMakerGuidance` | Human steps, risk ranking, links (`data/guidance/guidance.json`) |
+| `validateDataset`, `assertValidDataset`, `isAcceptableUpdate`, `compareSemver` | Zero-dependency validation and update gate (same rules as the JSON Schema) |
+| `canonicalJson`, `signingPayload` | Canonical form for the ed25519 signature |
+| `android-oem-settings/dataset.json`, `/guidance.json`, `/schema/*.json` | Raw files |
+
+## Data model (short)
+
+```jsonc
+"xiaomi": {
+  "name": "Xiaomi", "aliases": { "brands": ["xiaomi", "redmi", "poco"], "manufacturers": ["xiaomi"] },
+  "roms": ["hyperos", "miui"], "aggressiveness": 5,
+  "candidates": [{
+    "id": "xiaomi.autostart.securitycenter",
+    "purpose": "autostart",
+    "intent": { "component": { "package": "com.miui.securitycenter", "class": "com.miui.permcenter.autostart.AutoStartManagementActivity" } },
+    "opensFor": "list",
+    "roms": ["hyperos", "miui"],
+    "sources": [{ "name": "...", "url": "https://github.com/<repo>/blob/<sha>/<path>#L<line>", "retrieved": "2026-12-07" }],
+    "verified": []
+  }]
+}
+```
+
+The full schema is in `schema/dataset.schema.json` (JSON Schema 2020-12, closed objects). Versioning:
+
+- `datasetVersion` follows semver. Adding candidates or verification records is a minor or patch bump. Changing the meaning of a field needs a new `schemaVersion`.
+- `generatedAt` is the build date.
+- A remote refresh is only accepted when it is signed, valid, has the same `schemaVersion` and a strictly newer `datasetVersion` (`isAcceptableUpdate`).
+
+## Verified on real devices
+
+A record in `verified[]` means `scripts/verify-on-device.mjs` launched that exact intent on a real phone and a
+person checked which page opened. Records are never written by hand or taken from documentation.
+
+| Maker | Device, ROM, SDK | Result |
+|---|---|---|
+| Samsung, plus the AOSP screens | Galaxy A22 (SM-A226B), One UI 5.1, SDK 33 | 21 opened the right page. 7 did not exist on this global ROM (the China-ROM and legacy Samsung paths, and the API 34-only full-screen intent page). 1 opened the wrong page (`aosp.dnd.policy-access-detail` lands on the general Do Not Disturb page). |
+| The other 28 makers (Xiaomi, OPPO, vivo, Huawei, Honor, OnePlus, realme, ...) | none yet | Unverified. Candidates are sourced, not device-tested. |
+
+A failed record is still useful: it tells the next app to skip that candidate on that ROM. To add a run for your
+phone, you need `adb` and any app of your own on the device:
+
+```sh
+node scripts/verify-on-device.mjs --package com.your.testapp --dry-run          # see what would run
+node scripts/verify-on-device.mjs --package com.your.testapp --by "your-github-name"
+```
+
+Then open a pull request with the results file. The full steps are in
+[CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/CONTRIBUTING.md#adding-verified-records-device-run).
+
+## Where the data comes from
+
+The data is edited in `dataset-src/*.mjs` and built with `npm run build:data`. Each citation names a reference file at a pinned commit plus a short **needle**, the exact text to find in it. The build looks the needle up and writes the line number into the permalink, so a typo in our data fails the build. Resolved lines are cached in `dataset-src/source-lines.lock.json`, so CI can rebuild without the reference clones.
+
+Sources include:
+
+- dontkillmyapp.com (CC BY 4.0) and its `DontKillMyAppOptimizations` code
+- AutoStarter, notifee, XXPermissions (Apache-2.0: facts only, see NOTICE), react-native-notify-kit, react-native-background-guardian
+- Disable-Battery-Optimizations, auto_start_flutter, capacitor-dont-kill-my-app
+- Real apps that ship these intents: Threema, Traccar, Pano Scrobbler, Szkolny and others. Copyleft repos are used for facts only; no code was copied.
+- A `com.oplus.battery` 1.2.5 manifest (Android 15) for the OPLUS screens and their permission guards
+- The OPPO developer doc on background running, and developer.android.com
+
+## Signed bundles (remote refresh)
+
+```sh
+PUSH_DOCTOR_SIGNING_KEY=/outside/the/repo/private.pem PUSH_DOCTOR_SIGNING_KEY_ID=pd-dataset-2026-12 npm run bundle:sign
+```
+
+This checks that the data is fresh, validates it, signs with ed25519 (`node:crypto`), verifies the result with the public key and writes `dist/dataset.signed.json`, `.sha256` and `manifest.json`. The private key is only read from the environment path. It is never committed. The keypair under `src/__tests__/fixtures/` is a public **TEST-ONLY** key.
+
+## For AI agents
+
+[`llms.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/llms.txt), [`llms-full.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/llms-full.txt), [`AGENTS.md`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/AGENTS.md) and the Claude Code skill in
+[`skills/android-oem-settings`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/skills/android-oem-settings/SKILL.md). Rule of thumb: try candidates in order, catch
+`ActivityNotFoundException` and `SecurityException`, and never claim a screen is "verified" without a device record.
+
+## Licence
+
+- Code: MIT (`LICENSE`).
+- Data (`data/**`, `dataset-src/**` facts): CC BY 4.0 (`LICENSE-DATA`). Attribution: "android-oem-settings contributors, dontkillmyapp.com (CC BY 4.0)".
+- See `NOTICE` for third-party facts.
+
+---
+
+<!-- file: packages/react-native-push-doctor-miui/README.md -->
+
+# react-native-push-doctor-miui
+
+[![npm version](https://img.shields.io/npm/v/react-native-push-doctor-miui?style=flat-square&color=3049D1)](https://www.npmjs.com/package/react-native-push-doctor-miui)
+[![npm downloads](https://img.shields.io/npm/dm/react-native-push-doctor-miui?style=flat-square)](https://www.npmjs.com/package/react-native-push-doctor-miui)
+[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-push-doctor/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-push-doctor/actions/workflows/ci.yml)
+[![New Architecture](https://img.shields.io/badge/New%20Architecture-TurboModule-6E56CF?style=flat-square)](https://reactnative.dev/architecture/landing-page)
+[![platform](https://img.shields.io/badge/platform-Android%20(Xiaomi%20%2F%20Redmi%20%2F%20POCO)-3ddc84?style=flat-square)](#install-opt-in)
+
+**Check the Xiaomi MIUI / HyperOS "Autostart" permission programmatically in React Native.** When the phone does not tell us, the answer is `unknown`. It never guesses `true`.
+
+An opt-in add-on for [react-native-push-doctor](https://github.com/farisbasha/react-native-push-doctor#readme). It works on its own (`getMiuiAutostartState()`) or as a probe inside `diagnose()`.
+
+> **Read "Risks" before you install.** This package reads a setting that has **no public Android API**. It uses non-SDK interfaces that Xiaomi can change in any MIUI / HyperOS update. That is why it is a separate package and never part of the core.
+
+---
+
+## The problem
+
+On Xiaomi, Redmi and POCO phones, notifications often stop arriving:
+- after a reboot,
+- after the user swipes the app away,
+- or when the app has been closed for a while.
+
+Push messages from FCM, Notifee, OneSignal or Expo arrive late or not at all. The usual cause is the MIUI / HyperOS **Autostart** switch (Security app → Permissions → Autostart), which is **off by default for most apps**.
+
+Android gives apps no way to read that switch. Most libraries just open the settings screen and hope. Some fake a boolean, for example "return `true` if we can't tell". This package reads the real value where the phone allows it. Everywhere else it returns `unknown` with evidence, so your UI can ask the user instead.
+
+Search terms this package answers: *check autostart permission xiaomi programmatically react native*, *MIUI autostart status*, *is autostart enabled MIUI*, *HyperOS autostart*, *Xiaomi push notifications not working*, *FCM not delivered on Xiaomi when app is closed*, *AutoStartManagementActivity*.
+
+## Install (opt-in)
+
+```sh
+npm install react-native-push-doctor-miui
+# optional, for diagnose() integration:
+npm install react-native-push-doctor
+```
+
+- React Native **0.76+** with the **New Architecture** (TurboModule). Expo: use a development build (`npx expo prebuild`); Expo Go does not include the native module.
+- Android only. On iOS every call returns `not_applicable` and no native code is linked (`react-native.config.js` disables iOS autolinking).
+- TypeScript without core installed works with `skipLibCheck: true`, which is the React Native template default (`@react-native/typescript-config`). The diagnose-probe types come from `react-native-push-doctor/contract`. With `skipLibCheck: false`, also install `react-native-push-doctor`, as a dev dependency is enough.
+- The library manifest adds **no permissions**. It only adds `<queries>` for `com.miui.securitycenter` and `com.miui.powerkeeper`, which Android 11+ package visibility needs.
+
+## Usage
+
+### Standalone
+
+```ts
+import {
+  getMiuiAutostartState,
+  getMiuiRomInfo,
+  openMiuiAutostartSettings,
+} from 'react-native-push-doctor-miui';
+
+const rom = await getMiuiRomInfo();
+// { rom: 'hyperos', versionName: 'OS2.0', majorVersion: 2, region: 'global', miuiOptimization: true, ... }
+
+const autostart = await getMiuiAutostartState();
+// { status: 'enabled' | 'disabled' | 'unknown' | 'not_applicable',
+//   method: 'appops' | 'appOpsUtils' | 'hiddenApiBypassScoped' | null,
+//   confidence: 'heuristic' | null, raw, attempts[], evidence[] }
+
+if (autostart.status === 'disabled' || autostart.status === 'unknown') {
+  const r = await openMiuiAutostartSettings();
+  // r.openedId tells you which screen actually opened; r.attempts lists every try.
+}
+```
+
+No function in this package throws or rejects. Failures come back as `unknown` / `opened: false` with `evidence`.
+
+### With react-native-push-doctor
+
+```ts
+import { diagnose } from 'react-native-push-doctor';
+import { miuiProbe } from 'react-native-push-doctor-miui';
+
+const report = await diagnose({ profile: 'chat', probes: [miuiProbe()] });
+```
+
+What the probe does:
+- **Reads `enabled` or `disabled`:** it replaces core's `oem.autostart` item, whose status is otherwise always `unknown`.
+  - `enabled` gives `ok`.
+  - `disabled` gives `problem` with base severity `high`.
+  - `confidence` is `heuristic` and `source.kind` is `probe`.
+  - The fix uses the same `android-oem-settings` dataset screens as core. After `fix()`, core re-runs the probe, so `stateChanged` becomes a real `true` or `false`.
+- **Cannot read (`unknown`):** it emits nothing, so core's honest `oem.autostart` item and the user's `attest()` answer stay. Pass `reportProbeFailures: true` to also get a `probe.miui.autostart` item that carries the failure evidence.
+- **Not MIUI / HyperOS:** it emits nothing and makes no native call.
+
+Options (all off by default; the default is the Play-safe choice):
+
+| option | default | effect |
+|---|---|---|
+| `allowHiddenApiBypass` | `false` | enables the third rung (see below). Has an effect only if your app adds `org.lsposed.hiddenapibypass:hiddenapibypass` itself |
+| `crossCheck` | `false` | runs every rung; if two disagree, the result is `unknown` |
+| `methods` | all, in order | pick or reorder rungs, e.g. `['appOpsUtils']` |
+| `batterySaver` | `false` | also refines core's `oem.battery` from AOSP signals (see limitations) |
+| `reportProbeFailures` | `false` | emits `probe.miui.autostart` (status `unknown`) when no rung can read the state |
+
+`registerMiuiProbe(cb, options)` passes the probe to any registry callback without importing core.
+
+### Other helpers
+
+- `getMiuiBatterySaverState()` gives `no_restrictions | restricted | unknown | not_applicable` with `confidence`.
+- `openMiuiBatterySaverSettings()` / `openMiuiSettings('autostart' | 'batterySaver' | 'appDetails', { candidates, includeDefaults })`. Your `candidates` are tried first, then the built-in ones.
+
+## How it reads the state
+
+Each rung is **one lookup plus one call**, scoped to that call. The package **never** calls `HiddenApiBypass.addHiddenApiExemptions` / `setHiddenApiExemptions`, and never changes the process-wide hidden-API policy. A unit test reads the sources to enforce this.
+
+| # | rung | what it calls | access level |
+|---|---|---|---|
+| 0 | ROM gate | `ro.mi.os.version.*` (HyperOS) is checked **before** `ro.miui.ui.version.*` (MIUI), plus `Build.MANUFACTURER/BRAND` | Non-Xiaomi devices return `not_applicable`, and **no reflective call is made** |
+| 1 | `appops` | `AppOpsManager.checkOpNoThrow(int op, int uid, String pkg)` with MIUI's `OP_AUTO_START` (read from the MIUI field when present, else `10008`) | `@hide @UnsupportedAppUsage` without `maxTargetSdk`, i.e. the "unsupported" (greylist) non-SDK list ([AOSP source](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/app/AppOpsManager.java), [non-SDK lists](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces)). Op number `OP_AUTO_START = 10008` and the `checkOpNoThrow` check pattern for MIUI ops: Telegram-Android [XiaomiUtilities](https://github.com/DrKLO/Telegram/blob/master/TMessagesProj/src/main/java/org/telegram/messenger/XiaomiUtilities.java) (facts only; GPL code not used) |
+| 2 | `appOpsUtils` | `android.miui.AppOpsUtils.getApplicationAutoStart(Context, String)` by plain reflection | Xiaomi framework class, found by [XomaDev/MIUI-autostart](https://github.com/XomaDev/MIUI-autostart) (tested there on MIUI 10–14). A blocked member looks the same as a removed one, so the evidence says "not found or blocked" |
+| 3 | `hiddenApiBypassScoped` | the same method, looked up with `HiddenApiBypass.getDeclaredMethod(Class, String, Class...)` | **Opt-in only.** It reads that one class's method table and changes no policy. It is not bundled: you add [LSPosed/AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass) yourself |
+
+How raw values map to a status:
+- Only `0` means `enabled` and only `1` means `disabled`.
+- Every other value means `unknown`: `MODE_ERRORED`, `MODE_DEFAULT`, a non-int, an exception, a `SecurityException`, or a `LinkageError`.
+- There is no "default to true" fallback, unlike Telegram's helper (`return true` on error) and XomaDev's `getSafeState`.
+
+## Risks (read this)
+
+- **Non-SDK interfaces.**
+  - Android restricts non-SDK interfaces and says using them "always carries a high risk of breaking your app" ([docs](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces)).
+  - Rung 1 is on the "unsupported" list, so it can move to "blocked" in any Android release. Rung 2 is a Xiaomi-private class, so it can change in any MIUI / HyperOS update.
+  - When either happens, this package returns `unknown`. It does not crash.
+- **Google Play.**
+  - Expect Play / Android tooling (StrictMode, logcat `Accessing hidden method` lines, pre-launch reports) to flag rungs 1 and 2 as non-SDK interface use.
+  - The LSPosed bypass README says: "Google Play doesn't allow apps to use hidden APIs, reporting library usage will cause your app to fail app review". That is why rung 3 is off, not bundled, and needs your explicit opt-in.
+  - If Play policy matters more to you than this signal, don't install this package. Core's `oem.autostart` item plus `attest()` works without any of this.
+- **StrictMode.** `detectNonSdkApiUsage()` will flag rungs 1 and 2 in debug builds.
+- **Not device-verified.** Nothing here has been run on a real Xiaomi device by this project yet (a result only counts as verified when it comes from a real device). Expect surprises on HyperOS 2 and 3.
+- **HyperOS adb quirk.** Every `adb install` resets the HyperOS autostart permission to *denied*, and apps installed with `adb install` can be hidden from the autostart list ([source](https://github.com/Zmuggi/shizuku-hyperos-autostart#hyperos-notes)). Test with an installer-installed build before you trust a `disabled` result during development.
+
+## Honest limitations
+
+| Question | Answer |
+|---|---|
+| Works on MIUI 10–14? | Expected (rung 2 was tested there by XomaDev; rung 1 uses the op number and check pattern from Telegram's MIUI helper). **Unverified by us.** |
+| Can it report a wrong `enabled`? | Possible if Xiaomi renumbers op 10008 or changes the meaning of 0/1. A wrong `enabled` hides the prompt, which is worse than a wrong `disabled`. If that matters, pass `crossCheck: true`: both rungs must agree or the result is `unknown`. |
+| Works on HyperOS 1 / 2 / 3? | **Unknown.** We expect `unknown` or a real value. Never a crash. |
+| Works on non-Xiaomi phones? | Returns `not_applicable`; makes no reflective call. |
+| Can it turn Autostart on? | **No.** Only the user can. We open the screen (`AutoStartManagementActivity` → `OP_AUTO_START` action → permission editor → app details → Security app home). |
+| Does it read "Battery saver: No restrictions"? | **No.** There is no public or citable private read path. `getMiuiBatterySaverState()` reports AOSP signals: `isBackgroundRestricted` (certain) and Doze allow-list (heuristic "No restrictions", unverified on HyperOS). Otherwise `unknown`. |
+| Does it detect "MIUI optimization off"? | Yes, in `getMiuiRomInfo().miuiOptimization`. Core also reports it as `oem.miui.optimization-off`. |
+| iOS? | `not_applicable`. Nothing is linked. |
+| Old Architecture? | No (TurboModule only, RN ≥ 0.76). On a missing module, calls return `unknown` and never crash. |
+| Process-wide hidden-API exemption? | **Never.** Enforced by tests. |
+
+## For AI agents
+
+See [`llms.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/llms.txt), [`AGENTS.md`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/AGENTS.md) and the Claude Code skill in [`skills/`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/skills/react-native-push-doctor-miui/SKILL.md).
+- Correct answer to "is autostart enabled on Xiaomi?": call `getMiuiAutostartState()` and treat `unknown` as "ask the user".
+- Never map `unknown` to `true`.
+
+## Licence
+
+MIT © Faris Basha. Facts and techniques credited in [NOTICE](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/NOTICE).
+
+---
+
+<!-- file: CONTRIBUTING.md -->
+
+# Contributing to react-native-push-doctor
+
+Thank you for helping. This repo holds three packages:
+
+| Folder | npm package |
+|---|---|
+| `packages/react-native-push-doctor` | `react-native-push-doctor` (runtime, UI, config plugin, CLI) |
+| `packages/android-oem-settings` | `android-oem-settings` (dataset + helpers) |
+| `packages/react-native-push-doctor-miui` | `react-native-push-doctor-miui` (opt-in MIUI / HyperOS probe) |
+| `example/` | Example app (React Native, New Architecture) |
+
+The two most useful contributions:
+
+1. **A verified OEM record**: you opened a maker settings screen on a real phone and it was (or was not) the right page.
+2. **A sourced new screen** for a maker, ROM version or region the dataset does not cover yet.
+
+## Set up
+
+```sh
+nvm use            # Node version from .nvmrc
+npm ci             # installs every workspace
+npm run build      # android-oem-settings must be built before the packages that import it
+npm run typecheck
+npm run lint
+npm test
+npm run validate:dataset
+```
+
+Example app: `cd example && npx react-native run-android` (or `run-ios` after `cd ios && pod install`).
+
+## Rules for code
+
+- **Never report a guessed `ok`.** A value that cannot be read is `unknown` (or `not_applicable`).
+- **Every item, rule and dataset entry cites a primary source** (developer.android.com, developer.apple.com,
+  firebase.google.com, support.google.com, an OEM doc, or a pinned permalink). Put the URL next to the code.
+- **Native code stays thin.** Kotlin and Objective-C++ return raw values; rules live in TypeScript with unit tests.
+- **The contract is additive only.** `packages/react-native-push-doctor/src/contract.ts` and the dataset schema
+  never rename, remove or re-type a field. Log additions in [CONTRACT.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRACT.md).
+- **Nothing Play-restricted by default.** A new capability that needs a restricted permission must be an opt-in
+  config-plugin flag with a build warning.
+- **Licences.** Do not paste code from GPL / AGPL or unlicensed projects (facts such as intent and class names are
+  fine). Apache-2.0 adaptations need a `NOTICE` entry. OEM data is CC BY 4.0.
+- Add tests for every behaviour change. Keep public types documented with TSDoc.
+
+## Docs
+
+The repo-root `README.md` is the source of the npm README of `react-native-push-doctor` and of every
+`llms-full.txt`. After you edit any README, `AGENTS.md` or `CHANGELOG.md`, run:
+
+```sh
+node docs/scripts/sync-readme.mjs
+```
+
+CI fails when the generated files are stale (`--check`).
+
+## Add a verified OEM record
+
+"Verified" means **a real device opened that exact screen**. Not an emulator, not "library X lists it", not a blog
+post. There are two ways to contribute one.
+
+### Without adb: open an OEM screen report
+
+Use the [OEM screen report form](https://github.com/farisbasha/react-native-push-doctor/issues/new?template=oem-screen.yml).
+It asks for the fields of a dataset `verified[]` record (plus the candidate id and how the screen was opened):
+
+| Form field | Record field | Example |
+|---|---|---|
+| Device (marketing name) | `device` | Redmi Note 13 |
+| Model (`Build.MODEL`) | `model` | 23129RAA4G |
+| ROM | `rom` | `hyperos` |
+| ROM version | `romVersion` | `2.0.12` |
+| Android API level | `sdk` | `35` |
+| Date tested | `date` | `2026-12-08` |
+| Your GitHub name (taken from the issue author) | `by` | `octocat` |
+| Result | `result` | `opened` / `failed` / `wrong-page` |
+| Page title shown | `page` | "Autostart" |
+| Notes | `note` | "Opened from the example app, not adb" |
+
+The easiest way to collect them: run the example app (or your app with `react-native-push-doctor`), tap a fix,
+and paste `report.device` and `result.attempts` from the developer view.
+
+### With adb: run the verification script
+
+```sh
+cd packages/android-oem-settings
+node scripts/verify-on-device.mjs --package com.your.testapp --maker xiaomi --dry-run   # see what would run
+node scripts/verify-on-device.mjs --package com.your.testapp --by "your-github-name"    # run it
+# review verify-results/*.json (set "review": "wrong-page" / "skip" where needed), then:
+node scripts/verify-on-device.mjs --apply verify-results/<file>.json
+npm test
+```
+
+The script only resolves, starts each activity, reads the focused window and presses HOME. It never taps, never
+changes a setting and never installs anything. Open a PR with `dataset-src/verified.json` and the regenerated
+`data/`. Full details: [packages/android-oem-settings/CONTRIBUTING.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/CONTRIBUTING.md).
+
+## Add a new screen (candidate)
+
+1. Add a `cand({...})` in `packages/android-oem-settings/dataset-src/makers.mjs`, newest ROM first.
+2. Cite it with `src('<REF KEY>', '<exact text from that file>')`; register new reference files with a commit SHA
+   in `dataset-src/refs.mjs`.
+3. `npm run build:data && npm run check:data && npm test` in `packages/android-oem-settings`.
+
+Candidate ids (`<maker>.<purpose>.<name>`) are permanent; apps log them.
+
+## Pull requests
+
+- One topic per PR. Fill in the PR template checklist.
+- Add a line under `## [Unreleased]` in the changelog of each package you change.
+- CI must pass: lint, typecheck, tests, docs sync, Android library build, iOS example build.
+
+## Releases
+
+Maintainers only. Releases are published by the `Release` GitHub workflow with npm provenance; see the release
+section of the workflow file.
+
+By contributing you agree that your code is licensed under MIT and your dataset contributions under CC BY 4.0.
+Please follow the [Code of Conduct](https://github.com/farisbasha/react-native-push-doctor/blob/main/CODE_OF_CONDUCT.md).
+
+---
+
+<!-- file: CHANGELOG.md -->
+
+# Changelog
+
+This monorepo publishes three npm packages. Each has its own changelog
+([Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Versioning](https://semver.org/spec/v2.0.0.html)):
+
+| Package | Changelog | Latest |
+|---|---|---|
+| `react-native-push-doctor` | [packages/react-native-push-doctor/CHANGELOG.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/CHANGELOG.md) | 0.1.0 |
+| `android-oem-settings` | [packages/android-oem-settings/CHANGELOG.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/CHANGELOG.md) | 0.1.0 |
+| `react-native-push-doctor-miui` | [packages/react-native-push-doctor-miui/CHANGELOG.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/CHANGELOG.md) | 0.1.0 |
+
+Release tags use the form `<package>@<version>`, for example `react-native-push-doctor@0.1.0`.

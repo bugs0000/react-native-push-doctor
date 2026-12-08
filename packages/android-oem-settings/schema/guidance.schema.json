@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/farisbasha/react-native-push-doctor/packages/android-oem-settings/schema/guidance.schema.json",
+  "title": "android-oem-settings guidance",
+  "description": "Per-maker manual steps, risk ranking, links and open conflicts. Companion of dataset.schema.json (data/guidance/guidance.json). Licence CC-BY-4.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "datasetVersion", "license", "attribution", "placeholders", "riskScale", "ranking", "makers", "generic", "conflicts"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "datasetVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+    "license": { "type": "string" },
+    "attribution": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "placeholders": { "type": "array", "items": { "type": "string", "pattern": "^\\{[a-zA-Z]+\\}$" } },
+    "riskScale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severe", "high", "moderate", "low", "minimal"],
+      "properties": {
+        "severe": { "type": "string" },
+        "high": { "type": "string" },
+        "moderate": { "type": "string" },
+        "low": { "type": "string" },
+        "minimal": { "type": "string" }
+      }
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rank", "maker", "name", "aggressiveness", "risk", "dkmaPosition", "inferred"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "maker": { "type": "string" },
+          "name": { "type": "string" },
+          "aggressiveness": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "risk": { "$ref": "#/$defs/risk" },
+          "dkmaPosition": { "type": ["integer", "null"] },
+          "inferred": { "type": "boolean" }
+        }
+      }
+    },
+    "makers": { "type": "object", "additionalProperties": { "$ref": "#/$defs/maker" } },
+    "generic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "steps", "sources"],
+      "properties": {
+        "summary": { "type": "string" },
+        "steps": { "$ref": "#/$defs/steps" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "candidates", "status", "resolution"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "candidates": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["open", "resolved"] },
+          "resolution": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "risk": { "enum": ["severe", "high", "moderate", "low", "minimal"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "retrieved": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}" },
+        "note": { "type": "string" }
+      }
+    },
+    "steps": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "autostart", "battery", "battery-optimization", "battery-usage-detail", "background-activity", "app-launch",
+          "sleeping-apps", "power-saver", "app-details", "notifications", "channel-notifications", "permissions",
+          "full-screen-intent", "exact-alarm", "dnd", "data-saver", "unused-app-restrictions", "manager-home", "settings",
+          "lock-in-recents"
+        ]
+      },
+      "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+    },
+    "maker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "risk", "aggressiveness", "aggressivenessInferred", "dkmaPosition", "summary", "steps", "links", "sources"],
+      "properties": {
+        "name": { "type": "string" },
+        "risk": { "$ref": "#/$defs/risk" },
+        "aggressiveness": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "aggressivenessInferred": { "type": "boolean" },
+        "dkmaPosition": { "type": ["integer", "null"] },
+        "summary": { "type": "string" },
+        "steps": { "$ref": "#/$defs/steps" },
+        "quirks": { "type": "array", "items": { "type": "string" } },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url"],
+            "properties": { "title": { "type": "string" }, "url": { "type": "string" } }
+          }
+        },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      }
+    }
+  }
+}

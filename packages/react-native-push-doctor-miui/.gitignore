@@ -1,0 +1,7 @@
+node_modules/
+lib/
+tools/android-core-check/.gradle/
+tools/android-core-check/.kotlin/
+tools/android-core-check/build/
+android/build/
+android/.cxx/

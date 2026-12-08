@@ -1,0 +1,32 @@
+node_modules/
+lib/
+dist/
+coverage/
+*.log
+.DS_Store
+*.tgz
+# android
+android/build/
+android/.gradle/
+android/.cxx/
+android/local.properties
+example/android/app/build/
+example/android/build/
+example/android/.gradle/
+example/android/.kotlin/
+.kotlin/
+# ios
+example/ios/Pods/
+example/ios/build/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+# secrets: never commit private signing keys
+*.pem
+*.key
+*private*.b64
+**/android/build/
+**/android/.cxx/
+**/plugin/build/
+
+# device-run raw output (kept locally)
+/results/

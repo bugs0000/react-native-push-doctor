@@ -1,0 +1,56 @@
+// react-native-push-doctor Android library (TurboModule, New Architecture only).
+ext.PushDoctor = [
+  minSdkVersion: 24,
+  compileSdkVersion: 36
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+  return PushDoctor[prop]
+}
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+apply plugin: "com.facebook.react"
+
+android {
+  namespace "com.pushdoctor"
+  compileSdkVersion getExtOrDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrDefault("minSdkVersion")
+    consumerProguardFiles "consumer-rules.pro"
+  }
+
+  buildFeatures {
+    buildConfig false
+  }
+
+  lint {
+    disable "GradleDependency"
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+  // PackageManagerCompat.getUnusedAppRestrictionsStatus (hibernation, androidx.core >= 1.7.0).
+  implementation "androidx.core:core:1.13.1"
+  // getUnusedAppRestrictionsStatus returns a ListenableFuture. androidx.core only has it
+  // on its runtime classpath, so declare the tiny official artifact for compilation.
+  // (If the app ships full Guava, Guava's 9999.0-empty marker wins and Guava supplies the class.)
+  implementation "com.google.guava:listenablefuture:1.0"
+  // OPTIONAL at runtime: only used when the app already ships Firebase Messaging / Play services.
+  // Every reference sits in a holder class that is touched only after a Class.forName() check.
+  // Compile against 24.0.0 on purpose: 25+ ships Kotlin 2.1 metadata, which the Kotlin 1.9
+  // compiler of RN 0.76-0.77 rejects ("compiled with an incompatible version of Kotlin").
+  // Only long-stable Java APIs are used (getToken, isAutoInitEnabled, RemoteMessage priorities);
+  // at runtime the app's own (newer) firebase-messaging is used.
+  compileOnly "com.google.firebase:firebase-messaging:24.0.0"
+  compileOnly "com.google.android.gms:play-services-base:18.11.1"
+}

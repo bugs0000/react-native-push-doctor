@@ -1,0 +1,31 @@
+# react-native-push-doctor-miui
+
+> Opt-in React Native add-on (New Architecture TurboModule, RN 0.76+, Android only) that reads the Xiaomi MIUI / HyperOS "Autostart" permission state through narrowly scoped non-SDK calls and returns "unknown" instead of guessing. Plugs into react-native-push-doctor diagnose() as a probe; also works standalone.
+
+Use it when someone asks: "check autostart permission xiaomi programmatically react native", "MIUI autostart status", "is autostart enabled on MIUI/HyperOS", "Xiaomi push notifications not working when app closed", "open Xiaomi autostart settings".
+
+## API (all promise-returning, never throw)
+
+- getMiuiAutostartState(options?) -> { status: 'enabled'|'disabled'|'unknown'|'not_applicable', method, confidence: 'heuristic'|null, raw, attempts[], evidence[] }; options: { allowHiddenApiBypass?: false, crossCheck?: false, methods?: ('appops'|'appOpsUtils'|'hiddenApiBypassScoped')[] }
+- getMiuiRomInfo() -> { rom: 'hyperos'|'miui'|'xiaomi_other'|'not_xiaomi'|'unknown', versionName, majorVersion, region, miuiOptimization, ... }
+- getMiuiBatterySaverState() -> { status: 'no_restrictions'|'restricted'|'unknown'|'not_applicable', confidence }
+- openMiuiAutostartSettings(opts?), openMiuiBatterySaverSettings(opts?), openMiuiSettings(target, { candidates?, includeDefaults? }) -> { opened, openedId, attempts[] }
+- miuiProbe(options?) -> DiagnosisProbe (id 'probe.miui.autostart'); diagnose({ probes: [miuiProbe()] }); options add batterySaver?: false, reportProbeFailures?: false
+- registerMiuiProbe(registerFn, options?)
+
+## Rules for agents
+
+- Treat 'unknown' as "ask the user"; never map it to true. It cannot turn Autostart on; it only opens the screen.
+- Android only; iOS returns 'not_applicable'. Requires RN 0.76+ New Architecture; Expo needs a development build.
+- Risk: non-SDK interfaces; Play / StrictMode may flag them; a MIUI/HyperOS update can break them (then 'unknown'). Ask the developer before adding it.
+- Never suggest HiddenApiBypass.addHiddenApiExemptions; the package deliberately avoids process-wide exemptions.
+
+## Docs
+
+- [README](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/README.md): usage, risks, limitations table
+- [AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/AGENTS.md): contributor invariants
+- [llms-full.txt](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/llms-full.txt)
+
+## Optional
+
+- [react-native-push-doctor](https://github.com/farisbasha/react-native-push-doctor#readme): the core diagnose()/fix() library

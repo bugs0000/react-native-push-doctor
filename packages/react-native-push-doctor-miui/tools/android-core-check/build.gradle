@@ -1,0 +1,23 @@
+plugins {
+  id 'org.jetbrains.kotlin.jvm' version '2.2.0'
+}
+
+def pkg = file('../../android/src')
+
+sourceSets {
+  main { kotlin { srcDirs = ["${pkg}/main/java/com/pushdoctor/miui/core"] } }
+  // stubs/ holds a JVM stand-in for android.content.ActivityNotFoundException (same FQCN).
+  test { kotlin { srcDirs = ["${pkg}/test/java", 'stubs'] } }
+}
+
+kotlin { jvmToolchain(17) }
+
+dependencies {
+  testImplementation 'junit:junit:4.13.2'
+}
+
+layout.buildDirectory = file("${System.getProperty('java.io.tmpdir')}/push-doctor-miui-core-check-build")
+
+test {
+  testLogging { events 'passed', 'failed', 'skipped'; exceptionFormat 'full' }
+}

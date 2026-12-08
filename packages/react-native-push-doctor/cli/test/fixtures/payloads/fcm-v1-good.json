@@ -1,0 +1,36 @@
+{
+  "message": {
+    "token": "device-token",
+    "notification": {
+      "title": "Order ready",
+      "body": "Your order #42 is ready"
+    },
+    "data": {
+      "orderId": "42"
+    },
+    "android": {
+      "priority": "HIGH",
+      "notification": {
+        "channel_id": "orders"
+      }
+    },
+    "apns": {
+      "headers": {
+        "apns-push-type": "alert",
+        "apns-priority": "10"
+      },
+      "payload": {
+        "aps": {
+          "alert": {
+            "title": "Order ready"
+          },
+          "mutable-content": 1,
+          "interruption-level": "time-sensitive"
+        }
+      }
+    },
+    "fcm_options": {
+      "analytics_label": "order_ready"
+    }
+  }
+}

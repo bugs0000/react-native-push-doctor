@@ -1,0 +1,39 @@
+android-oem-settings
+Copyright (c) 2026 Faris Basha
+
+This product includes facts and logic adapted from the following Apache-2.0
+licensed work. No source code was copied; the ROM property keys and the
+detection order were re-expressed as data in src/rom.ts.
+
+  DeviceCompat (https://github.com/getActivity/DeviceCompat)
+  Copyright getActivity (Android 轮子哥)
+  Licensed under the Apache License, Version 2.0
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Candidate intents cite their sources per entry ("sources" field). Data from
+dontkillmyapp.com is used under CC BY 4.0.
+
+Facts (intent actions, package and activity names) were also taken from
+these Apache-2.0 projects. No code was copied or adapted:
+
+  XXPermissions (https://github.com/getActivity/XXPermissions)
+  Copyright getActivity. Licensed under the Apache License, Version 2.0
+
+  react-native-notify-kit (https://github.com/marcocrupi/react-native-notify-kit)
+  and notifee (https://github.com/invertase/notifee), Apache License 2.0
+
+  AutoStarter (https://github.com/judemanutd/AutoStarter), MIT;
+  traccar-client-android (https://github.com/traccar/traccar-client-android),
+  Apache License 2.0; Shizako and confund (OPLUS manifest dump),
+  Apache License 2.0
+
+Facts only (no code, no text) were taken from copyleft-licensed apps,
+threema-android (AGPL-3.0), Pano Scrobbler, Szkolny, MP-Manager and
+legado-with-MD3 (GPL-3.0), and from repos without a licence. Intent and component names are facts about
+third-party apps; every one is cited per entry.
+
+dontkillmyapp.com (https://dontkillmyapp.com, urbandroid-team/dont-kill-my-app)
+content is licensed CC BY 4.0. Aggressiveness awards and vendor facts are
+used with attribution; guidance text in data/guidance/guidance.json is
+written in our own words, and every maker links back to its
+dontkillmyapp.com page.

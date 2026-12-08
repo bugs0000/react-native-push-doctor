@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!--
+    No permissions. <queries> only makes the Xiaomi settings apps visible on Android 11+
+    (package visibility). Resolution is used as a hint in evidence, never as a gate.
+    https://developer.android.com/training/package-visibility/declaring
+  -->
+  <queries>
+    <package android:name="com.miui.securitycenter" />
+    <package android:name="com.miui.powerkeeper" />
+  </queries>
+</manifest>

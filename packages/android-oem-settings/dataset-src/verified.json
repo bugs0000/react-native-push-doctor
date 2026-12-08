@@ -1,0 +1,411 @@
+{
+  "$comment": "Real-device verification records (an intent actually opened on a real device). Keyed by candidate id. Written ONLY by scripts/verify-on-device.mjs --apply after a human reviewed the results file. Do not hand-edit.",
+  "records": {
+    "samsung.battery.lool-battery-activity": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatteryActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatteryActivity"
+      }
+    ],
+    "samsung.battery.action-battery": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatteryActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatteryActivity"
+      }
+    ],
+    "samsung.battery.lool-battery-activity-legacy": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "samsung.battery.sm-battery-activity": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "samsung.battery.sm-battery-activity-new-path": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "samsung.battery.sm-cn-battery-activity": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "samsung.sleeping-apps.checkable-app-list": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.samsung.android.lool/com.samsung.android.sm.battery.ui.usage.CheckableAppListActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.samsung.android.lool/com.samsung.android.sm.battery.ui.setting.AppRestrictionActivity"
+      }
+    ],
+    "samsung.autostart.sm-cn-auto-run": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "samsung.autostart.memorymanager-ram": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error type 3"
+      }
+    ],
+    "aosp.battery-usage-detail.view-advanced": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.SubSettings",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.SubSettings"
+      }
+    ],
+    "aosp.background-activity.view-advanced": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.SubSettings",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.SubSettings"
+      }
+    ],
+    "aosp.battery-optimization.list": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$HighPowerApplicationsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$HighPowerApplicationsActivity"
+      }
+    ],
+    "aosp.power-saver.settings": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.samsung.android.lool/com.samsung.android.sm.battery.ui.mode.BatterySaverSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.samsung.android.lool/com.samsung.android.sm.powermode.ui.PowerModeSettingsActivity"
+      }
+    ],
+    "aosp.battery.power-usage-summary": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.samsung.android.lool/com.samsung.android.sm.battery.ui.graph.PowerUsageSummary",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.samsung.android.lool/com.samsung.android.sm.battery.ui.graph.DailyUsageGraphActivity"
+      }
+    ],
+    "aosp.notifications.app": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$AppNotificationSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$AppNotificationSettingsActivity"
+      }
+    ],
+    "aosp.notifications.app-legacy": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$AppNotificationSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$AppNotificationSettingsActivity"
+      }
+    ],
+    "aosp.notifications.all-apps": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$NotificationAppListActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$NotificationAppListActivity"
+      }
+    ],
+    "aosp.full-screen-intent.manage": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "failed",
+        "model": "SM-A226B",
+        "page": "com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity",
+        "note": "adb am start (shell uid, not an app uid); am: not-found Error: Activity not started, unable to resolve Intent { act=android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT dat=package: flg=0x10000000 }"
+      }
+    ],
+    "aosp.exact-alarm.request": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$AlarmsAndRemindersActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$AlarmsAndRemindersActivity"
+      }
+    ],
+    "aosp.exact-alarm.request-list": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$AlarmsAndRemindersActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$AlarmsAndRemindersActivity"
+      }
+    ],
+    "aosp.dnd.priority": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$ZenModeSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$ZenModeSettingsActivity"
+      }
+    ],
+    "aosp.dnd.policy-access-detail": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "wrong-page",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$ZenModeSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$ZenAccessDetailSettingsActivity"
+      }
+    ],
+    "aosp.dnd.policy-access": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$ZenAccessSettingsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$ZenAccessSettingsActivity"
+      }
+    ],
+    "aosp.data-saver.app": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.datausage.AppDataUsageActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.datausage.AppDataUsageActivity"
+      }
+    ],
+    "aosp.unused-app-restrictions.auto-revoke": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.applications.InstalledAppDetails",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.applications.InstalledAppDetailsTop"
+      }
+    ],
+    "aosp.app-details.package": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.applications.InstalledAppDetails",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.applications.InstalledAppDetailsTop"
+      }
+    ],
+    "aosp.settings.manage-applications": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$ManageApplicationsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$ManageApplicationsActivity"
+      }
+    ],
+    "aosp.settings.application": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.Settings$ManageApplicationsActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.Settings$ManageApplicationsActivity"
+      }
+    ],
+    "aosp.settings.root": [
+      {
+        "device": "samsung SM-A226B",
+        "rom": "oneui",
+        "romVersion": "5.1.0",
+        "sdk": 33,
+        "date": "2026-12-08",
+        "by": "maintainer (Samsung A22)",
+        "result": "opened",
+        "model": "SM-A226B",
+        "page": "com.android.settings/com.android.settings.homepage.SettingsHomepageActivity",
+        "note": "adb am start (shell uid, not an app uid); am: launched com.android.settings/.homepage.SettingsHomepageActivity"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!--
+    react-native-push-doctor declares ONE normal permission (below), NO
+    policy-sensitive permission and NO components here. Policy-sensitive permissions (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+    USE_FULL_SCREEN_INTENT, SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM) and the
+    optional receivers are added only by the Expo config plugin flags (or by
+    hand, see README "Bare React Native").
+
+    <queries> only makes OEM settings packages visible on API 30+ so the
+    resolution HINT works; launching never depends on it
+    (https://developer.android.com/training/package-visibility).
+    GENERATED from android-oem-settings by scripts/gen-queries.mjs.
+  -->
+
+  <!--
+    ACCESS_NETWORK_STATE: normal, install-time permission (no prompt, no Play
+    declaration). ConnectivityManager.getRestrictBackgroundStatus() needs it on
+    every API level the probe runs on (24+), although the reference page does
+    not say so; without it the call throws SecurityException and
+    android.data-saver.restricted can only be "unknown".
+    API 31+: ConnectivityService.getRestrictBackgroundStatusByCaller() calls
+      enforceAccessPermission() -> enforceCallingOrSelfPermission(ACCESS_NETWORK_STATE)
+      https://android.googlesource.com/platform/packages/modules/Connectivity/+/refs/tags/android-13.0.0_r1/service/src/com/android/server/ConnectivityService.java
+    API 24-30: NetworkPolicyManagerService.getRestrictBackgroundByCaller()
+      enforceCallingOrSelfPermission(ACCESS_NETWORK_STATE, TAG)
+      https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-7.0.0_r1/services/core/java/com/android/server/net/NetworkPolicyManagerService.java
+  -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <queries>
+    <!-- BEGIN GENERATED OEM PACKAGES -->
+    <package android:name="com.asus.mobilemanager" />
+    <package android:name="com.bairenkeji.icaller" />
+    <package android:name="com.color.oppoguardelf" />
+    <package android:name="com.color.safecenter" />
+    <package android:name="com.coloros.oppoguardelf" />
+    <package android:name="com.coloros.safe" />
+    <package android:name="com.coloros.safecenter" />
+    <package android:name="com.evenwell.powersaving.g3" />
+    <package android:name="com.hihonor.systemmanager" />
+    <package android:name="com.htc.pitroad" />
+    <package android:name="com.huawei.systemmanager" />
+    <package android:name="com.iqoo.powersaving" />
+    <package android:name="com.iqoo.secure" />
+    <package android:name="com.lenovo.powersetting" />
+    <package android:name="com.lenovo.security" />
+    <package android:name="com.letv.android.letvsafe" />
+    <package android:name="com.meizu.safe" />
+    <package android:name="com.miui.powerkeeper" />
+    <package android:name="com.miui.securitycenter" />
+    <package android:name="com.oneplus.security" />
+    <package android:name="com.oplus.battery" />
+    <package android:name="com.oplus.safecenter" />
+    <package android:name="com.oppo.safe" />
+    <package android:name="com.samsung.android.lool" />
+    <package android:name="com.samsung.android.sm" />
+    <package android:name="com.samsung.android.sm_cn" />
+    <package android:name="com.samsung.memorymanager" />
+    <package android:name="com.smartisanos.security" />
+    <package android:name="com.smartisanos.securitycenter" />
+    <package android:name="com.transsion.phonemanager" />
+    <package android:name="com.transsion.phonemaster" />
+    <package android:name="com.vivo.abe" />
+    <package android:name="com.vivo.permissionmanager" />
+    <package android:name="com.zte.heartyservice" />
+    <!-- END GENERATED OEM PACKAGES -->
+    <package android:name="com.google.android.gms" />
+  </queries>
+</manifest>

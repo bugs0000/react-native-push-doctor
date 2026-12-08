@@ -1,0 +1,824 @@
+{
+  "$schema": "../schema/dataset.schema.json",
+  "schemaVersion": 1,
+  "datasetVersion": "0.1.0",
+  "generatedAt": "2026-12-07T23:45:00Z",
+  "license": "CC-BY-4.0",
+  "attribution": [
+    {
+      "name": "dontkillmyapp.com (CC-BY-4.0)",
+      "url": "https://dontkillmyapp.com/",
+      "retrieved": "2026-12-07",
+      "note": "aggressiveness scores"
+    },
+    {
+      "name": "study A: OEM battery/notification reliability",
+      "url": "https://github.com/farisbasha/react-native-push-doctor",
+      "retrieved": "2026-12-07",
+      "note": "merged master table, 7 Dec 2026"
+    }
+  ],
+  "makers": {
+    "samsung": {
+      "name": "Samsung",
+      "aliases": {
+        "brands": [
+          "samsung"
+        ],
+        "manufacturers": [
+          "samsung"
+        ]
+      },
+      "roms": [
+        "oneui"
+      ],
+      "aggressiveness": 5,
+      "aggressivenessSource": {
+        "name": "dontkillmyapp.com (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/samsung",
+        "retrieved": "2026-12-07",
+        "note": "award score"
+      },
+      "dkmaUrl": "https://dontkillmyapp.com/samsung",
+      "candidates": [
+        {
+          "id": "samsung.battery.lool-battery-activity",
+          "purpose": "battery",
+          "intent": {
+            "component": {
+              "package": "com.samsung.android.lool",
+              "class": "com.samsung.android.sm.battery.ui.BatteryActivity"
+            }
+          },
+          "opensFor": "home",
+          "roms": [
+            "oneui"
+          ],
+          "notes": "Opens the battery screen, not 'Never sleeping apps' (AutoStarter #86).",
+          "sources": [
+            {
+              "name": "AutoStarter",
+              "url": "https://github.com/judemanutd/AutoStarter",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "react-native-notify-kit",
+              "url": "https://github.com/marcocrupi/react-native-notify-kit",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "auto_start_flutter",
+              "url": "https://github.com/seena98/auto_start_flutter",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "samsung.battery.lool-battery-activity-legacy",
+          "purpose": "battery",
+          "intent": {
+            "component": {
+              "package": "com.samsung.android.lool",
+              "class": "com.samsung.android.sm.ui.battery.BatteryActivity"
+            }
+          },
+          "opensFor": "home",
+          "roms": [
+            "oneui"
+          ],
+          "sources": [
+            {
+              "name": "AutoStarter",
+              "url": "https://github.com/judemanutd/AutoStarter",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "samsung.permissions.appops-details",
+          "purpose": "permissions",
+          "intent": {
+            "component": {
+              "package": "com.android.settings",
+              "class": "com.android.settings.Settings$AppOpsDetailsActivity"
+            },
+            "data": "package:{package}",
+            "extras": [
+              {
+                "key": ":settings:show_fragment_args",
+                "type": "bundle",
+                "value": [
+                  {
+                    "key": "package",
+                    "type": "string",
+                    "value": "{package}"
+                  }
+                ]
+              }
+            ]
+          },
+          "opensFor": "app",
+          "sources": [
+            {
+              "name": "XXPermissions",
+              "url": "https://github.com/getActivity/XXPermissions",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        }
+      ]
+    },
+    "xiaomi": {
+      "name": "Xiaomi",
+      "aliases": {
+        "brands": [
+          "xiaomi",
+          "redmi",
+          "poco"
+        ],
+        "manufacturers": [
+          "xiaomi"
+        ]
+      },
+      "roms": [
+        "hyperos",
+        "miui"
+      ],
+      "aggressiveness": 5,
+      "aggressivenessSource": {
+        "name": "dontkillmyapp.com (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/xiaomi",
+        "retrieved": "2026-12-07",
+        "note": "award score"
+      },
+      "dkmaUrl": "https://dontkillmyapp.com/xiaomi",
+      "candidates": [
+        {
+          "id": "xiaomi.autostart.securitycenter",
+          "purpose": "autostart",
+          "intent": {
+            "component": {
+              "package": "com.miui.securitycenter",
+              "class": "com.miui.permcenter.autostart.AutoStartManagementActivity"
+            }
+          },
+          "opensFor": "list",
+          "roms": [
+            "hyperos",
+            "miui"
+          ],
+          "sources": [
+            {
+              "name": "AutoStarter",
+              "url": "https://github.com/judemanutd/AutoStarter",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "XXPermissions",
+              "url": "https://github.com/getActivity/XXPermissions",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "xiaomi.autostart.op-auto-start",
+          "purpose": "autostart",
+          "intent": {
+            "action": "miui.intent.action.OP_AUTO_START",
+            "categories": [
+              "android.intent.category.DEFAULT"
+            ]
+          },
+          "opensFor": "list",
+          "roms": [
+            "miui"
+          ],
+          "sources": [
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "xiaomi.battery.power-hide-mode",
+          "purpose": "battery",
+          "intent": {
+            "action": "miui.intent.action.POWER_HIDE_MODE_APP_LIST",
+            "categories": [
+              "android.intent.category.DEFAULT"
+            ]
+          },
+          "opensFor": "list",
+          "roms": [
+            "miui"
+          ],
+          "notes": "Per-app 'Battery saver: No restrictions' list on older MIUI; probably gone on HyperOS.",
+          "sources": [
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "xiaomi.permissions.app-perm-editor",
+          "purpose": "permissions",
+          "intent": {
+            "action": "miui.intent.action.APP_PERM_EDITOR",
+            "extras": [
+              {
+                "key": "extra_pkgname",
+                "type": "string",
+                "value": "{package}"
+              }
+            ]
+          },
+          "opensFor": "app",
+          "knownFailures": [
+            {
+              "error": "no-effect",
+              "note": "Grants do nothing when MIUI optimisation is off (XXPermissions #38)."
+            }
+          ],
+          "sources": [
+            {
+              "name": "XXPermissions",
+              "url": "https://github.com/getActivity/XXPermissions",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "xiaomi.manager-home.securitycenter",
+          "purpose": "manager-home",
+          "intent": {
+            "launchPackage": "com.miui.securitycenter"
+          },
+          "opensFor": "home",
+          "sources": [
+            {
+              "name": "XXPermissions",
+              "url": "https://github.com/getActivity/XXPermissions",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        }
+      ]
+    },
+    "huawei": {
+      "name": "Huawei",
+      "aliases": {
+        "brands": [
+          "huawei"
+        ],
+        "manufacturers": [
+          "huawei"
+        ]
+      },
+      "roms": [
+        "emui",
+        "harmonyos",
+        "harmonyos-next"
+      ],
+      "aggressiveness": 5,
+      "aggressivenessSource": {
+        "name": "dontkillmyapp.com (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/huawei",
+        "retrieved": "2026-12-07",
+        "note": "award score"
+      },
+      "dkmaUrl": "https://dontkillmyapp.com/huawei",
+      "candidates": [
+        {
+          "id": "huawei.app-launch.startup-normal",
+          "purpose": "app-launch",
+          "intent": {
+            "component": {
+              "package": "com.huawei.systemmanager",
+              "class": "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"
+            }
+          },
+          "opensFor": "list",
+          "knownFailures": [
+            {
+              "error": "SecurityException",
+              "note": "requires com.huawei.permission.external_app_settings.USE_COMPONENT on P30/Nova Android 10",
+              "source": {
+                "name": "AutoStarter #84",
+                "url": "https://github.com/judemanutd/AutoStarter/issues/84",
+                "retrieved": "2026-12-07"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "name": "AutoStarter",
+              "url": "https://github.com/judemanutd/AutoStarter",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        }
+      ]
+    },
+    "asus": {
+      "name": "Asus",
+      "aliases": {
+        "brands": [
+          "asus"
+        ],
+        "manufacturers": [
+          "asus"
+        ]
+      },
+      "roms": [
+        "rogui",
+        "stock"
+      ],
+      "aggressiveness": 4,
+      "aggressivenessSource": {
+        "name": "dontkillmyapp.com (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/asus",
+        "retrieved": "2026-12-07",
+        "note": "award score"
+      },
+      "dkmaUrl": "https://dontkillmyapp.com/asus",
+      "candidates": [
+        {
+          "id": "asus.autostart.function-entry",
+          "purpose": "autostart",
+          "intent": {
+            "component": {
+              "package": "com.asus.mobilemanager",
+              "class": "com.asus.mobilemanager.entry.FunctionActivity"
+            },
+            "data": "mobilemanager://function/entry/AutoStart"
+          },
+          "opensFor": "list",
+          "sources": [
+            {
+              "name": "react-native-notify-kit",
+              "url": "https://github.com/marcocrupi/react-native-notify-kit",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "Disable-Battery-Optimizations",
+              "url": "https://github.com/pvsvamsi/Disable-Battery-Optimizations",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        }
+      ]
+    },
+    "oppo": {
+      "name": "OPPO",
+      "aliases": {
+        "brands": [
+          "oppo"
+        ],
+        "manufacturers": [
+          "oppo"
+        ]
+      },
+      "roms": [
+        "coloros"
+      ],
+      "aggressiveness": 4,
+      "aggressivenessSource": {
+        "name": "dontkillmyapp.com (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/oppo",
+        "retrieved": "2026-12-07",
+        "note": "award score"
+      },
+      "dkmaUrl": "https://dontkillmyapp.com/oppo",
+      "candidates": [
+        {
+          "id": "oppo.autostart.oplus-battery-startup",
+          "purpose": "autostart",
+          "intent": {
+            "component": {
+              "package": "com.oplus.battery",
+              "class": "com.oplus.startupapp.view.StartupAppListActivity"
+            }
+          },
+          "opensFor": "list",
+          "roms": [
+            "coloros"
+          ],
+          "notes": "Not in any reference table; ROM range to be measured.",
+          "sources": [
+            {
+              "name": "auto_start_flutter #30 (adb-observed on OnePlus Ace)",
+              "url": "https://github.com/seena98/auto_start_flutter/issues/30",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        },
+        {
+          "id": "oppo.permissions.coloros-permission-list",
+          "purpose": "permissions",
+          "intent": {
+            "action": "android.settings.APPLICATION_DETAILS_SETTINGS",
+            "data": "package:{package}",
+            "extras": [
+              {
+                "key": "permissionList",
+                "type": "string-array-list",
+                "value": [
+                  "android.permission.POST_NOTIFICATIONS"
+                ]
+              },
+              {
+                "key": "isGetPermission",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "opensFor": "app",
+          "roms": [
+            "coloros"
+          ],
+          "notes": "ColorOS 'blocked permission' jump. Runtime permissions only.",
+          "sources": [
+            {
+              "name": "OPPO open platform doc 12983",
+              "url": "https://open.oppomobile.com/new/developmentDoc/info?id=12983",
+              "retrieved": "2026-12-07"
+            },
+            {
+              "name": "XXPermissions",
+              "url": "https://github.com/getActivity/XXPermissions",
+              "retrieved": "2026-12-07"
+            }
+          ],
+          "verified": []
+        }
+      ]
+    }
+  },
+  "aosp": {
+    "candidates": [
+      {
+        "id": "aosp.battery-usage-detail.view-advanced",
+        "purpose": "battery-usage-detail",
+        "intent": {
+          "action": "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "minSdk": 31,
+        "notes": "Per-app battery page: Unrestricted / Optimized / Restricted. Right target for 'Restricted'.",
+        "sources": [
+          {
+            "name": "XXPermissions RequestIgnoreBatteryOptimizationsPermission",
+            "url": "https://github.com/getActivity/XXPermissions",
+            "retrieved": "2026-12-07",
+            "note": "Not a public Settings constant; works from Android 12 per XX test notes."
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.battery-optimization.request",
+        "purpose": "battery-optimization",
+        "intent": {
+          "action": "android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "transparent": true,
+        "minSdk": 23,
+        "requires": "batteryExemptionRequest",
+        "notes": "Play-policy restricted. Needs REQUEST_IGNORE_BATTERY_OPTIMIZATIONS in the manifest; only via config-plugin flag.",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            "retrieved": "2026-12-07"
+          },
+          {
+            "name": "Doze and App Standby: acceptable use cases",
+            "url": "https://developer.android.com/training/monitoring-device-state/doze-standby",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.battery-optimization.list",
+        "purpose": "battery-optimization",
+        "intent": {
+          "action": "android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS"
+        },
+        "opensFor": "list",
+        "minSdk": 23,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.power-saver.settings",
+        "purpose": "power-saver",
+        "intent": {
+          "action": "android.settings.BATTERY_SAVER_SETTINGS"
+        },
+        "opensFor": "home",
+        "minSdk": 22,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_BATTERY_SAVER_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.battery.power-usage-summary",
+        "purpose": "battery",
+        "intent": {
+          "action": "android.intent.action.POWER_USAGE_SUMMARY"
+        },
+        "opensFor": "home",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/content/Intent#ACTION_POWER_USAGE_SUMMARY",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.notifications.app",
+        "purpose": "notifications",
+        "intent": {
+          "action": "android.settings.APP_NOTIFICATION_SETTINGS",
+          "extras": [
+            {
+              "key": "android.provider.extra.APP_PACKAGE",
+              "type": "string",
+              "value": "{package}"
+            }
+          ]
+        },
+        "opensFor": "app",
+        "minSdk": 26,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_APP_NOTIFICATION_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.channel-notifications.channel",
+        "purpose": "channel-notifications",
+        "intent": {
+          "action": "android.settings.CHANNEL_NOTIFICATION_SETTINGS",
+          "extras": [
+            {
+              "key": "android.provider.extra.APP_PACKAGE",
+              "type": "string",
+              "value": "{package}"
+            },
+            {
+              "key": "android.provider.extra.CHANNEL_ID",
+              "type": "string",
+              "value": "{channelId}"
+            }
+          ]
+        },
+        "opensFor": "app",
+        "minSdk": 26,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_CHANNEL_NOTIFICATION_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.full-screen-intent.manage",
+        "purpose": "full-screen-intent",
+        "intent": {
+          "action": "android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "minSdk": 34,
+        "requires": "fullScreenIntent",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.exact-alarm.request",
+        "purpose": "exact-alarm",
+        "intent": {
+          "action": "android.settings.REQUEST_SCHEDULE_EXACT_ALARM",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "minSdk": 31,
+        "requires": "exactAlarm",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_REQUEST_SCHEDULE_EXACT_ALARM",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.dnd.priority",
+        "purpose": "dnd",
+        "intent": {
+          "action": "android.settings.ZEN_MODE_PRIORITY_SETTINGS"
+        },
+        "opensFor": "home",
+        "minSdk": 26,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_ZEN_MODE_PRIORITY_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.dnd.policy-access",
+        "purpose": "dnd",
+        "intent": {
+          "action": "android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"
+        },
+        "opensFor": "list",
+        "minSdk": 23,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.data-saver.app",
+        "purpose": "data-saver",
+        "intent": {
+          "action": "android.settings.IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "minSdk": 24,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.unused-app-restrictions.auto-revoke",
+        "purpose": "unused-app-restrictions",
+        "intent": {
+          "action": "android.intent.action.AUTO_REVOKE_PERMISSIONS",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "minSdk": 30,
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/content/Intent#ACTION_AUTO_REVOKE_PERMISSIONS",
+            "retrieved": "2026-12-07"
+          },
+          {
+            "name": "App hibernation",
+            "url": "https://developer.android.com/topic/performance/app-hibernation",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.app-details.package",
+        "purpose": "app-details",
+        "intent": {
+          "action": "android.settings.APPLICATION_DETAILS_SETTINGS",
+          "data": "package:{package}"
+        },
+        "opensFor": "app",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_APPLICATION_DETAILS_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.settings.manage-applications",
+        "purpose": "settings",
+        "intent": {
+          "action": "android.settings.MANAGE_APPLICATIONS_SETTINGS"
+        },
+        "opensFor": "list",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_MANAGE_APPLICATIONS_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.settings.application",
+        "purpose": "settings",
+        "intent": {
+          "action": "android.settings.APPLICATION_SETTINGS"
+        },
+        "opensFor": "list",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_APPLICATION_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      },
+      {
+        "id": "aosp.settings.root",
+        "purpose": "settings",
+        "intent": {
+          "action": "android.settings.SETTINGS"
+        },
+        "opensFor": "home",
+        "sources": [
+          {
+            "name": "developer.android.com",
+            "url": "https://developer.android.com/reference/android/provider/Settings#ACTION_SETTINGS",
+            "retrieved": "2026-12-07"
+          }
+        ],
+        "verified": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    name: Lint, typecheck, test, docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build (android-oem-settings first, then the others)
+        run: npm run build
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Dataset is generated from its sources and valid
+        run: npm run check:data --workspace android-oem-settings
+      - name: Generated docs (npm README, llms-full.txt, skills) are in sync
+        run: node docs/scripts/sync-readme.mjs --check
+      - name: Every package tarball contains its build output
+        run: |
+          set -euo pipefail
+          check() {
+            npm pack --dry-run --json --workspace "$1" > "pack-$1.json"
+            node -e '
+              const [pkg, ...need] = process.argv.slice(1);
+              const files = require(`./pack-${pkg}.json`)[0].files.map((f) => f.path);
+              const missing = need.filter((p) => !files.some((f) => f.startsWith(p)));
+              if (missing.length) { console.error(`${pkg}: missing ${missing.join(", ")}`); process.exit(1); }
+              console.log(`${pkg}: ${files.length} files OK`);
+            ' "$@"
+          }
+          check android-oem-settings lib/ data/dataset.json README.md
+          check react-native-push-doctor lib/ cli/lib/ plugin/build/ android/ ios/ README.md llms.txt AGENTS.md skills/
+          check react-native-push-doctor-miui lib/ android/ README.md llms.txt AGENTS.md
+
+  android:
+    name: Android library build (example app)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run build
+      - name: Assemble the example (New Architecture, one ABI)
+        working-directory: example/android
+        run: ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace
+
+  ios:
+    name: iOS example build (simulator)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '^26.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: example
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/cache@v4
+        with:
+          path: example/ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('example/ios/Podfile.lock') }}
+      - name: pod install
+        working-directory: example/ios
+        run: bundle exec pod install
+      - name: xcodebuild (simulator, no signing)
+        working-directory: example/ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace PushDoctorExample.xcworkspace -scheme PushDoctorExample \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 80

@@ -1,0 +1,17 @@
+<!--
+  "All restricted flags ON" overlay for device tests only. Merged into the
+  debug variant when building with -PpdAllFlags=true (see app/build.gradle).
+  This is what the Expo config plugin writes for
+  { batteryExemptionRequest: true, fullScreenIntent: true, exactAlarm: "schedule" }.
+  Google Play restricts all three permissions: never ship this overlay.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <application>
+        <meta-data android:name="com.pushdoctor.allow_battery_exemption_request" android:value="true" />
+        <meta-data android:name="com.pushdoctor.allow_full_screen_intent" android:value="true" />
+        <meta-data android:name="com.pushdoctor.allow_exact_alarm" android:value="true" />
+    </application>
+</manifest>

@@ -1,0 +1,1503 @@
+{
+  "$schema": "../schema/guidance.schema.json",
+  "schemaVersion": 1,
+  "datasetVersion": "0.1.0",
+  "license": "CC-BY-4.0",
+  "attribution": [
+    {
+      "name": "dontkillmyapp.com (CC-BY-4.0)",
+      "url": "https://dontkillmyapp.com/",
+      "retrieved": "2026-12-07",
+      "note": "Facts (menu paths, scores) from dontkillmyapp.com, licensed CC BY 4.0. Steps rewritten; no text copied verbatim."
+    }
+  ],
+  "placeholders": [
+    "{appName}"
+  ],
+  "riskScale": {
+    "severe": "aggressiveness 5 (dontkillmyapp award 5)",
+    "high": "aggressiveness 4",
+    "moderate": "aggressiveness 3",
+    "low": "aggressiveness 2",
+    "minimal": "aggressiveness 0-1 (stock-like)"
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "maker": "huawei",
+      "name": "Huawei",
+      "aggressiveness": 5,
+      "risk": "severe",
+      "dkmaPosition": 1,
+      "inferred": false
+    },
+    {
+      "rank": 2,
+      "maker": "xiaomi",
+      "name": "Xiaomi (Redmi, POCO)",
+      "aggressiveness": 5,
+      "risk": "severe",
+      "dkmaPosition": 2,
+      "inferred": false
+    },
+    {
+      "rank": 3,
+      "maker": "oneplus",
+      "name": "OnePlus",
+      "aggressiveness": 5,
+      "risk": "severe",
+      "dkmaPosition": 3,
+      "inferred": false
+    },
+    {
+      "rank": 4,
+      "maker": "samsung",
+      "name": "Samsung",
+      "aggressiveness": 5,
+      "risk": "severe",
+      "dkmaPosition": 4,
+      "inferred": false
+    },
+    {
+      "rank": 5,
+      "maker": "meizu",
+      "name": "Meizu",
+      "aggressiveness": 4,
+      "risk": "high",
+      "dkmaPosition": 5,
+      "inferred": false
+    },
+    {
+      "rank": 6,
+      "maker": "asus",
+      "name": "Asus",
+      "aggressiveness": 4,
+      "risk": "high",
+      "dkmaPosition": 6,
+      "inferred": false
+    },
+    {
+      "rank": 7,
+      "maker": "ulefone",
+      "name": "Ulefone (RugOne)",
+      "aggressiveness": 4,
+      "risk": "high",
+      "dkmaPosition": 7,
+      "inferred": false
+    },
+    {
+      "rank": 8,
+      "maker": "oppo",
+      "name": "OPPO",
+      "aggressiveness": 4,
+      "risk": "high",
+      "dkmaPosition": 8,
+      "inferred": false
+    },
+    {
+      "rank": 9,
+      "maker": "honor",
+      "name": "Honor",
+      "aggressiveness": 4,
+      "risk": "high",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 10,
+      "maker": "wiko",
+      "name": "Wiko",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 9,
+      "inferred": false
+    },
+    {
+      "rank": 11,
+      "maker": "lenovo",
+      "name": "Lenovo (ZUK)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 10,
+      "inferred": false
+    },
+    {
+      "rank": 12,
+      "maker": "vivo",
+      "name": "vivo (iQOO)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 11,
+      "inferred": false
+    },
+    {
+      "rank": 13,
+      "maker": "realme",
+      "name": "realme",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 12,
+      "inferred": false
+    },
+    {
+      "rank": 14,
+      "maker": "motorola",
+      "name": "Motorola",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 13,
+      "inferred": false
+    },
+    {
+      "rank": 15,
+      "maker": "blackview",
+      "name": "Blackview",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 14,
+      "inferred": false
+    },
+    {
+      "rank": 16,
+      "maker": "tecno",
+      "name": "Tecno (Transsion)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": 15,
+      "inferred": false
+    },
+    {
+      "rank": 17,
+      "maker": "letv",
+      "name": "LeEco (Letv)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 18,
+      "maker": "zte",
+      "name": "ZTE (nubia, RedMagic)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 19,
+      "maker": "infinix",
+      "name": "Infinix (Transsion)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 20,
+      "maker": "itel",
+      "name": "itel (Transsion)",
+      "aggressiveness": 3,
+      "risk": "moderate",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 21,
+      "maker": "sony",
+      "name": "Sony",
+      "aggressiveness": 2,
+      "risk": "low",
+      "dkmaPosition": 16,
+      "inferred": false
+    },
+    {
+      "rank": 22,
+      "maker": "unihertz",
+      "name": "Unihertz",
+      "aggressiveness": 2,
+      "risk": "low",
+      "dkmaPosition": 17,
+      "inferred": false
+    },
+    {
+      "rank": 23,
+      "maker": "smartisan",
+      "name": "Smartisan",
+      "aggressiveness": 2,
+      "risk": "low",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 24,
+      "maker": "coolpad",
+      "name": "Coolpad",
+      "aggressiveness": 2,
+      "risk": "low",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 25,
+      "maker": "nokia",
+      "name": "Nokia (HMD Global)",
+      "aggressiveness": 0,
+      "risk": "minimal",
+      "dkmaPosition": null,
+      "inferred": false
+    },
+    {
+      "rank": 26,
+      "maker": "htc",
+      "name": "HTC",
+      "aggressiveness": 0,
+      "risk": "minimal",
+      "dkmaPosition": null,
+      "inferred": false
+    },
+    {
+      "rank": 27,
+      "maker": "google",
+      "name": "Google (Pixel, Android One)",
+      "aggressiveness": 0,
+      "risk": "minimal",
+      "dkmaPosition": null,
+      "inferred": false
+    },
+    {
+      "rank": 28,
+      "maker": "nothing",
+      "name": "Nothing",
+      "aggressiveness": 0,
+      "risk": "minimal",
+      "dkmaPosition": null,
+      "inferred": true
+    },
+    {
+      "rank": 29,
+      "maker": "fairphone",
+      "name": "Fairphone",
+      "aggressiveness": 0,
+      "risk": "minimal",
+      "dkmaPosition": null,
+      "inferred": true
+    }
+  ],
+  "makers": {
+    "xiaomi": {
+      "name": "Xiaomi (Redmi, POCO)",
+      "risk": "severe",
+      "aggressiveness": 5,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 2,
+      "summary": "MIUI / HyperOS stop apps that are not allowed to autostart and limit them with a per-app battery saver. Both must be changed.",
+      "steps": {
+        "autostart": [
+          "Open Settings > Apps > Manage apps > {appName}.",
+          "Turn on \"Autostart\". On MIUI 14 and HyperOS it is under App permissions > \"Background autostart\".",
+          "Older MIUI: Security app > Permissions > Autostart > turn on {appName}."
+        ],
+        "battery": [
+          "Open Settings > Apps > Manage apps > {appName} > Battery saver.",
+          "Choose \"No restrictions\"."
+        ],
+        "battery-optimization": [
+          "Settings > Apps > Manage apps > {appName} > Battery saver > \"No restrictions\" (Xiaomi replaces the Android battery-optimization dialog with this page)."
+        ],
+        "lock-in-recents": [
+          "Open Recent apps and long-press the {appName} card (or drag it down).",
+          "Tap the padlock. Locked apps survive \"clear all\" and Ultra battery saver."
+        ]
+      },
+      "quirks": [
+        "If \"MIUI optimization\" is off in Developer options, permission changes may not stick.",
+        "Ultra battery saver ignores these settings for apps that are not locked."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Xiaomi (Redmi, POCO)",
+          "url": "https://dontkillmyapp.com/xiaomi"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/xiaomi (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/xiaomi",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "samsung": {
+      "name": "Samsung",
+      "risk": "severe",
+      "aggressiveness": 5,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 4,
+      "summary": "One UI puts apps you do not open often to sleep and can kill them in the background. Keep {appName} out of the sleeping lists.",
+      "steps": {
+        "sleeping-apps": [
+          "Open Settings > Battery > Background usage limits.",
+          "Open \"Never sleeping apps\", tap +, and add {appName}.",
+          "Also open \"Sleeping apps\" and \"Deep sleeping apps\" and remove {appName} if it is there.",
+          "Optional: turn off \"Put unused apps to sleep\"."
+        ],
+        "battery": [
+          "Open Settings > Apps > {appName} > Battery.",
+          "Choose \"Unrestricted\"."
+        ],
+        "battery-optimization": [
+          "Settings > Apps > {appName} > Battery > \"Unrestricted\" (Android 12+). Older One UI: Battery > Battery optimization > All apps > {appName} > Don't optimize."
+        ],
+        "lock-in-recents": [
+          "Open Recent apps, tap the {appName} icon at the top of its card, choose \"Keep open\" (older One UI: \"Lock this app\")."
+        ]
+      },
+      "quirks": [
+        "Samsung can add apps back to the sleeping lists after an update; check again after big updates.",
+        "Device care \"Auto optimization\" and \"Adaptive battery\" can also restrict apps."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Samsung",
+          "url": "https://dontkillmyapp.com/samsung"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/samsung (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/samsung",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "oppo": {
+      "name": "OPPO",
+      "risk": "high",
+      "aggressiveness": 4,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 8,
+      "summary": "ColorOS blocks apps from starting on their own and freezes them in the background unless both are allowed.",
+      "steps": {
+        "autostart": [
+          "Open Settings > Apps > App management > {appName}.",
+          "Turn on \"Auto launch\" (older: \"Allow Auto Start-up\")."
+        ],
+        "background-activity": [
+          "In the same App info page, open Battery usage.",
+          "Turn on \"Allow background activity\" (and \"Allow foreground activity\")."
+        ],
+        "battery": [
+          "Settings > Battery > More settings: turn off \"Optimise battery use\" / \"Sleep standby optimisation\" if notifications arrive late."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: OPPO",
+          "url": "https://dontkillmyapp.com/oppo"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/oppo (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/oppo",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "realme": {
+      "name": "realme",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 12,
+      "summary": "realme UI groups its limits under Battery. Allow auto-launch and background activity for {appName}.",
+      "steps": {
+        "autostart": [
+          "Open Settings > Battery > (Power saving settings >) App battery management > {appName}.",
+          "Turn on \"Allow auto launch\"."
+        ],
+        "background-activity": [
+          "On the same page turn on \"Allow background activity\" and \"Allow foreground activity\".",
+          "Turn off \"Optimise battery use\" for {appName}."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "quirks": [
+        "\"Sleep standby optimisation\" turns the network off at night; turn it off if night-time notifications matter."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: realme",
+          "url": "https://dontkillmyapp.com/realme"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/realme (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/realme",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "oneplus": {
+      "name": "OnePlus",
+      "risk": "severe",
+      "aggressiveness": 5,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 3,
+      "summary": "OnePlus kills background apps aggressively and has been seen resetting \"Don't optimise\". OxygenOS 12+ uses the ColorOS screens.",
+      "steps": {
+        "autostart": [
+          "Open Settings > Apps > {appName}.",
+          "Turn on \"Auto launch\" (older OxygenOS: \"App auto-launch\")."
+        ],
+        "background-activity": [
+          "App info > Battery usage > turn on \"Allow background activity\"."
+        ],
+        "battery-optimization": [
+          "Settings > Battery > Battery optimisation > All apps > {appName} > \"Don't optimise\"."
+        ],
+        "battery": [
+          "Settings > Battery > Advanced settings: turn off \"Optimise battery use\"/\"Deep optimisation\" and \"Sleep standby optimisation\"."
+        ],
+        "lock-in-recents": [
+          "Open Recent apps, tap the menu on the {appName} card and choose \"Lock\". This also stops OnePlus from undoing the battery setting."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: OnePlus",
+          "url": "https://dontkillmyapp.com/oneplus"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/oneplus (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/oneplus",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "vivo": {
+      "name": "vivo (iQOO)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 11,
+      "summary": "vivo / iQOO need autostart AND high background power use allowed for {appName}.",
+      "steps": {
+        "autostart": [
+          "Open Settings > Apps > Autostart (older: i Manager > App manager > Autostart manager).",
+          "Turn on {appName}."
+        ],
+        "background-activity": [
+          "Settings > Battery > \"High background power consumption\" (or \"Background power consumption management\").",
+          "Allow {appName}."
+        ],
+        "battery": [
+          "Settings > Apps > {appName} > Battery: allow \"unrestricted\" use where offered."
+        ],
+        "lock-in-recents": [
+          "Open Recent apps, swipe the {appName} card down (or use its menu) and tap the lock."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: vivo (iQOO)",
+          "url": "https://dontkillmyapp.com/vivo"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/vivo (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/vivo",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "huawei": {
+      "name": "Huawei",
+      "risk": "severe",
+      "aggressiveness": 5,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 1,
+      "summary": "Huawei is the most aggressive maker. Set {appName} to \"Manage manually\" in App launch and allow every switch.",
+      "steps": {
+        "app-launch": [
+          "Open Settings > Battery > App launch (or Settings > Apps > App launch).",
+          "Find {appName} and turn off \"Manage automatically\".",
+          "In the pop-up turn on Auto-launch, Secondary launch and Run in background."
+        ],
+        "autostart": [
+          "On EMUI 8 and newer, autostart is part of App launch (see above). Older EMUI: Phone Manager > Startup manager > allow {appName}."
+        ],
+        "background-activity": [
+          "Older EMUI (5 and below): Phone Manager > Protected apps > protect {appName}."
+        ],
+        "battery-optimization": [
+          "Settings > Apps > Advanced > Ignore battery optimisation > All apps > {appName} > Allow."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "quirks": [
+        "EMUI 9+ \"PowerGenie\" may still kill apps that are not on Huawei's own list; there is no user switch for it."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Huawei",
+          "url": "https://dontkillmyapp.com/huawei"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/huawei (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/huawei",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "honor": {
+      "name": "Honor",
+      "risk": "high",
+      "aggressiveness": 4,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "Honor (MagicOS, and older EMUI) works like Huawei: use App launch and allow everything for {appName}.",
+      "steps": {
+        "app-launch": [
+          "Open Settings > Battery > App launch (or Settings > Apps > App launch).",
+          "Turn off \"Manage automatically\" for {appName}.",
+          "Turn on Auto-launch, Secondary launch and Run in background."
+        ],
+        "battery-optimization": [
+          "Settings > Apps > {appName} > Battery: allow background activity / do not optimise."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Honor",
+          "url": "https://dontkillmyapp.com/huawei"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/huawei (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/huawei",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "asus": {
+      "name": "Asus",
+      "risk": "high",
+      "aggressiveness": 4,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 6,
+      "summary": "Asus PowerMaster cleans up apps when the screen is off and blocks autostart by default.",
+      "steps": {
+        "autostart": [
+          "Open Mobile Manager > Auto-start manager (or PowerMaster > Auto-start manager).",
+          "Allow {appName}."
+        ],
+        "battery": [
+          "Mobile Manager > PowerMaster > Settings: turn off \"Clean up in suspend\" and \"Auto-deny apps from auto starting\"."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Asus",
+          "url": "https://dontkillmyapp.com/asus"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/asus (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/asus",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "lenovo": {
+      "name": "Lenovo (ZUK)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 10,
+      "summary": "Lenovo kills apps swiped away from Recents and can restrict high-power apps.",
+      "steps": {
+        "battery": [
+          "Settings > Battery > Power manager / High power apps: allow {appName}."
+        ],
+        "background-activity": [
+          "Security / Pure background: allow {appName} to run in the background."
+        ],
+        "lock-in-recents": [
+          "Open Recent apps and tap the padlock on the {appName} card. Do not swipe it away."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Lenovo (ZUK)",
+          "url": "https://dontkillmyapp.com/lenovo"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/lenovo (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/lenovo",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "meizu": {
+      "name": "Meizu",
+      "risk": "high",
+      "aggressiveness": 4,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 5,
+      "summary": "Flyme limits background running per app in the Security app.",
+      "steps": {
+        "autostart": [
+          "Open Security > Permissions > {appName}.",
+          "Allow \"Run in background\" / auto start."
+        ],
+        "battery": [
+          "Settings > Advanced settings > Battery manager: set Power plan to Performance and mark {appName} as Protected."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Meizu",
+          "url": "https://dontkillmyapp.com/meizu"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/meizu (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/meizu",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "letv": {
+      "name": "LeEco (Letv)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "EUI (LeEco) has an autostart manager and a background-app manager.",
+      "steps": {
+        "autostart": [
+          "Open the Security / Manager app > Autostart manager and allow {appName}."
+        ],
+        "background-activity": [
+          "Manager app > Background app management: allow {appName}."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/general (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/general",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "nokia": {
+      "name": "Nokia (HMD Global)",
+      "risk": "minimal",
+      "aggressiveness": 0,
+      "aggressivenessInferred": false,
+      "dkmaPosition": null,
+      "summary": "Modern Nokia phones are close to stock Android. Old models (Android 8.x) had the Evenwell \"Power saver\" that killed apps.",
+      "steps": {
+        "battery-optimization": [
+          "Settings > Apps > {appName} > Battery: choose \"Unrestricted\" (or not optimised)."
+        ],
+        "background-activity": [
+          "Old Nokia only: Settings > Battery > Battery saver exceptions (Evenwell Power saver) > add {appName}."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Nokia (HMD Global)",
+          "url": "https://dontkillmyapp.com/hmd-global"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/hmd-global (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/hmd-global",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "htc": {
+      "name": "HTC",
+      "risk": "minimal",
+      "aggressiveness": 0,
+      "aggressivenessInferred": false,
+      "dkmaPosition": null,
+      "summary": "HTC uses standard Android battery optimisation.",
+      "steps": {
+        "battery-optimization": [
+          "Settings > Power > Battery optimisation > All apps > {appName} > \"Don't optimise\"."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: HTC",
+          "url": "https://dontkillmyapp.com/htc"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/htc (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/htc",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "zte": {
+      "name": "ZTE (nubia, RedMagic)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "ZTE / nubia MiFavor ships an autostart manager and background-app management.",
+      "steps": {
+        "autostart": [
+          "Open the Phone Manager (heartyservice) > Autostart management and allow {appName}."
+        ],
+        "background-activity": [
+          "Settings > Apps > Background app management: allow {appName} to run in the background."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/general (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/general",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "tecno": {
+      "name": "Tecno (Transsion)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 15,
+      "summary": "Tecno HiOS uses Phone Master to block auto-start and to save power per app.",
+      "steps": {
+        "autostart": [
+          "Open Phone Master > Toolbox > Auto-start management.",
+          "Allow {appName}."
+        ],
+        "battery": [
+          "Settings > Battery Lab > Battery saving settings: turn off \"Power saving management for apps\" (or exclude {appName})."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "quirks": [
+        "Phone Master \"Screen-off push block\" and \"Screen-off sleep\" can block notifications; turn them off."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Tecno (Transsion)",
+          "url": "https://dontkillmyapp.com/tecno"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/tecno (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/tecno",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "infinix": {
+      "name": "Infinix (Transsion)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "Infinix XOS shares Transsion Phone Master with Tecno.",
+      "steps": {
+        "autostart": [
+          "Open Phone Master > Toolbox > Auto-start management.",
+          "Allow {appName}."
+        ],
+        "battery": [
+          "Settings > Battery: exclude {appName} from power saving for apps."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Infinix (Transsion)",
+          "url": "https://dontkillmyapp.com/tecno"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/tecno (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/tecno",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "itel": {
+      "name": "itel (Transsion)",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "itel shares the Transsion phone manager.",
+      "steps": {
+        "autostart": [
+          "Open Phone Manager > Auto-start (Autoboot) management.",
+          "Allow {appName}."
+        ],
+        "lock-in-recents": [
+          "Open {appName}, then open the Recent apps screen.",
+          "Long-press the {appName} card (or tap its menu / swipe it down).",
+          "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: itel (Transsion)",
+          "url": "https://dontkillmyapp.com/tecno"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/tecno (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/tecno",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "smartisan": {
+      "name": "Smartisan",
+      "risk": "low",
+      "aggressiveness": 2,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "Smartisan OS controls background and autostart in its Security center.",
+      "steps": {
+        "permissions": [
+          "Open Security center > App permissions > {appName} and allow background running and autostart."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/general (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/general",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "motorola": {
+      "name": "Motorola",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 13,
+      "summary": "Motorola is close to stock Android, but \"Battery care\" and hidden background limits can stop apps.",
+      "steps": {
+        "background-activity": [
+          "Open Settings > Apps > {appName} > App battery usage.",
+          "Turn on \"Allow background usage\", tap the option and choose \"Unrestricted\"."
+        ],
+        "battery": [
+          "Settings > Battery: turn off \"Adaptive battery\" and \"Improve battery while inactive\"."
+        ]
+      },
+      "quirks": [
+        "Search Settings for \"managing background apps\" on some models."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Motorola",
+          "url": "https://dontkillmyapp.com/motorola"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/motorola (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/motorola",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "sony": {
+      "name": "Sony",
+      "risk": "low",
+      "aggressiveness": 2,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 16,
+      "summary": "Sony STAMINA mode stops background work. Keep it off or exempt {appName}.",
+      "steps": {
+        "power-saver": [
+          "Settings > Battery: turn off STAMINA mode (or set STAMINA level away from \"Prefer battery time\")."
+        ],
+        "background-activity": [
+          "Settings > Apps > Special app access > Power saving feature: set {appName} to \"Excepted\"."
+        ],
+        "battery-optimization": [
+          "Settings > Battery > Battery optimisation > Apps > {appName}: not optimised."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Sony",
+          "url": "https://dontkillmyapp.com/sony"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/sony (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/sony",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "google": {
+      "name": "Google (Pixel, Android One)",
+      "risk": "minimal",
+      "aggressiveness": 0,
+      "aggressivenessInferred": false,
+      "dkmaPosition": null,
+      "summary": "Stock Android. Only the standard battery and background settings matter.",
+      "steps": {
+        "battery-usage-detail": [
+          "Settings > Apps > {appName} > App battery usage: choose \"Unrestricted\" (Android 12+), and make sure \"Allow background usage\" is on."
+        ],
+        "battery-optimization": [
+          "Older Android: Settings > Apps > {appName} > Battery > Battery optimisation > All apps > {appName} > Not optimised."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Google (Pixel, Android One)",
+          "url": "https://dontkillmyapp.com/google"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/google (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/google",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "nothing": {
+      "name": "Nothing",
+      "risk": "minimal",
+      "aggressiveness": 0,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "Nothing OS is near-stock Android.",
+      "steps": {
+        "battery-usage-detail": [
+          "Settings > Apps > {appName} > Battery: choose \"Unrestricted\"."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Nothing",
+          "url": "https://dontkillmyapp.com/google"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/google (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/google",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "fairphone": {
+      "name": "Fairphone",
+      "risk": "minimal",
+      "aggressiveness": 0,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "Fairphone ships near-stock Android: the standard battery optimisation exemption is enough.",
+      "steps": {
+        "battery-usage-detail": [
+          "Settings > Apps > {appName} > Battery: choose \"Unrestricted\"."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Fairphone",
+          "url": "https://dontkillmyapp.com/google"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/google (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/google",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "wiko": {
+      "name": "Wiko",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 9,
+      "summary": "Wiko Phone Assistant has Eco mode and an optimisation list that stop background apps.",
+      "steps": {
+        "battery": [
+          "Open Phone Assistant > Battery: turn off \"Eco mode\".",
+          "In \"Optimized mode\", turn it off or exclude {appName}."
+        ],
+        "background-activity": [
+          "Power saver > Advanced settings > background whitelist: add {appName}."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Wiko",
+          "url": "https://dontkillmyapp.com/wiko"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/wiko (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/wiko",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "blackview": {
+      "name": "Blackview",
+      "risk": "moderate",
+      "aggressiveness": 3,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 14,
+      "summary": "Blackview uses MediaTek DuraSpeed, which starves background apps.",
+      "steps": {
+        "background-activity": [
+          "Settings > Smart Assist > DuraSpeed: allow {appName}, or turn DuraSpeed off."
+        ],
+        "battery-optimization": [
+          "Settings > Apps > {appName} > Battery > Battery optimisation: \"Don't optimise\"."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Blackview",
+          "url": "https://dontkillmyapp.com/blackview"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/blackview (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/blackview",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "ulefone": {
+      "name": "Ulefone (RugOne)",
+      "risk": "high",
+      "aggressiveness": 4,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 7,
+      "summary": "Ulefone combines App launch limits, DuraSpeed and a screen-off killer.",
+      "steps": {
+        "app-launch": [
+          "Settings > Battery > App launch (or \"Manage apps automatically\"): turn off the master switch.",
+          "Set {appName} to manage manually with Auto-launch, Secondary launch and Run in background on."
+        ],
+        "battery-usage-detail": [
+          "Settings > Apps > {appName} > Battery: \"Unrestricted\"."
+        ],
+        "background-activity": [
+          "Settings > DuraSpeed: turn it off."
+        ]
+      },
+      "quirks": [
+        "DuraSpeed and the screen-off killer may switch themselves back on; check again later."
+      ],
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Ulefone (RugOne)",
+          "url": "https://dontkillmyapp.com/ulefone"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/ulefone (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/ulefone",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "unihertz": {
+      "name": "Unihertz",
+      "risk": "low",
+      "aggressiveness": 2,
+      "aggressivenessInferred": false,
+      "dkmaPosition": 17,
+      "summary": "Unihertz has an \"App blocker\" that blocks boot, start and background running.",
+      "steps": {
+        "background-activity": [
+          "Settings > Intelligent assistance > App blocker (or search \"App blocker\").",
+          "Open {appName} and untick Boot blocker, Start blocker, Background blocker and Background cleanup."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Unihertz",
+          "url": "https://dontkillmyapp.com/unihertz"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/unihertz (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/unihertz",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    },
+    "coolpad": {
+      "name": "Coolpad",
+      "risk": "low",
+      "aggressiveness": 2,
+      "aggressivenessInferred": true,
+      "dkmaPosition": null,
+      "summary": "No maker-specific screen is known. Use the standard Android settings.",
+      "steps": {
+        "battery-usage-detail": [
+          "Settings > Apps > {appName} > Battery: allow background use / do not optimise."
+        ]
+      },
+      "links": [
+        {
+          "title": "dontkillmyapp.com: Coolpad",
+          "url": "https://dontkillmyapp.com/general"
+        },
+        {
+          "title": "dontkillmyapp.com: general advice",
+          "url": "https://dontkillmyapp.com/general"
+        }
+      ],
+      "sources": [
+        {
+          "name": "dontkillmyapp.com/general (CC-BY-4.0)",
+          "url": "https://dontkillmyapp.com/general",
+          "retrieved": "2026-12-07",
+          "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+        }
+      ]
+    }
+  },
+  "generic": {
+    "summary": "Unknown or stock maker: use the standard Android settings.",
+    "steps": {
+      "battery-usage-detail": [
+        "Settings > Apps > {appName} > App battery usage: \"Unrestricted\" (Android 12+)."
+      ],
+      "battery-optimization": [
+        "Settings > Apps > Special app access > Battery optimisation > All apps > {appName} > Don't optimise."
+      ],
+      "background-activity": [
+        "Settings > Apps > {appName} > Battery: make sure background usage is allowed (not \"Restricted\")."
+      ],
+      "notifications": [
+        "Settings > Apps > {appName} > Notifications: turn notifications on and check each category."
+      ],
+      "data-saver": [
+        "Settings > Network > Data Saver > Unrestricted data: turn on {appName}."
+      ],
+      "lock-in-recents": [
+        "Open {appName}, then open the Recent apps screen.",
+        "Long-press the {appName} card (or tap its menu / swipe it down).",
+        "Choose \"Lock\" (padlock). A locked app is not cleared when you clear Recents."
+      ]
+    },
+    "sources": [
+      {
+        "name": "dontkillmyapp.com/general (CC-BY-4.0)",
+        "url": "https://dontkillmyapp.com/general",
+        "retrieved": "2026-12-07",
+        "note": "Menu paths and behaviour facts; steps rewritten in our own words."
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "id": "C1",
+      "title": "Honor: com.huawei.systemmanager vs com.hihonor.systemmanager",
+      "candidates": [
+        "honor.app-launch.hihonor-startup-normal",
+        "honor.app-launch.huawei-startup-normal",
+        "honor.background-activity.hihonor-protect",
+        "honor.background-activity.huawei-protect"
+      ],
+      "status": "open",
+      "resolution": "Both kept, hihonor first (post-2021 MagicOS), com.huawei second (pre-split EMUI Honor). Typo fix in spirit: AutoStarter / notify-kit / background-guardian map all Honor to com.huawei.*."
+    },
+    {
+      "id": "C2",
+      "title": "Huawei order: ProtectActivity first (notify-kit) vs StartupNormalAppListActivity first (AutoStarter)",
+      "candidates": [
+        "huawei.app-launch.startup-app-control",
+        "huawei.app-launch.startup-normal",
+        "huawei.background-activity.protect-activity"
+      ],
+      "status": "open",
+      "resolution": "Different purposes: App launch (EMUI 8+) vs Protected apps (EMUI <= 5). App-launch screens first; StartupNormal may throw SecurityException USE_COMPONENT (AutoStarter #84/#76)."
+    },
+    {
+      "id": "C3",
+      "title": "vivo order: AutoStarter/notify-kit (iqoo AddWhiteList first) vs auto_start_flutter (permissionmanager first)",
+      "candidates": [
+        "vivo.autostart.permissionmanager-bg-startup",
+        "vivo.autostart.iqoo-bg-startup",
+        "vivo.autostart.iqoo-add-white-list"
+      ],
+      "status": "open",
+      "resolution": "Newest source wins until a device run: permissionmanager first."
+    },
+    {
+      "id": "C4",
+      "title": "Lenovo: Settings$HighPowerAppListActivity (squareetlabs) vs Settings$HighPowerApplicationsActivity (auto_start_flutter)",
+      "candidates": [
+        "lenovo.battery.high-power-app-list",
+        "lenovo.battery.high-power-applications"
+      ],
+      "status": "open",
+      "resolution": "One name is wrong. Both kept; device run decides."
+    },
+    {
+      "id": "C5",
+      "title": "OnePlus on ColorOS base: com.oplus.battery StartupAppListActivity (unlisted before auto_start_flutter #30)",
+      "candidates": [
+        "oneplus.autostart.oplus-battery-startup",
+        "oppo.autostart.oplus-battery-startup",
+        "realme.autostart.oplus-battery-startup"
+      ],
+      "status": "open",
+      "resolution": "Added for OPPO, realme and OnePlus. The com.oplus.battery 1.2.5 manifest guards it with oplus.permission.OPLUS_COMPONENT_SAFE: expect SecurityException on some builds."
+    },
+    {
+      "id": "C6",
+      "title": "Samsung: which component opens \"Never sleeping apps\"?",
+      "candidates": [
+        "samsung.sleeping-apps.checkable-app-list",
+        "samsung.battery.lool-battery-activity"
+      ],
+      "status": "open",
+      "resolution": "CheckableAppListActivity opened \"Sleeping apps\" in AutoStarter #86. Top target for the A22 run (verify-on-device.mjs records the focused activity)."
+    },
+    {
+      "id": "C7",
+      "title": "Copied typos fixed",
+      "candidates": [
+        "oppo.battery.oppoguardelf-power-usage-model",
+        "oppo.battery.color-oppoguardelf-power-consumption",
+        "meizu.autostart.show-appsec",
+        "letv.autostart.autoboot-manage",
+        "htc.battery.pitroad-landing"
+      ],
+      "status": "resolved",
+      "resolution": "background-guardian \"fuelga498\" and Shizako \"fuelgaurd\" -> \"fuelgaue\"; DBO \"com.color.oppoguardelfr\" -> \"com.color.oppoguardelf\"; notify-kit Meizu SHOW_APPSEC used as a class -> action; notify-kit Letv carries the Asus data URI -> removed; DBO HTC class with a leading space -> trimmed."
+    },
+    {
+      "id": "C8",
+      "title": "AutoStarter <queries> uses package prefixes, not packages",
+      "candidates": [],
+      "status": "resolved",
+      "resolution": "referencedPackages() returns the real package names (com.samsung.android.lool, com.oneplus.security, com.evenwell.powersaving.g3, ...) for the config plugin."
+    }
+  ]
+}

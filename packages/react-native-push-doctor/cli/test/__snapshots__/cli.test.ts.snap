@@ -1,0 +1,2062 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`bare RN + notify-kit, merged manifest + merger report JSON output matches the frozen-contract item shape + report schema (snapshot) 1`] = `
+{
+  "command": "check",
+  "exitCode": 1,
+  "failOn": "high",
+  "generatedAt": "2026-12-08T00:00:00.000Z",
+  "items": [
+    {
+      "baseSeverity": "critical",
+      "confidence": "certain",
+      "detail": "targetSdk is 35 (from android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml); since 2026-08-31 new apps and updates must target API 36 or higher.",
+      "docsUrl": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      "evidence": {
+        "required": 36,
+        "since": "2026-08-31",
+        "targetSdk": 35,
+      },
+      "fingerprint": "b2cc03cad0ec0e6c",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+        "manualSteps": [
+          "Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+        ],
+        "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      },
+      "fixHint": "Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+      "id": "policy.target-sdk-minimum",
+      "platform": "android",
+      "ruleCategory": "play-policy",
+      "severity": "critical",
+      "source": {
+        "api": "targetSdk<36",
+        "kind": "api",
+        "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      },
+      "status": "problem",
+      "subject": "targetSdk<36",
+      "title": "targetSdk is below the Google Play requirement",
+    },
+    {
+      "attribution": [
+        {
+          "file": "android/app/src/main/AndroidManifest.xml",
+          "library": "app",
+          "line": 5,
+          "via": "merger-report",
+        },
+      ],
+      "baseSeverity": "high",
+      "category": "special-access",
+      "cliFix": {
+        "kind": "manifest-remove-permission",
+        "params": {
+          "permission": "android.permission.USE_FULL_SCREEN_INTENT",
+        },
+        "safe": false,
+      },
+      "confidence": "certain",
+      "detail": "USE_FULL_SCREEN_INTENT is declared but the app profile is chat. Play only allows it for calling and alarm apps.",
+      "docsUrl": "https://developer.android.com/about/versions/14/behavior-changes-14",
+      "evidence": {
+        "addedBy": [
+          "app",
+        ],
+      },
+      "fingerprint": "44d6a4524c01cbdc",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Add <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" /> to android/app/src/main/AndroidManifest.xml",
+        "manualSteps": [
+          "Add <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" /> to android/app/src/main/AndroidManifest.xml",
+          "Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().",
+        ],
+        "url": "https://developer.android.com/about/versions/14/behavior-changes-14",
+      },
+      "fixHint": "Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().",
+      "id": "policy.full-screen-intent",
+      "location": {
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": 5,
+      },
+      "platform": "android",
+      "ruleCategory": "play-policy",
+      "severity": "high",
+      "source": {
+        "api": "android/app/src/main/AndroidManifest.xml: android.permission.USE_FULL_SCREEN_INTENT",
+        "kind": "api",
+        "url": "https://developer.android.com/about/versions/14/behavior-changes-14",
+      },
+      "status": "problem",
+      "subject": "android.permission.USE_FULL_SCREEN_INTENT",
+      "title": "USE_FULL_SCREEN_INTENT is limited to calling and alarm apps",
+    },
+    {
+      "attribution": [
+        {
+          "file": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+          "library": "react-native-notify-kit",
+          "line": 5,
+          "via": "merger-report",
+        },
+      ],
+      "baseSeverity": "high",
+      "category": "power",
+      "confidence": "certain",
+      "detail": "FOREGROUND_SERVICE is declared (added by react-native-notify-kit) but no service declares a foregroundServiceType; startForeground() will crash on Android 14+ for targetSdk 35.",
+      "docsUrl": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+      "evidence": {
+        "addedBy": [
+          "react-native-notify-kit",
+        ],
+      },
+      "fingerprint": "7e4a425aa4598ab1",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+        "manualSteps": [
+          "Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+        ],
+        "url": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+      },
+      "fixHint": "Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+      "id": "manifest.fgs-type-missing",
+      "location": {
+        "column": 1,
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": 1,
+      },
+      "platform": "android",
+      "ruleCategory": "android",
+      "severity": "high",
+      "source": {
+        "api": "android/app/src/main/AndroidManifest.xml: android.permission.FOREGROUND_SERVICE",
+        "kind": "api",
+        "url": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+      },
+      "status": "problem",
+      "subject": "android.permission.FOREGROUND_SERVICE",
+      "title": "FOREGROUND_SERVICE declared but no foreground service type",
+    },
+    {
+      "attribution": [
+        {
+          "file": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+          "library": "react-native-notify-kit",
+          "line": 6,
+          "via": "merger-report",
+        },
+      ],
+      "baseSeverity": "medium",
+      "category": "special-access",
+      "cliFix": {
+        "kind": "manifest-remove-permission",
+        "params": {
+          "permission": "android.permission.SCHEDULE_EXACT_ALARM",
+        },
+        "safe": false,
+      },
+      "confidence": "certain",
+      "detail": "SCHEDULE_EXACT_ALARM is declared (added by react-native-notify-kit). On Android 14+ it is denied by default for new installs; if you do not use exact alarms from react-native-notify-kit, remove it.",
+      "docsUrl": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+      "evidence": {
+        "addedBy": [
+          "react-native-notify-kit",
+        ],
+      },
+      "fingerprint": "f571168aa9f15fb4",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Add <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" /> to android/app/src/main/AndroidManifest.xml",
+        "manualSteps": [
+          "Add <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" /> to android/app/src/main/AndroidManifest.xml",
+          "If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().",
+        ],
+        "url": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+      },
+      "fixHint": "If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().",
+      "id": "policy.schedule-exact-alarm",
+      "location": {
+        "column": 1,
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": 1,
+      },
+      "platform": "android",
+      "ruleCategory": "play-policy",
+      "severity": "medium",
+      "source": {
+        "api": "android/app/src/main/AndroidManifest.xml: android.permission.SCHEDULE_EXACT_ALARM",
+        "kind": "api",
+        "url": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+      },
+      "status": "problem",
+      "subject": "android.permission.SCHEDULE_EXACT_ALARM",
+      "title": "SCHEDULE_EXACT_ALARM is denied by default on Android 14+",
+    },
+    {
+      "baseSeverity": "medium",
+      "category": "transport",
+      "confidence": "certain",
+      "detail": "ios/FixtureChat/Info.plist has no UIBackgroundModes "remote-notification"; background/data-only pushes will not wake the app.",
+      "docsUrl": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+      "evidence": {},
+      "fingerprint": "faf05c277e129ca3",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+        "manualSteps": [
+          "Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+        ],
+        "url": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+      },
+      "fixHint": "Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+      "id": "plist.remote-notification-mode-missing",
+      "location": {
+        "file": "ios/FixtureChat/Info.plist",
+      },
+      "platform": "ios",
+      "ruleCategory": "ios",
+      "severity": "medium",
+      "source": {
+        "api": "ios/FixtureChat/Info.plist: UIBackgroundModes",
+        "kind": "api",
+        "url": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+      },
+      "status": "problem",
+      "subject": "UIBackgroundModes",
+      "title": "UIBackgroundModes lacks remote-notification",
+    },
+    {
+      "baseSeverity": "medium",
+      "confidence": "certain",
+      "detail": "react-native-background-timer@2.4.1: no npm release since 2.4.1 (2022) and no support for the New Architecture or Android 14+ foreground service rules. Replacement: react-native-bg-timer-plus (drop-in: "react-native-background-timer": "npm:react-native-bg-timer-plus@^2.5.0").",
+      "docsUrl": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+      "evidence": {
+        "replacement": "react-native-bg-timer-plus (drop-in: "react-native-background-timer": "npm:react-native-bg-timer-plus@^2.5.0")",
+        "status": "unmaintained",
+      },
+      "fingerprint": "78abe93244555950",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Move to the maintained replacement shown.",
+        "manualSteps": [
+          "Move to the maintained replacement shown.",
+        ],
+        "url": "https://github.com/ocetnik/react-native-background-timer",
+      },
+      "fixHint": "Move to the maintained replacement shown.",
+      "id": "config.deprecated-library",
+      "location": {
+        "file": "package.json",
+      },
+      "platform": "android",
+      "platforms": [
+        "android",
+        "ios",
+      ],
+      "ruleCategory": "dependencies",
+      "severity": "medium",
+      "source": {
+        "api": "package.json: react-native-background-timer",
+        "kind": "api",
+        "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+      },
+      "status": "problem",
+      "subject": "react-native-background-timer",
+      "title": "Archived or unmaintained notification/background library",
+    },
+    {
+      "baseSeverity": "low",
+      "category": "notifications",
+      "confidence": "certain",
+      "detail": "FCM is used but com.google.firebase.messaging.default_notification_channel_id is not set.",
+      "docsUrl": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "evidence": {},
+      "fingerprint": "77297371d09ffa7e",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+        "manualSteps": [
+          "Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+        ],
+        "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      },
+      "fixHint": "Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+      "id": "manifest.fcm-default-channel-missing",
+      "location": {
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": 7,
+      },
+      "platform": "android",
+      "ruleCategory": "android",
+      "severity": "low",
+      "source": {
+        "api": "android/app/src/main/AndroidManifest.xml: default_notification_channel_id",
+        "kind": "api",
+        "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      },
+      "status": "problem",
+      "subject": "default_notification_channel_id",
+      "title": "No default FCM notification channel",
+    },
+    {
+      "baseSeverity": "low",
+      "category": "notifications",
+      "confidence": "certain",
+      "detail": "FCM is used but com.google.firebase.messaging.default_notification_icon is not set; background notifications may show a white square icon.",
+      "docsUrl": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "evidence": {},
+      "fingerprint": "5716125f437231be",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+        "manualSteps": [
+          "Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+        ],
+        "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      },
+      "fixHint": "Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+      "id": "manifest.fcm-default-icon-missing",
+      "location": {
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": 7,
+      },
+      "platform": "android",
+      "ruleCategory": "android",
+      "severity": "low",
+      "source": {
+        "api": "android/app/src/main/AndroidManifest.xml: default_notification_icon",
+        "kind": "api",
+        "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      },
+      "status": "problem",
+      "subject": "default_notification_icon",
+      "title": "No default FCM notification icon",
+    },
+    {
+      "baseSeverity": "info",
+      "category": "notifications",
+      "confidence": "likely",
+      "detail": "No Notification Service Extension target was found; rich images and iOS delivery receipts will not work.",
+      "docsUrl": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+      "evidence": {},
+      "fingerprint": "854f17512db62129",
+      "fix": {
+        "available": true,
+        "kind": "manual",
+        "label": "Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+        "manualSteps": [
+          "Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+        ],
+        "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+      },
+      "fixHint": "Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+      "id": "config.ios-nse-missing",
+      "platform": "ios",
+      "ruleCategory": "ios",
+      "severity": "low",
+      "source": {
+        "api": "NotificationServiceExtension",
+        "kind": "api",
+        "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+      },
+      "status": "problem",
+      "subject": "NotificationServiceExtension",
+      "title": "No Notification Service Extension",
+    },
+  ],
+  "policy": {
+    "date": "2026-12-08",
+    "origin": "bundled",
+    "version": "2026.12.08",
+  },
+  "profiles": [
+    "chat",
+  ],
+  "project": {
+    "inputs": {
+      "entitlements": "ios/FixtureChat/FixtureChat.entitlements",
+      "infoPlist": "ios/FixtureChat/Info.plist",
+      "libraries": "2 library manifests",
+      "manifest": "android/app/src/main/AndroidManifest.xml",
+      "merged": "android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml",
+      "mergerReport": "android/app/build/outputs/logs/manifest-merger-release-report.txt",
+      "targetSdk": "35 (android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml)",
+    },
+    "kind": "bare",
+    "root": ".",
+  },
+  "rules": {
+    "config.deprecated-library": {
+      "category": "dependencies",
+      "defaultSeverity": "medium",
+      "docsUrl": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+      "fixHint": "Move to the maintained replacement shown.",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+        },
+      ],
+      "title": "Archived or unmaintained notification/background library",
+    },
+    "config.ios-nse-missing": {
+      "category": "ios",
+      "defaultSeverity": "info",
+      "docsUrl": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+      "fixHint": "Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+      "sources": [
+        {
+          "quote": "Your app has configured the remote notification to display an alert. The remote notification's aps dictionary includes the mutable-content key with the value set to 1 . [...] You can't modify silent notifications or those that only play a sound or badge the app's icon.",
+          "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+          "verbatim": true,
+        },
+      ],
+      "title": "No Notification Service Extension",
+    },
+    "manifest.fcm-default-channel-missing": {
+      "category": "android",
+      "defaultSeverity": "low",
+      "docsUrl": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "fixHint": "Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+      "sources": [
+        {
+          "quote": "Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id",
+          "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+          "verbatim": true,
+        },
+      ],
+      "title": "No default FCM notification channel",
+    },
+    "manifest.fcm-default-icon-missing": {
+      "category": "android",
+      "defaultSeverity": "low",
+      "docsUrl": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "fixHint": "Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+      "sources": [
+        {
+          "quote": "Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id",
+          "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+          "verbatim": true,
+        },
+      ],
+      "title": "No default FCM notification icon",
+    },
+    "manifest.fgs-type-missing": {
+      "category": "android",
+      "defaultSeverity": "high",
+      "docsUrl": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+      "fixHint": "Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+      "sources": [
+        {
+          "quote": "If your app targets Android 14, it must specify appropriate foreground service types. [...] If an app that targets Android 14 doesn't define types for a given service in the manifest, then the system will raise MissingForegroundServiceTypeException upon calling startForeground() for that service. [...] If apps that target Android 14 use a foreground service, they must declare a specific permission, based on the foreground service type, that Android 14 introduces. [...] If your app doesn't fulfill all of the runtime requirements for starting a foreground service, the system throws a SecurityException after you call startForeground() for that service.",
+          "url": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+          "verbatim": true,
+        },
+      ],
+      "title": "FOREGROUND_SERVICE declared but no foreground service type",
+    },
+    "plist.remote-notification-mode-missing": {
+      "category": "ios",
+      "defaultSeverity": "medium",
+      "docsUrl": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+      "fixHint": "Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+      "sources": [
+        {
+          "quote": "don't try to send more than two or three per hour. [...] In the Signing and Capability tab, add the Background Modes capability, then select the Remote notification checkbox.",
+          "url": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+          "verbatim": true,
+        },
+      ],
+      "title": "UIBackgroundModes lacks remote-notification",
+    },
+    "policy.full-screen-intent": {
+      "category": "play-policy",
+      "defaultSeverity": "high",
+      "docsUrl": "https://developer.android.com/about/versions/14/behavior-changes-14",
+      "fixHint": "Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().",
+      "sources": [
+        {
+          "quote": "For apps targeting Android 14 (API level 34) or higher, apps that are allowed to use this permission are limited to those that provide calling and alarms only. [...] You can use the new API NotificationManager.canUseFullScreenIntent to check if your app has the permission; if not, your app can use the new intent ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT to launch the settings page where users can grant the permission.",
+          "url": "https://developer.android.com/about/versions/14/behavior-changes-14",
+          "verbatim": true,
+        },
+        {
+          "quote": "If you use the USE_FULL_SCREEN_INTENT permission, you are required to complete the Play Console declaration starting May 31, 2024 to indicate if your app has a permitted core functionality and qualifies for automatic granting. Starting January 22, 2025, for apps targeting Android 14+, only apps that have calling or alarm functionalities will have this permission enabled by default. Otherwise, you must get user permission to use the USE_FULL_SCREEN_INTENT permission.",
+          "url": "https://support.google.com/googleplay/android-developer/answer/13392821",
+          "verbatim": true,
+        },
+        {
+          "quote": "For apps targeting Android 14 (API target level 34) and above, USE_FULL_SCREEN_INTENT is a special apps access permission. Apps will only be automatically granted to use the USE_FULL_SCREEN_INTENT permission if the core functionality of their app falls under one of the below categories that require high priority notifications: setting an alarm receiving phone or video calls Apps that request this permission are subject to review, and those that do not meet the above criteria will not be automatically granted this permission. In that case, apps must request permission from the user to use USE_FULL_SCREEN_INTENT.",
+          "url": "https://support.google.com/googleplay/android-developer/answer/16558241",
+          "verbatim": true,
+        },
+      ],
+      "title": "USE_FULL_SCREEN_INTENT is limited to calling and alarm apps",
+    },
+    "policy.schedule-exact-alarm": {
+      "category": "play-policy",
+      "defaultSeverity": "medium",
+      "docsUrl": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+      "fixHint": "If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().",
+      "sources": [
+        {
+          "quote": "SCHEDULE_EXACT_ALARM, the permission introduced in Android 12 for apps to schedule exact alarms, is no longer being pre-granted to most newly installed apps targeting Android 13 and higher (will be set to denied by default). [...] The SCHEDULE_EXACT_ALARM permission is required to initiate exact alarms via the following APIs or a SecurityException will be thrown: [...] Calendar or alarm clock apps need to send calendar reminders, wake-up alarms, or alerts when the app is no longer running. These apps can request the USE_EXACT_ALARM normal permission.",
+          "url": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+          "verbatim": true,
+        },
+        {
+          "quote": "The SCHEDULE_EXACT_ALARM permission is not pre-granted to fresh installs of apps targeting Android 13 (API level 33) and higher. [...] If your app targets Android 13 (API level 33) or higher, you have the option to declare either the SCHEDULE_EXACT_ALARM or the USE_EXACT_ALARM permission. [...] Your app should use exact alarms, and declare either SCHEDULE_EXACT_ALARM or USE_EXACT_ALARM permission, only if a user-facing function in your app requires precisely-timed actions.",
+          "url": "https://developer.android.com/develop/background-work/services/alarms",
+          "verbatim": true,
+        },
+      ],
+      "title": "SCHEDULE_EXACT_ALARM is denied by default on Android 14+",
+    },
+    "policy.target-sdk-minimum": {
+      "category": "play-policy",
+      "defaultSeverity": "critical",
+      "docsUrl": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      "fixHint": "Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+      "sources": [
+        {
+          "quote": "Starting August 31, 2026: New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play; except for Wear OS, and Android Automotive OS apps, which must target Android 15 (API level 35) or higher, and Android TV and Android XR apps, which must target Android 14 (API level 34) or higher. Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running Android OS higher than your app's target API level. [...] You will be able to request an extension to November 1, 2026 if you need more time to update your app. [...] Android 16 (API level 36)* August 31, 2026 August 31, 2026 Android 15(API level 35) August 31, 2025 August 31, 2025 [...] Android 15(API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android TV app requirements Android OS version (API level) When are Android TV app submissions required to target this API level? New apps App updates Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android Automotive OS app requirements Android OS version (API level) When are Android Automotive OS app submissions required to target this level? New apps App updates Android 15 (API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android XR app requirements Android OS version (API level) When are Android XR app submissions required to target this level? New apps App updates Android 14 (API level 34) or higher August 31, 2026 August 31, 2026",
+          "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+          "verbatim": true,
+        },
+      ],
+      "title": "targetSdk is below the Google Play requirement",
+    },
+  },
+  "schemaVersion": 1,
+  "score": 0,
+  "summary": {
+    "critical": 1,
+    "failing": 3,
+    "high": 2,
+    "info": 0,
+    "low": 3,
+    "medium": 3,
+    "suppressed": 0,
+    "total": 9,
+  },
+  "tool": {
+    "contractVersion": 1,
+    "name": "react-native-push-doctor",
+    "version": "0.0.0-test",
+  },
+}
+`;
+
+exports[`bare RN + notify-kit, merged manifest + merger report SARIF 2.1.0 validates against the official schema (snapshot) 1`] = `
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "push-doctor/check/",
+      },
+      "invocations": [
+        {
+          "endTimeUtc": "2026-12-08T00:00:00.000Z",
+          "executionSuccessful": true,
+        },
+      ],
+      "properties": {
+        "policyVersion": "2026.12.08",
+        "profiles": [
+          "chat",
+        ],
+        "projectKind": "bare",
+      },
+      "results": [
+        {
+          "level": "error",
+          "message": {
+            "text": "targetSdk is 35 (from android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml); since 2026-08-31 new apps and updates must target API 36 or higher. Fix: Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "b2cc03cad0ec0e6c",
+          },
+          "properties": {
+            "confidence": "high",
+            "evidence": {
+              "required": 36,
+              "since": "2026-08-31",
+              "targetSdk": 35,
+            },
+            "security-severity": "9.0",
+            "severity": "critical",
+          },
+          "ruleId": "policy.target-sdk-minimum",
+          "ruleIndex": 28,
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "android/app/src/main/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startLine": 5,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "USE_FULL_SCREEN_INTENT is declared but the app profile is chat. Play only allows it for calling and alarm apps. Fix: Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "44d6a4524c01cbdc",
+          },
+          "properties": {
+            "attribution": [
+              {
+                "file": "android/app/src/main/AndroidManifest.xml",
+                "library": "app",
+                "line": 5,
+                "via": "merger-report",
+              },
+            ],
+            "confidence": "high",
+            "security-severity": "7.0",
+            "severity": "high",
+          },
+          "ruleId": "policy.full-screen-intent",
+          "ruleIndex": 24,
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "android/app/src/main/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "FOREGROUND_SERVICE is declared (added by react-native-notify-kit) but no service declares a foregroundServiceType; startForeground() will crash on Android 14+ for targetSdk 35. [added by: react-native-notify-kit] Fix: Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "7e4a425aa4598ab1",
+          },
+          "properties": {
+            "attribution": [
+              {
+                "file": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+                "library": "react-native-notify-kit",
+                "line": 5,
+                "via": "merger-report",
+              },
+            ],
+            "confidence": "high",
+            "security-severity": "7.0",
+            "severity": "high",
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "added by react-native-notify-kit",
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startLine": 5,
+                },
+              },
+            },
+          ],
+          "ruleId": "manifest.fgs-type-missing",
+          "ruleIndex": 16,
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "android/app/src/main/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "SCHEDULE_EXACT_ALARM is declared (added by react-native-notify-kit). On Android 14+ it is denied by default for new installs; if you do not use exact alarms from react-native-notify-kit, remove it. [added by: react-native-notify-kit] Fix: If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "f571168aa9f15fb4",
+          },
+          "properties": {
+            "attribution": [
+              {
+                "file": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+                "library": "react-native-notify-kit",
+                "line": 6,
+                "via": "merger-report",
+              },
+            ],
+            "confidence": "high",
+            "security-severity": "5.0",
+            "severity": "medium",
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "added by react-native-notify-kit",
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startLine": 6,
+                },
+              },
+            },
+          ],
+          "ruleId": "policy.schedule-exact-alarm",
+          "ruleIndex": 27,
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ios/FixtureChat/Info.plist",
+                  "uriBaseId": "%SRCROOT%",
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "ios/FixtureChat/Info.plist has no UIBackgroundModes "remote-notification"; background/data-only pushes will not wake the app. Fix: Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "faf05c277e129ca3",
+          },
+          "properties": {
+            "confidence": "high",
+            "security-severity": "5.0",
+            "severity": "medium",
+          },
+          "ruleId": "plist.remote-notification-mode-missing",
+          "ruleIndex": 21,
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%",
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "react-native-background-timer@2.4.1: no npm release since 2.4.1 (2022) and no support for the New Architecture or Android 14+ foreground service rules. Replacement: react-native-bg-timer-plus (drop-in: "react-native-background-timer": "npm:react-native-bg-timer-plus@^2.5.0"). Fix: Move to the maintained replacement shown.",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "78abe93244555950",
+          },
+          "properties": {
+            "confidence": "high",
+            "evidence": {
+              "replacement": "react-native-bg-timer-plus (drop-in: "react-native-background-timer": "npm:react-native-bg-timer-plus@^2.5.0")",
+              "status": "unmaintained",
+            },
+            "security-severity": "5.0",
+            "severity": "medium",
+          },
+          "ruleId": "config.deprecated-library",
+          "ruleIndex": 1,
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "android/app/src/main/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startLine": 7,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "FCM is used but com.google.firebase.messaging.default_notification_channel_id is not set. Fix: Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "77297371d09ffa7e",
+          },
+          "properties": {
+            "confidence": "high",
+            "security-severity": "3.0",
+            "severity": "low",
+          },
+          "ruleId": "manifest.fcm-default-channel-missing",
+          "ruleIndex": 10,
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "android/app/src/main/AndroidManifest.xml",
+                  "uriBaseId": "%SRCROOT%",
+                },
+                "region": {
+                  "startLine": 7,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "FCM is used but com.google.firebase.messaging.default_notification_icon is not set; background notifications may show a white square icon. Fix: Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "5716125f437231be",
+          },
+          "properties": {
+            "confidence": "high",
+            "security-severity": "3.0",
+            "severity": "low",
+          },
+          "ruleId": "manifest.fcm-default-icon-missing",
+          "ruleIndex": 11,
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "No Notification Service Extension target was found; rich images and iOS delivery receipts will not work. Fix: Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+          },
+          "partialFingerprints": {
+            "pushDoctor/v1": "854f17512db62129",
+          },
+          "properties": {
+            "confidence": "medium",
+            "security-severity": "3.0",
+            "severity": "low",
+          },
+          "ruleId": "config.ios-nse-missing",
+          "ruleIndex": 5,
+        },
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/farisbasha/react-native-push-doctor",
+          "name": "react-native-push-doctor",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "compileSdk should be at least targetSdk; otherwise the APIs you need to handle the new behaviour (for example canUseFullScreenIntent(), foreground service types) are not available at compile time.",
+              },
+              "help": {
+                "markdown": "compileSdk should be at least targetSdk; otherwise the APIs you need to handle the new behaviour (for example \`canUseFullScreenIntent()\`, foreground service types) are not available at compile time.
+
+**Fix:** Set compileSdkVersion >= targetSdkVersion.
+
+**Sources**
+- https://developer.android.com/guide/topics/manifest/uses-sdk-element",
+                "text": "compileSdk should be at least targetSdk; otherwise the APIs you need to handle the new behaviour (for example canUseFullScreenIntent(), foreground service types) are not available at compile time.
+Fix: Set compileSdkVersion >= targetSdkVersion.",
+              },
+              "helpUri": "https://developer.android.com/guide/topics/manifest/uses-sdk-element",
+              "id": "config.compile-sdk-below-target",
+              "name": "configCompileSdkBelowTarget",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "compileSdk is lower than targetSdk",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "Archived libraries get no fixes for new Android/iOS behaviour (Android 14/15 foreground service types, exact alarms, POST_NOTIFICATIONS). The list, with each repo status and its replacement, ships in the policy data.",
+              },
+              "help": {
+                "markdown": "Archived libraries get no fixes for new Android/iOS behaviour (Android 14/15 foreground service types, exact alarms, POST_NOTIFICATIONS). The list, with each repo status and its replacement, ships in the policy data.
+
+**Fix:** Move to the maintained replacement shown.
+
+**Sources**
+- https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+                "text": "Archived libraries get no fixes for new Android/iOS behaviour (Android 14/15 foreground service types, exact alarms, POST_NOTIFICATIONS). The list, with each repo status and its replacement, ships in the policy data.
+Fix: Move to the maintained replacement shown.",
+              },
+              "helpUri": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+              "id": "config.deprecated-library",
+              "name": "configDeprecatedLibrary",
+              "properties": {
+                "category": "dependencies",
+                "platform": "both",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "dependencies",
+                  "both",
+                  "react-native-background-timer replacement",
+                  "notifee archived",
+                  "react-native-push-notification alternative",
+                ],
+              },
+              "shortDescription": {
+                "text": "Archived or unmaintained notification/background library",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "push-doctor never runs app.config.(js|ts) itself. It asks the local Expo CLI (expo config --json --type introspect) and falls back to app.json when the CLI is missing, fails, or --no-exec is set; findings then have lower confidence.",
+              },
+              "help": {
+                "markdown": "push-doctor never runs app.config.(js|ts) itself. It asks the local Expo CLI (\`expo config --json --type introspect\`) and falls back to app.json when the CLI is missing, fails, or \`--no-exec\` is set; findings then have lower confidence.
+
+**Fix:** Run \`npm install\` so node_modules/expo exists, or pass --expo-config <file> with the output of \`npx expo config --json --type introspect\`.
+
+**Sources**
+- https://docs.expo.dev/more/expo-cli/",
+                "text": "push-doctor never runs app.config.(js|ts) itself. It asks the local Expo CLI (expo config --json --type introspect) and falls back to app.json when the CLI is missing, fails, or --no-exec is set; findings then have lower confidence.
+Fix: Run \`npm install\` so node_modules/expo exists, or pass --expo-config <file> with the output of \`npx expo config --json --type introspect\`.",
+              },
+              "helpUri": "https://docs.expo.dev/more/expo-cli/",
+              "id": "config.expo-config-unevaluated",
+              "name": "configExpoConfigUnevaluated",
+              "properties": {
+                "category": "expo",
+                "platform": "both",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "expo",
+                  "both",
+                ],
+              },
+              "shortDescription": {
+                "text": "Dynamic Expo config was not evaluated",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "@react-native-firebase on iOS needs GoogleService-Info.plist in the app target (Expo: ios.googleServicesFile). Without it Firebase fails to configure and no FCM token is issued.",
+              },
+              "help": {
+                "markdown": "@react-native-firebase on iOS needs \`GoogleService-Info.plist\` in the app target (Expo: \`ios.googleServicesFile\`). Without it Firebase fails to configure and no FCM token is issued.
+
+**Fix:** Download GoogleService-Info.plist from the Firebase console and add it to the app target.
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/ios/get-started",
+                "text": "@react-native-firebase on iOS needs GoogleService-Info.plist in the app target (Expo: ios.googleServicesFile). Without it Firebase fails to configure and no FCM token is issued.
+Fix: Download GoogleService-Info.plist from the Firebase console and add it to the app target.",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/ios/get-started",
+              "id": "config.google-service-info-plist-missing",
+              "name": "configGoogleServiceInfoPlistMissing",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                ],
+              },
+              "shortDescription": {
+                "text": "GoogleService-Info.plist missing",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Firebase Cloud Messaging on Android needs google-services.json (in android/app/, or expo.android.googleServicesFile for Expo). Without it, getToken() fails and no push arrives.",
+              },
+              "help": {
+                "markdown": "Firebase Cloud Messaging on Android needs \`google-services.json\` (in \`android/app/\`, or \`expo.android.googleServicesFile\` for Expo). Without it, getToken() fails and no push arrives.
+
+**Fix:** Download google-services.json from the Firebase console into android/app/ (Expo: set android.googleServicesFile).
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/android/get-started
+  > Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id",
+                "text": "Firebase Cloud Messaging on Android needs google-services.json (in android/app/, or expo.android.googleServicesFile for Expo). Without it, getToken() fails and no push arrives.
+Fix: Download google-services.json from the Firebase console into android/app/ (Expo: set android.googleServicesFile).",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+              "id": "config.google-services-json-missing",
+              "name": "configGoogleServicesJsonMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "google-services.json missing",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Images in notifications, decryption and delivery receipts on iOS need a Notification Service Extension, which only runs when the payload has mutable-content: 1 and an alert.",
+              },
+              "help": {
+                "markdown": "Images in notifications, decryption and delivery receipts on iOS need a Notification Service Extension, which only runs when the payload has \`mutable-content: 1\` and an alert.
+
+**Fix:** Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).
+
+**Sources**
+- https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension
+  > Your app has configured the remote notification to display an alert. The remote notification's aps dictionary includes the mutable-content key with the value set to 1 . [...] You can't modify silent notifications or those that only play a sound or badge the app's icon.",
+                "text": "Images in notifications, decryption and delivery receipts on iOS need a Notification Service Extension, which only runs when the payload has mutable-content: 1 and an alert.
+Fix: Add a Notification Service Extension target (react-native-notify-kit \`init-nse\`, Firebase, or your own).",
+              },
+              "helpUri": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+              "id": "config.ios-nse-missing",
+              "name": "configIosNseMissing",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                ],
+              },
+              "shortDescription": {
+                "text": "No Notification Service Extension",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "No known push library (expo-notifications, @react-native-firebase/messaging, react-native-notify-kit, OneSignal, ...) is in package.json, so push-specific rules were skipped.",
+              },
+              "help": {
+                "markdown": "No known push library (expo-notifications, @react-native-firebase/messaging, react-native-notify-kit, OneSignal, ...) is in package.json, so push-specific rules were skipped.
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+                "text": "No known push library (expo-notifications, @react-native-firebase/messaging, react-native-notify-kit, OneSignal, ...) is in package.json, so push-specific rules were skipped.",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+              "id": "config.no-push-library",
+              "name": "configNoPushLibrary",
+              "properties": {
+                "category": "dependencies",
+                "platform": "both",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "dependencies",
+                  "both",
+                ],
+              },
+              "shortDescription": {
+                "text": "No push notification library found",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "A manifest, plist or entitlements file could not be parsed, so rules that depend on it may be incomplete.",
+              },
+              "help": {
+                "markdown": "A manifest, plist or entitlements file could not be parsed, so rules that depend on it may be incomplete.
+
+**Sources**
+- https://developer.android.com/build/manage-manifests",
+                "text": "A manifest, plist or entitlements file could not be parsed, so rules that depend on it may be incomplete.",
+              },
+              "helpUri": "https://developer.android.com/build/manage-manifests",
+              "id": "config.parse-error",
+              "name": "configParseError",
+              "properties": {
+                "category": "project",
+                "platform": "both",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "project",
+                  "both",
+                ],
+              },
+              "shortDescription": {
+                "text": "A project file could not be parsed",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Nothing to check: no android/ or ios/ folder and no Expo config in this directory. Pass the project root as the first argument.",
+              },
+              "help": {
+                "markdown": "Nothing to check: no android/ or ios/ folder and no Expo config in this directory. Pass the project root as the first argument.
+
+**Sources**
+- https://developer.android.com/build/manage-manifests",
+                "text": "Nothing to check: no android/ or ios/ folder and no Expo config in this directory. Pass the project root as the first argument.",
+              },
+              "helpUri": "https://developer.android.com/build/manage-manifests",
+              "id": "config.project-not-found",
+              "name": "configProjectNotFound",
+              "properties": {
+                "category": "project",
+                "platform": "both",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "project",
+                  "both",
+                ],
+              },
+              "shortDescription": {
+                "text": "No React Native or Expo project found",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Several rules depend on targetSdk (POST_NOTIFICATIONS, foreground service types, Play minimum). Build once so the merged manifest exists, or pass --target-sdk <n>.",
+              },
+              "help": {
+                "markdown": "Several rules depend on targetSdk (POST_NOTIFICATIONS, foreground service types, Play minimum). Build once so the merged manifest exists, or pass \`--target-sdk <n>\`.
+
+**Sources**
+- https://support.google.com/googleplay/android-developer/answer/11926878
+  > Starting August 31, 2026: New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play; except for Wear OS, and Android Automotive OS apps, which must target Android 15 (API level 35) or higher, and Android TV and Android XR apps, which must target Android 14 (API level 34) or higher. Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running Android OS higher than your app's target API level. [...] You will be able to request an extension to November 1, 2026 if you need more time to update your app. [...] Android 16 (API level 36)* August 31, 2026 August 31, 2026 Android 15(API level 35) August 31, 2025 August 31, 2025 [...] Android 15(API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android TV app requirements Android OS version (API level) When are Android TV app submissions required to target this API level? New apps App updates Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android Automotive OS app requirements Android OS version (API level) When are Android Automotive OS app submissions required to target this level? New apps App updates Android 15 (API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android XR app requirements Android OS version (API level) When are Android XR app submissions required to target this level? New apps App updates Android 14 (API level 34) or higher August 31, 2026 August 31, 2026",
+                "text": "Several rules depend on targetSdk (POST_NOTIFICATIONS, foreground service types, Play minimum). Build once so the merged manifest exists, or pass --target-sdk <n>.",
+              },
+              "helpUri": "https://support.google.com/googleplay/android-developer/answer/11926878",
+              "id": "config.target-sdk-unknown",
+              "name": "configTargetSdkUnknown",
+              "properties": {
+                "category": "project",
+                "platform": "android",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "project",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "targetSdk could not be determined",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Notification messages that arrive without a channel id use com.google.firebase.messaging.default_notification_channel_id; without it FCM posts to a generic fallback channel the user cannot tell apart from others.",
+              },
+              "help": {
+                "markdown": "Notification messages that arrive without a channel id use \`com.google.firebase.messaging.default_notification_channel_id\`; without it FCM posts to a generic fallback channel the user cannot tell apart from others.
+
+**Fix:** Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/android/get-started
+  > Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id",
+                "text": "Notification messages that arrive without a channel id use com.google.firebase.messaging.default_notification_channel_id; without it FCM posts to a generic fallback channel the user cannot tell apart from others.
+Fix: Create your channel at startup and set the meta-data com.google.firebase.messaging.default_notification_channel_id (expo-notifications: defaultChannel plugin option).",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+              "id": "manifest.fcm-default-channel-missing",
+              "name": "manifestFcmDefaultChannelMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "No default FCM notification channel",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Notification messages displayed by the FCM SDK use com.google.firebase.messaging.default_notification_icon; without it Android shows the launcher icon, which renders as a white square on many devices.",
+              },
+              "help": {
+                "markdown": "Notification messages displayed by the FCM SDK use \`com.google.firebase.messaging.default_notification_icon\`; without it Android shows the launcher icon, which renders as a white square on many devices.
+
+**Fix:** Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/android/get-started
+  > Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id",
+                "text": "Notification messages displayed by the FCM SDK use com.google.firebase.messaging.default_notification_icon; without it Android shows the launcher icon, which renders as a white square on many devices.
+Fix: Add a monochrome notification icon and set com.google.firebase.messaging.default_notification_icon (expo-notifications: icon plugin option).",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+              "id": "manifest.fcm-default-icon-missing",
+              "name": "manifestFcmDefaultIconMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                  "notification icon white square",
+                ],
+              },
+              "shortDescription": {
+                "text": "No default FCM notification icon",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "Android delivers the com.google.firebase.MESSAGING_EVENT intent to a single service. When two libraries (for example expo-notifications and @react-native-firebase/messaging, or OneSignal) each declare one, only one of them receives messages, so the other library's handlers never fire.",
+              },
+              "help": {
+                "markdown": "Android delivers the \`com.google.firebase.MESSAGING_EVENT\` intent to a single service. When two libraries (for example expo-notifications and @react-native-firebase/messaging, or OneSignal) each declare one, only one of them receives messages, so the other library's handlers never fire.
+
+**Fix:** Keep one FCM library as the receiver, or remove the extra service with tools:node="remove" and forward messages yourself.
+
+**Sources**
+- https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+                "text": "Android delivers the com.google.firebase.MESSAGING_EVENT intent to a single service. When two libraries (for example expo-notifications and @react-native-firebase/messaging, or OneSignal) each declare one, only one of them receives messages, so the other library's handlers never fire.
+Fix: Keep one FCM library as the receiver, or remove the extra service with tools:node="remove" and forward messages yourself.",
+              },
+              "helpUri": "https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+              "id": "manifest.fcm-multiple-messaging-services",
+              "name": "manifestFcmMultipleMessagingServices",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                  "onMessageReceived not called",
+                  "setBackgroundMessageHandler not called",
+                ],
+              },
+              "shortDescription": {
+                "text": "More than one FirebaseMessagingService (MESSAGING_EVENT) is declared",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "Apps targeting Android 15 cannot launch certain foreground service types (dataSync, camera, mediaPlayback, phoneCall, mediaProjection, microphone) from a BOOT_COMPLETED receiver; the system throws ForegroundServiceStartNotAllowedException.",
+              },
+              "help": {
+                "markdown": "Apps targeting Android 15 cannot launch certain foreground service types (dataSync, camera, mediaPlayback, phoneCall, mediaProjection, microphone) from a \`BOOT_COMPLETED\` receiver; the system throws \`ForegroundServiceStartNotAllowedException\`.
+
+**Fix:** Do not start these foreground service types from the boot receiver; schedule work with WorkManager instead.
+
+**Sources**
+- https://developer.android.com/about/versions/15/behavior-changes-15
+  > BOOT_COMPLETED receivers are not allowed to launch the following types of foreground services: dataSync camera mediaPlayback phoneCall mediaProjection microphone (this restriction has been in place for microphone since Android 14) [...] If a BOOT_COMPLETED receiver tries to launch any of those types of foreground services, the system throws ForegroundServiceStartNotAllowedException. [...] The system permits an app's dataSync services to run for a total of 6 hours in a 24-hour period, after which the system calls the running service's Service.onTimeout(int, int) method (introduced in Android 15).",
+                "text": "Apps targeting Android 15 cannot launch certain foreground service types (dataSync, camera, mediaPlayback, phoneCall, mediaProjection, microphone) from a BOOT_COMPLETED receiver; the system throws ForegroundServiceStartNotAllowedException.
+Fix: Do not start these foreground service types from the boot receiver; schedule work with WorkManager instead.",
+              },
+              "helpUri": "https://developer.android.com/about/versions/15/behavior-changes-15",
+              "id": "manifest.fgs-boot-completed-restricted",
+              "name": "manifestFgsBootCompletedRestricted",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "BOOT_COMPLETED cannot start some foreground service types (Android 15)",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "On Android 15, dataSync foreground services (and the new mediaProcessing type) may run for 6 hours in a 24-hour period; then Service.onTimeout() is called and the service must stop.",
+              },
+              "help": {
+                "markdown": "On Android 15, \`dataSync\` foreground services (and the new \`mediaProcessing\` type) may run for 6 hours in a 24-hour period; then \`Service.onTimeout()\` is called and the service must stop.
+
+**Fix:** Implement Service.onTimeout(int, int) and stop the service, or move the work to WorkManager / user-initiated data transfer jobs.
+
+**Sources**
+- https://developer.android.com/about/versions/15/behavior-changes-15
+  > This behavior also applies to the new mediaProcessing foreground service type. The system permits an app's dataSync services to run for a total of 6 hours in a 24-hour period, after which the system calls the running service's Service.onTimeout(int, int) method (introduced in Android 15).",
+                "text": "On Android 15, dataSync foreground services (and the new mediaProcessing type) may run for 6 hours in a 24-hour period; then Service.onTimeout() is called and the service must stop.
+Fix: Implement Service.onTimeout(int, int) and stop the service, or move the work to WorkManager / user-initiated data transfer jobs.",
+              },
+              "helpUri": "https://developer.android.com/about/versions/15/behavior-changes-15",
+              "id": "manifest.fgs-data-sync-timeout",
+              "name": "manifestFgsDataSyncTimeout",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "dataSync / mediaProcessing foreground services time out after 6 hours (Android 15)",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "A specialUse foreground service should declare a <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="..."/> explaining the use case; Google Play reviews it with the FGS declaration.",
+              },
+              "help": {
+                "markdown": "A \`specialUse\` foreground service should declare a \`<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="..."/>\` explaining the use case; Google Play reviews it with the FGS declaration.
+
+**Fix:** Add the PROPERTY_SPECIAL_USE_FGS_SUBTYPE <property> inside the <service>.
+
+**Sources**
+- https://developer.android.com/develop/background-work/services/fgs/service-types
+  > Covers any valid foreground service use cases that aren't covered by the other foreground service types. [...] The use cases you provide are free-form, and you should make sure to provide enough information to let the reviewer see why you need to use the specialUse type. [...] <service android:name="fooService" android:foregroundServiceType="specialUse"> <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="explanation_for_special_use"/> </service>",
+                "text": "A specialUse foreground service should declare a <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="..."/> explaining the use case; Google Play reviews it with the FGS declaration.
+Fix: Add the PROPERTY_SPECIAL_USE_FGS_SUBTYPE <property> inside the <service>.",
+              },
+              "helpUri": "https://developer.android.com/develop/background-work/services/fgs/service-types",
+              "id": "manifest.fgs-special-use-subtype-missing",
+              "name": "manifestFgsSpecialUseSubtypeMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "specialUse foreground service without PROPERTY_SPECIAL_USE_FGS_SUBTYPE",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Apps targeting Android 14+ must declare android:foregroundServiceType on every foreground service and the matching type permission, or startForeground() throws MissingForegroundServiceTypeException. Libraries that add FOREGROUND_SERVICE but leave the type to you (for example notify-kit/Notifee foreground services) need a manifest override.",
+              },
+              "help": {
+                "markdown": "Apps targeting Android 14+ must declare \`android:foregroundServiceType\` on every foreground service and the matching type permission, or \`startForeground()\` throws \`MissingForegroundServiceTypeException\`. Libraries that add \`FOREGROUND_SERVICE\` but leave the type to you (for example notify-kit/Notifee foreground services) need a manifest override.
+
+**Fix:** Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.
+
+**Sources**
+- https://developer.android.com/about/versions/14/changes/fgs-types-required
+  > If your app targets Android 14, it must specify appropriate foreground service types. [...] If an app that targets Android 14 doesn't define types for a given service in the manifest, then the system will raise MissingForegroundServiceTypeException upon calling startForeground() for that service. [...] If apps that target Android 14 use a foreground service, they must declare a specific permission, based on the foreground service type, that Android 14 introduces. [...] If your app doesn't fulfill all of the runtime requirements for starting a foreground service, the system throws a SecurityException after you call startForeground() for that service.",
+                "text": "Apps targeting Android 14+ must declare android:foregroundServiceType on every foreground service and the matching type permission, or startForeground() throws MissingForegroundServiceTypeException. Libraries that add FOREGROUND_SERVICE but leave the type to you (for example notify-kit/Notifee foreground services) need a manifest override.
+Fix: Override the library service in your manifest with tools:node="merge" and android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE> permission. If you never start a foreground service, remove FOREGROUND_SERVICE.",
+              },
+              "helpUri": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+              "id": "manifest.fgs-type-missing",
+              "name": "manifestFgsTypeMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "FOREGROUND_SERVICE declared but no foreground service type",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "When targeting Android 14+, each foreground service type needs its matching FOREGROUND_SERVICE_<TYPE> permission; startForeground() throws a SecurityException otherwise. A service that only a library declares, and that the app never starts in the foreground, does not crash: those findings are low and worded "if you start this service". When the library has a known switch (expo-location: isAndroidForegroundServiceEnabled) that is on, the finding stays critical.",
+              },
+              "help": {
+                "markdown": "When targeting Android 14+, each foreground service type needs its matching \`FOREGROUND_SERVICE_<TYPE>\` permission; \`startForeground()\` throws a \`SecurityException\` otherwise. A service that only a library declares, and that the app never starts in the foreground, does not crash: those findings are \`low\` and worded "if you start this service". When the library has a known switch (expo-location: \`isAndroidForegroundServiceEnabled\`) that is on, the finding stays \`critical\`.
+
+**Fix:** Declare the matching FOREGROUND_SERVICE_<TYPE> permission next to FOREGROUND_SERVICE.
+
+**Sources**
+- https://developer.android.com/about/versions/14/changes/fgs-types-required
+  > If your app targets Android 14, it must specify appropriate foreground service types. [...] If an app that targets Android 14 doesn't define types for a given service in the manifest, then the system will raise MissingForegroundServiceTypeException upon calling startForeground() for that service. [...] If apps that target Android 14 use a foreground service, they must declare a specific permission, based on the foreground service type, that Android 14 introduces. [...] If your app doesn't fulfill all of the runtime requirements for starting a foreground service, the system throws a SecurityException after you call startForeground() for that service.",
+                "text": "When targeting Android 14+, each foreground service type needs its matching FOREGROUND_SERVICE_<TYPE> permission; startForeground() throws a SecurityException otherwise. A service that only a library declares, and that the app never starts in the foreground, does not crash: those findings are low and worded "if you start this service". When the library has a known switch (expo-location: isAndroidForegroundServiceEnabled) that is on, the finding stays critical.
+Fix: Declare the matching FOREGROUND_SERVICE_<TYPE> permission next to FOREGROUND_SERVICE.",
+              },
+              "helpUri": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+              "id": "manifest.fgs-type-permission-missing",
+              "name": "manifestFgsTypePermissionMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "Foreground service type without its FOREGROUND_SERVICE_<TYPE> permission",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Apps that target Android 13 (API 33) or higher must declare POST_NOTIFICATIONS and request it at runtime; without it notifications are silently not shown on Android 13+.",
+              },
+              "help": {
+                "markdown": "Apps that target Android 13 (API 33) or higher must declare \`POST_NOTIFICATIONS\` and request it at runtime; without it notifications are silently not shown on Android 13+.
+
+**Fix:** Declare android.permission.POST_NOTIFICATIONS and request it at runtime (PermissionsAndroid / expo-notifications requestPermissionsAsync).
+
+**Sources**
+- https://developer.android.com/develop/ui/views/notifications/notification-permission
+  > Android 13 (API level 33) and higher supports a runtime permission for sending non-exempt (including Foreground Services (FGS)) notifications from an app: POST_NOTIFICATIONS. [...] We highly recommend that you target Android 13 or higher as soon as possible to benefit from the additional control and flexibility of this feature. If you continue to target 12L (API level 32) or lower, you lose some flexibility with requesting the permission in the context of your app's functionality. [...] To request the new notification permission from your app, update your app to target Android 13 and complete a similar process compared to requesting other runtime permissions",
+                "text": "Apps that target Android 13 (API 33) or higher must declare POST_NOTIFICATIONS and request it at runtime; without it notifications are silently not shown on Android 13+.
+Fix: Declare android.permission.POST_NOTIFICATIONS and request it at runtime (PermissionsAndroid / expo-notifications requestPermissionsAsync).",
+              },
+              "helpUri": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+              "id": "manifest.post-notifications-missing",
+              "name": "manifestPostNotificationsMissing",
+              "properties": {
+                "category": "android",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "android",
+                  "notifications not showing Android 13",
+                  "POST_NOTIFICATIONS",
+                ],
+              },
+              "shortDescription": {
+                "text": "POST_NOTIFICATIONS not declared (Android 13+)",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Without the aps-environment entitlement (Push Notifications capability) iOS never issues an APNs device token, so registerForRemoteNotifications fails and FCM/Expo tokens cannot be created.",
+              },
+              "help": {
+                "markdown": "Without the \`aps-environment\` entitlement (Push Notifications capability) iOS never issues an APNs device token, so \`registerForRemoteNotifications\` fails and FCM/Expo tokens cannot be created.
+
+**Fix:** Add the Push Notifications capability in Xcode (Signing & Capabilities), which writes aps-environment to the .entitlements file.
+
+**Sources**
+- https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment
+  > This key specifies whether to use the development or production Apple Push Notification service (APNs) environment when registering for push notifications. [...] The development environment is also referred to as the sandbox environment.",
+                "text": "Without the aps-environment entitlement (Push Notifications capability) iOS never issues an APNs device token, so registerForRemoteNotifications fails and FCM/Expo tokens cannot be created.
+Fix: Add the Push Notifications capability in Xcode (Signing & Capabilities), which writes aps-environment to the .entitlements file.",
+              },
+              "helpUri": "https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment",
+              "id": "plist.aps-environment-missing",
+              "name": "plistApsEnvironmentMissing",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                  "no valid aps-environment entitlement string found for application",
+                ],
+              },
+              "shortDescription": {
+                "text": "Push Notifications capability (aps-environment) missing",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "The com.apple.developer.usernotifications.critical-alerts entitlement is requested from Apple through a request form (https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/). Until Apple grants it, your provisioning profile does not include it and signing with the entitlement fails.",
+              },
+              "help": {
+                "markdown": "The \`com.apple.developer.usernotifications.critical-alerts\` entitlement is requested from Apple through a request form (https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/). Until Apple grants it, your provisioning profile does not include it and signing with the entitlement fails.
+
+**Fix:** Request the entitlement at https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/ before shipping, or remove it.
+
+**Sources**
+- https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.critical-alerts
+  > An entitlement that permits an app to receive critical alert notifications. [...] authorization to receive push notifications that cause the system to play a sound even when the app is locked, muted, or a person uses Do Not Disturb focus.",
+                "text": "The com.apple.developer.usernotifications.critical-alerts entitlement is requested from Apple through a request form (https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/). Until Apple grants it, your provisioning profile does not include it and signing with the entitlement fails.
+Fix: Request the entitlement at https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/ before shipping, or remove it.",
+              },
+              "helpUri": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.critical-alerts",
+              "id": "plist.critical-alerts-entitlement",
+              "name": "plistCriticalAlertsEntitlement",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                ],
+              },
+              "shortDescription": {
+                "text": "Critical Alerts entitlement must be requested from Apple",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "Background (content-available) pushes and data-only FCM messages only wake the app when UIBackgroundModes contains remote-notification. Without it, setBackgroundMessageHandler / background tasks never run on iOS.",
+              },
+              "help": {
+                "markdown": "Background (content-available) pushes and data-only FCM messages only wake the app when \`UIBackgroundModes\` contains \`remote-notification\`. Without it, \`setBackgroundMessageHandler\` / background tasks never run on iOS.
+
+**Fix:** Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).
+
+**Sources**
+- https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app
+  > don't try to send more than two or three per hour. [...] In the Signing and Capability tab, add the Background Modes capability, then select the Remote notification checkbox.",
+                "text": "Background (content-available) pushes and data-only FCM messages only wake the app when UIBackgroundModes contains remote-notification. Without it, setBackgroundMessageHandler / background tasks never run on iOS.
+Fix: Enable Background Modes > Remote notifications in Xcode (Expo: ios.infoPlist.UIBackgroundModes: ["remote-notification"]).",
+              },
+              "helpUri": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+              "id": "plist.remote-notification-mode-missing",
+              "name": "plistRemoteNotificationModeMissing",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                  "setBackgroundMessageHandler not called iOS",
+                  "content-available not working",
+                ],
+              },
+              "shortDescription": {
+                "text": "UIBackgroundModes lacks remote-notification",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Notifications with interruption-level: time-sensitive break through Focus only when the app has the com.apple.developer.usernotifications.time-sensitive entitlement (Time Sensitive Notifications capability).",
+              },
+              "help": {
+                "markdown": "Notifications with \`interruption-level: time-sensitive\` break through Focus only when the app has the \`com.apple.developer.usernotifications.time-sensitive\` entitlement (Time Sensitive Notifications capability).
+
+**Fix:** Add the Time Sensitive Notifications capability in Xcode (Expo: ios.entitlements).
+
+**Sources**
+- https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel/timesensitive
+  > (paraphrase) Paraphrase: time-sensitive notifications can break through Focus and Notification Summary; the app needs the Time Sensitive Notifications capability (entitlement key com.apple.developer.usernotifications.time-sensitive, not confirmed verbatim in Apple docs on 2026-12-07).
+- https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification
+  > The string values "passive" , "active" , " time-sensitive" , or "critical" correspond to the enumeration cases. [...] Set to 1 to enable the critical alert. [...] If the value is 1 , the system passes the notification to your notification service app extension before delivery. [...] To perform a silent background update, specify the value 1 and don't include the alert , badge , or sound keys in your payload. [...] A dictionary that contains sound information for critical alerts.",
+                "text": "Notifications with interruption-level: time-sensitive break through Focus only when the app has the com.apple.developer.usernotifications.time-sensitive entitlement (Time Sensitive Notifications capability).
+Fix: Add the Time Sensitive Notifications capability in Xcode (Expo: ios.entitlements).",
+              },
+              "helpUri": "https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel/timesensitive",
+              "id": "plist.time-sensitive-entitlement-missing",
+              "name": "plistTimeSensitiveEntitlementMissing",
+              "properties": {
+                "category": "ios",
+                "platform": "ios",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "ios",
+                ],
+              },
+              "shortDescription": {
+                "text": "Time Sensitive Notifications entitlement missing",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note",
+              },
+              "fullDescription": {
+                "text": "Apps targeting Android 14+ that use foreground services must declare each type and its user-facing use case in Play Console (App content > Foreground service permissions), often with a video.",
+              },
+              "help": {
+                "markdown": "Apps targeting Android 14+ that use foreground services must declare each type and its user-facing use case in Play Console (App content > Foreground service permissions), often with a video.
+
+**Fix:** Fill in the Foreground service permissions declaration in Play Console for each listed type.
+
+**Sources**
+- https://support.google.com/googleplay/android-developer/answer/13392821
+  > When your apps target Android 14 and above, you'll need to declare any foreground service types that you use in a new declaration on the App content page (Monitor and improve > App content) in Play Console. [...] it will be mandatory to declare a foreground service type along with its appropriate foreground service permission. For example, if you're declaring the "camera" foreground service type, you must also declare the FOREGROUND_SERVICE_CAMERA permission.
+- https://support.google.com/googleplay/android-developer/answer/16559646
+  > For apps targeting Android 14 and above, you must specify a valid foreground service type for each foreground service used in your app, and declare the foreground service permission that is appropriate for that type. [...] Apps are only allowed to declare a foreground service permission if the use:",
+                "text": "Apps targeting Android 14+ that use foreground services must declare each type and its user-facing use case in Play Console (App content > Foreground service permissions), often with a video.
+Fix: Fill in the Foreground service permissions declaration in Play Console for each listed type.",
+              },
+              "helpUri": "https://support.google.com/googleplay/android-developer/answer/13392821",
+              "id": "policy.fgs-declaration",
+              "name": "policyFgsDeclaration",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "recommendation",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "Foreground service types need a Play Console declaration",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "From Android 14, USE_FULL_SCREEN_INTENT is only granted by default to apps whose core function is calling or alarms. Google Play revokes the default grant for other apps and asks for a Play Console declaration. Apps that keep it must check NotificationManager.canUseFullScreenIntent() and send users to ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT when it is off.",
+              },
+              "help": {
+                "markdown": "From Android 14, \`USE_FULL_SCREEN_INTENT\` is only granted by default to apps whose core function is calling or alarms. Google Play revokes the default grant for other apps and asks for a Play Console declaration. Apps that keep it must check \`NotificationManager.canUseFullScreenIntent()\` and send users to \`ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT\` when it is off.
+
+**Fix:** Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().
+
+**Sources**
+- https://developer.android.com/about/versions/14/behavior-changes-14
+  > For apps targeting Android 14 (API level 34) or higher, apps that are allowed to use this permission are limited to those that provide calling and alarms only. [...] You can use the new API NotificationManager.canUseFullScreenIntent to check if your app has the permission; if not, your app can use the new intent ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT to launch the settings page where users can grant the permission.
+- https://support.google.com/googleplay/android-developer/answer/13392821
+  > If you use the USE_FULL_SCREEN_INTENT permission, you are required to complete the Play Console declaration starting May 31, 2024 to indicate if your app has a permitted core functionality and qualifies for automatic granting. Starting January 22, 2025, for apps targeting Android 14+, only apps that have calling or alarm functionalities will have this permission enabled by default. Otherwise, you must get user permission to use the USE_FULL_SCREEN_INTENT permission.
+- https://support.google.com/googleplay/android-developer/answer/16558241
+  > For apps targeting Android 14 (API target level 34) and above, USE_FULL_SCREEN_INTENT is a special apps access permission. Apps will only be automatically granted to use the USE_FULL_SCREEN_INTENT permission if the core functionality of their app falls under one of the below categories that require high priority notifications: setting an alarm receiving phone or video calls Apps that request this permission are subject to review, and those that do not meet the above criteria will not be automatically granted this permission. In that case, apps must request permission from the user to use USE_FULL_SCREEN_INTENT.",
+                "text": "From Android 14, USE_FULL_SCREEN_INTENT is only granted by default to apps whose core function is calling or alarms. Google Play revokes the default grant for other apps and asks for a Play Console declaration. Apps that keep it must check NotificationManager.canUseFullScreenIntent() and send users to ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT when it is off.
+Fix: Not a calling/alarm app: remove the permission (tools:node="remove"). Calling/alarm app: fill in the Play Console full-screen intent declaration and guard with canUseFullScreenIntent().",
+              },
+              "helpUri": "https://developer.android.com/about/versions/14/behavior-changes-14",
+              "id": "policy.full-screen-intent",
+              "name": "policyFullScreenIntent",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                  "Google Play rejected USE_FULL_SCREEN_INTENT",
+                  "full-screen intent declaration",
+                ],
+              },
+              "shortDescription": {
+                "text": "USE_FULL_SCREEN_INTENT is limited to calling and alarm apps",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Google Play prohibits asking for a direct Doze/App Standby exemption unless the core function of the app is adversely affected. Chat or messaging apps that can use FCM high-priority messages are explicitly not acceptable. Any app may open ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS without this permission.",
+              },
+              "help": {
+                "markdown": "Google Play prohibits asking for a direct Doze/App Standby exemption unless the core function of the app is adversely affected. Chat or messaging apps that can use FCM high-priority messages are explicitly not acceptable. Any app may open \`ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS\` without this permission.
+
+**Fix:** Remove the permission and send users to the battery settings list (ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) instead, or document the acceptable use case in your Play listing.
+
+**Sources**
+- https://developer.android.com/training/monitoring-device-state/doze-standby
+  > Google Play policies prohibit apps from requesting direct exemption from Power Management features—Doze and App Standby—in Android 6.0 and above unless the core function of the app is adversely affected. [...] Instant messaging, chat, or calling app. Requires delivery of real-time messages to users while device is in Doze or app is in App Standby. Yes, using FCM Not Acceptable Use FCM RemoteNotification messages to wake the app and access the network.
+- https://support.google.com/googleplay/android-developer/answer/16559646
+  > Apps that are not eligible for allowlisting and attempt to bypass system power management.",
+                "text": "Google Play prohibits asking for a direct Doze/App Standby exemption unless the core function of the app is adversely affected. Chat or messaging apps that can use FCM high-priority messages are explicitly not acceptable. Any app may open ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS without this permission.
+Fix: Remove the permission and send users to the battery settings list (ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) instead, or document the acceptable use case in your Play listing.",
+              },
+              "helpUri": "https://developer.android.com/training/monitoring-device-state/doze-standby",
+              "id": "policy.ignore-battery-optimizations",
+              "name": "policyIgnoreBatteryOptimizations",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                  "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS policy",
+                  "battery optimization Play rejection",
+                ],
+              },
+              "shortDescription": {
+                "text": "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS needs a Play-acceptable use case",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Google Play treats broad package visibility (QUERY_ALL_PACKAGES) as high risk and only allows it when the core purpose needs to see every installed app. OEM "autostart" helper libraries sometimes add it; use targeted <queries> entries instead.",
+              },
+              "help": {
+                "markdown": "Google Play treats broad package visibility (\`QUERY_ALL_PACKAGES\`) as high risk and only allows it when the core purpose needs to see every installed app. OEM "autostart" helper libraries sometimes add it; use targeted \`<queries>\` entries instead.
+
+**Fix:** Remove it (tools:node="remove") and declare <queries> for the specific packages or intents you need.
+
+**Sources**
+- https://support.google.com/googleplay/android-developer/answer/10158779
+  > Google Play restricts the use of high-risk or sensitive permissions, including the QUERY_ALL_PACKAGES permission, which gives visibility into the inventory of installed apps on a given device. [...] Permitted uses include device search, antivirus apps, file managers, and browsers. [...] Apps that fail to meet the policy requirements or do not submit the Permissions Declaration Form may be removed from Google Play. [...] The QUERY_ALL_PACKAGES permission only takes effect when your app targets Android API level 30 or later on devices running Android 11 or later.",
+                "text": "Google Play treats broad package visibility (QUERY_ALL_PACKAGES) as high risk and only allows it when the core purpose needs to see every installed app. OEM "autostart" helper libraries sometimes add it; use targeted <queries> entries instead.
+Fix: Remove it (tools:node="remove") and declare <queries> for the specific packages or intents you need.",
+              },
+              "helpUri": "https://support.google.com/googleplay/android-developer/answer/10158779",
+              "id": "policy.query-all-packages",
+              "name": "policyQueryAllPackages",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                ],
+              },
+              "shortDescription": {
+                "text": "QUERY_ALL_PACKAGES is a restricted Play permission",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning",
+              },
+              "fullDescription": {
+                "text": "SCHEDULE_EXACT_ALARM is no longer pre-granted to most newly installed apps that target Android 13+. Calls to setExact*() / setAlarmClock() throw SecurityException without it, so code must check AlarmManager.canScheduleExactAlarms(). Libraries (for example react-native-notify-kit / Notifee) declare it in their own manifest, so every app that installs them inherits it.",
+              },
+              "help": {
+                "markdown": "\`SCHEDULE_EXACT_ALARM\` is no longer pre-granted to most newly installed apps that target Android 13+. Calls to \`setExact*()\` / \`setAlarmClock()\` throw \`SecurityException\` without it, so code must check \`AlarmManager.canScheduleExactAlarms()\`. Libraries (for example react-native-notify-kit / Notifee) declare it in their own manifest, so every app that installs them inherits it.
+
+**Fix:** If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().
+
+**Sources**
+- https://developer.android.com/about/versions/14/changes/schedule-exact-alarms
+  > SCHEDULE_EXACT_ALARM, the permission introduced in Android 12 for apps to schedule exact alarms, is no longer being pre-granted to most newly installed apps targeting Android 13 and higher (will be set to denied by default). [...] The SCHEDULE_EXACT_ALARM permission is required to initiate exact alarms via the following APIs or a SecurityException will be thrown: [...] Calendar or alarm clock apps need to send calendar reminders, wake-up alarms, or alerts when the app is no longer running. These apps can request the USE_EXACT_ALARM normal permission.
+- https://developer.android.com/develop/background-work/services/alarms
+  > The SCHEDULE_EXACT_ALARM permission is not pre-granted to fresh installs of apps targeting Android 13 (API level 33) and higher. [...] If your app targets Android 13 (API level 33) or higher, you have the option to declare either the SCHEDULE_EXACT_ALARM or the USE_EXACT_ALARM permission. [...] Your app should use exact alarms, and declare either SCHEDULE_EXACT_ALARM or USE_EXACT_ALARM permission, only if a user-facing function in your app requires precisely-timed actions.",
+                "text": "SCHEDULE_EXACT_ALARM is no longer pre-granted to most newly installed apps that target Android 13+. Calls to setExact*() / setAlarmClock() throw SecurityException without it, so code must check AlarmManager.canScheduleExactAlarms(). Libraries (for example react-native-notify-kit / Notifee) declare it in their own manifest, so every app that installs them inherits it.
+Fix: If you do not need exact timing, remove it with tools:node="remove" (or Expo blockedPermissions) and use inexact alarms or WorkManager. Otherwise guard every exact alarm with canScheduleExactAlarms().",
+              },
+              "helpUri": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+              "id": "policy.schedule-exact-alarm",
+              "name": "policyScheduleExactAlarm",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "warning",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                  "exact alarm permission policy",
+                  "SCHEDULE_EXACT_ALARM",
+                ],
+              },
+              "shortDescription": {
+                "text": "SCHEDULE_EXACT_ALARM is denied by default on Android 14+",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "Google Play requires new apps and app updates to target a recent Android API level. The dated requirements ship in the policy data (--update-policy refreshes them).",
+              },
+              "help": {
+                "markdown": "Google Play requires new apps and app updates to target a recent Android API level. The dated requirements ship in the policy data (\`--update-policy\` refreshes them).
+
+**Fix:** Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.
+
+**Sources**
+- https://support.google.com/googleplay/android-developer/answer/11926878
+  > Starting August 31, 2026: New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play; except for Wear OS, and Android Automotive OS apps, which must target Android 15 (API level 35) or higher, and Android TV and Android XR apps, which must target Android 14 (API level 34) or higher. Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running Android OS higher than your app's target API level. [...] You will be able to request an extension to November 1, 2026 if you need more time to update your app. [...] Android 16 (API level 36)* August 31, 2026 August 31, 2026 Android 15(API level 35) August 31, 2025 August 31, 2025 [...] Android 15(API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android TV app requirements Android OS version (API level) When are Android TV app submissions required to target this API level? New apps App updates Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android Automotive OS app requirements Android OS version (API level) When are Android Automotive OS app submissions required to target this level? New apps App updates Android 15 (API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android XR app requirements Android OS version (API level) When are Android XR app submissions required to target this level? New apps App updates Android 14 (API level 34) or higher August 31, 2026 August 31, 2026",
+                "text": "Google Play requires new apps and app updates to target a recent Android API level. The dated requirements ship in the policy data (--update-policy refreshes them).
+Fix: Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or expo-build-properties for Expo.",
+              },
+              "helpUri": "https://support.google.com/googleplay/android-developer/answer/11926878",
+              "id": "policy.target-sdk-minimum",
+              "name": "policyTargetSdkMinimum",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                  "target API level requirement",
+                ],
+              },
+              "shortDescription": {
+                "text": "targetSdk is below the Google Play requirement",
+              },
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error",
+              },
+              "fullDescription": {
+                "text": "USE_EXACT_ALARM is granted at install time, so Google Play restricts it to apps whose core function is an alarm clock, a timer, or calendar event notifications. Other apps that declare it cannot be published. Use SCHEDULE_EXACT_ALARM (user-grantable) instead.",
+              },
+              "help": {
+                "markdown": "\`USE_EXACT_ALARM\` is granted at install time, so Google Play restricts it to apps whose core function is an alarm clock, a timer, or calendar event notifications. Other apps that declare it cannot be published. Use \`SCHEDULE_EXACT_ALARM\` (user-grantable) instead.
+
+**Fix:** Remove USE_EXACT_ALARM unless the app is an alarm clock, timer or calendar app; use SCHEDULE_EXACT_ALARM or inexact alarms.
+
+**Sources**
+- https://support.google.com/googleplay/android-developer/answer/16558241
+  > USE_EXACT_ALARM is a restricted permission and apps must only declare this permission if their core functionality supports the need for an exact alarm. Apps that request this restricted permission are subject to review, and those that do not meet the acceptable use case criteria will be disallowed from publishing on Google Play. [...] Your app must use the USE_EXACT_ALARM functionality only when your app's core, user facing functionality requires precisely-timed actions, such as: The app is an alarm or timer app. The app is a calendar app that shows event notifications.
+- https://developer.android.com/about/versions/14/changes/schedule-exact-alarms
+  > SCHEDULE_EXACT_ALARM, the permission introduced in Android 12 for apps to schedule exact alarms, is no longer being pre-granted to most newly installed apps targeting Android 13 and higher (will be set to denied by default). [...] The SCHEDULE_EXACT_ALARM permission is required to initiate exact alarms via the following APIs or a SecurityException will be thrown: [...] Calendar or alarm clock apps need to send calendar reminders, wake-up alarms, or alerts when the app is no longer running. These apps can request the USE_EXACT_ALARM normal permission.",
+                "text": "USE_EXACT_ALARM is granted at install time, so Google Play restricts it to apps whose core function is an alarm clock, a timer, or calendar event notifications. Other apps that declare it cannot be published. Use SCHEDULE_EXACT_ALARM (user-grantable) instead.
+Fix: Remove USE_EXACT_ALARM unless the app is an alarm clock, timer or calendar app; use SCHEDULE_EXACT_ALARM or inexact alarms.",
+              },
+              "helpUri": "https://support.google.com/googleplay/android-developer/answer/16558241",
+              "id": "policy.use-exact-alarm",
+              "name": "policyUseExactAlarm",
+              "properties": {
+                "category": "play-policy",
+                "platform": "android",
+                "problem.severity": "error",
+                "tags": [
+                  "push-notifications",
+                  "play-policy",
+                  "android",
+                  "USE_EXACT_ALARM policy",
+                  "exact alarm permission policy",
+                ],
+              },
+              "shortDescription": {
+                "text": "USE_EXACT_ALARM is only for alarm clock, timer and calendar apps",
+              },
+            },
+          ],
+          "semanticVersion": "0.0.0-test",
+          "version": "0.0.0-test",
+        },
+      },
+    },
+  ],
+  "version": "2.1.0",
+}
+`;
+
+exports[`bare RN + notify-kit, merged manifest + merger report text output (snapshot) and exit code 1 1`] = `
+"react-native-push-doctor 0.0.0-test | React Native (bare) | profile: chat | policy 2026.12.08
+manifest android/app/src/main/AndroidManifest.xml | merged
+  android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+  | mergerReport android/app/build/outputs/logs/manifest-merger-release-report.txt | libraries 2
+  library manifests | targetSdk 35
+  (android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml)
+  | infoPlist ios/FixtureChat/Info.plist | entitlements ios/FixtureChat/FixtureChat.entitlements
+
+Google Play policy
+  x CRITICAL targetSdk is 35 (from
+              android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml);
+              since 2026-08-31 new apps and updates must target API 36 or higher.
+              policy.target-sdk-minimum
+              fix       Raise targetSdkVersion (and compileSdkVersion) in android/build.gradle, or
+                        expo-build-properties for Expo.
+              docs      https://support.google.com/googleplay/android-developer/answer/11926878
+  x HIGH     USE_FULL_SCREEN_INTENT is declared but the app profile is chat. Play only allows it
+              for calling and alarm apps.
+              policy.full-screen-intent | android/app/src/main/AndroidManifest.xml:5
+              fix       Add <uses-permission
+                        android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove"
+                        /> to android/app/src/main/AndroidManifest.xml (--fix --unsafe-fixes)
+              docs      https://developer.android.com/about/versions/14/behavior-changes-14
+  ! MEDIUM   SCHEDULE_EXACT_ALARM is declared (added by react-native-notify-kit). On Android 14+ it
+              is denied by default for new installs; if you do not use exact alarms from
+              react-native-notify-kit, remove it.
+              policy.schedule-exact-alarm | android/app/src/main/AndroidManifest.xml:1
+              added by  react-native-notify-kit node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:6
+              fix       Add <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+                        tools:node="remove" /> to android/app/src/main/AndroidManifest.xml (--fix
+                        --unsafe-fixes)
+              docs      https://developer.android.com/about/versions/14/changes/schedule-exact-alarms
+
+Android
+  x HIGH     FOREGROUND_SERVICE is declared (added by react-native-notify-kit) but no service
+              declares a foregroundServiceType; startForeground() will crash on Android 14+ for
+              targetSdk 35.
+              manifest.fgs-type-missing | android/app/src/main/AndroidManifest.xml:1
+              added by  react-native-notify-kit node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:5
+              fix       Override the library service in your manifest with tools:node="merge" and
+                        android:foregroundServiceType="<type>", plus the FOREGROUND_SERVICE_<TYPE>
+                        permission. If you never start a foreground service, remove
+                        FOREGROUND_SERVICE.
+              docs      https://developer.android.com/about/versions/14/changes/fgs-types-required
+  - LOW      FCM is used but com.google.firebase.messaging.default_notification_channel_id is not
+              set.
+              manifest.fcm-default-channel-missing | android/app/src/main/AndroidManifest.xml:7
+              fix       Create your channel at startup and set the meta-data
+                        com.google.firebase.messaging.default_notification_channel_id
+                        (expo-notifications: defaultChannel plugin option).
+              docs      https://firebase.google.com/docs/cloud-messaging/android/get-started
+  - LOW      FCM is used but com.google.firebase.messaging.default_notification_icon is not set;
+              background notifications may show a white square icon.
+              manifest.fcm-default-icon-missing | android/app/src/main/AndroidManifest.xml:7
+              fix       Add a monochrome notification icon and set
+                        com.google.firebase.messaging.default_notification_icon (expo-notifications:
+                        icon plugin option).
+              docs      https://firebase.google.com/docs/cloud-messaging/android/get-started
+
+iOS
+  ! MEDIUM   ios/FixtureChat/Info.plist has no UIBackgroundModes "remote-notification";
+              background/data-only pushes will not wake the app.
+              plist.remote-notification-mode-missing | ios/FixtureChat/Info.plist
+              fix       Enable Background Modes > Remote notifications in Xcode (Expo:
+                        ios.infoPlist.UIBackgroundModes: ["remote-notification"]).
+              docs      https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app
+  - LOW      No Notification Service Extension target was found; rich images and iOS delivery
+              receipts will not work.
+              config.ios-nse-missing
+              fix       Add a Notification Service Extension target (react-native-notify-kit
+                        \`init-nse\`, Firebase, or your own).
+              docs      https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension
+
+Dependencies
+  ! MEDIUM   react-native-background-timer@2.4.1: no npm release since 2.4.1 (2022) and no support
+              for the New Architecture or Android 14+ foreground service rules. Replacement:
+              react-native-bg-timer-plus (drop-in: "react-native-background-timer":
+              "npm:react-native-bg-timer-plus@^2.5.0").
+              config.deprecated-library | package.json
+              fix       Move to the maintained replacement shown.
+              docs      https://github.com/ocetnik/react-native-background-timer
+
+Summary  1 critical | 2 high | 3 medium | 3 low | 0 info
+3 finding(s) at or above "high" -> exit code 1. Explain a rule: react-native-push-doctor explain <rule-id>
+"
+`;
+
+exports[`lint-payload bad FCM v1 payload (snapshot) exits 1 1`] = `
+"react-native-push-doctor 0.0.0-test · payload lint · profile: not set · policy 2026.12.08
+payload payloads/fcm-v1-bad.json · formats fcm-v1 · messages 1
+
+Payload
+  ✖ CRITICAL Background push with apns-priority 10; Apple requires 5.
+              payload.apns.background-priority-10 · payloads/fcm-v1-bad.json:13
+              fix       Send apns-priority: 5 with apns-push-type: background.
+              docs      https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns
+  ✖ CRITICAL data.orderId is number; FCM v1 only accepts string values.
+              payload.fcm.data-not-string · payloads/fcm-v1-bad.json:5
+              fix       Convert every data value to a string.
+              docs      https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type
+  ✖ CRITICAL data key "from" is reserved by FCM.
+              payload.fcm.reserved-data-key · payloads/fcm-v1-bad.json:6
+              fix       Rename the key.
+              docs      https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type
+  ▲ MEDIUM   High priority without a notification: FCM may deprioritise this app's messages unless
+              it always displays one.
+              payload.fcm.high-priority-data-only · payloads/fcm-v1-bad.json:9
+              fix       Add a notification block, or use NORMAL priority for silent sync; with FCM
+                        v2 use background_sync.
+              docs      https://firebase.google.com/docs/cloud-messaging/android-message-priority
+  ℹ INFO     No fcm_options.analytics_label; delivery reports cannot be split by message type.
+              payload.fcm.analytics-label-missing · payloads/fcm-v1-bad.json:2
+
+Summary  3 critical · 0 high · 1 medium · 0 low · 1 info
+3 finding(s) at or above "high" -> exit code 1. Explain a rule: react-native-push-doctor explain <rule-id>
+"
+`;

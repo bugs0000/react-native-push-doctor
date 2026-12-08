@@ -1,0 +1,182 @@
+{
+  "name": "android-oem-settings",
+  "version": "0.1.0",
+  "description": "Versioned, sourced dataset of Android OEM settings screens (autostart, battery optimization, background activity, sleeping apps) for Xiaomi/HyperOS/MIUI, Samsung One UI, OPPO/ColorOS, realme, OnePlus, vivo, Huawei, Honor and more, with ordered candidate intents, ROM detection and real-device verification records.",
+  "main": "./lib/commonjs/index.js",
+  "module": "./lib/module/index.js",
+  "types": "./lib/typescript/commonjs/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "node": {
+        "types": "./lib/typescript/commonjs/src/index.d.ts",
+        "default": "./lib/commonjs/index.js"
+      },
+      "import": {
+        "types": "./lib/typescript/module/src/index.d.ts",
+        "default": "./lib/module/index.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/src/index.d.ts",
+        "default": "./lib/commonjs/index.js"
+      }
+    },
+    "./dataset.json": "./data/dataset.json",
+    "./schema/dataset.schema.json": "./schema/dataset.schema.json",
+    "./package.json": "./package.json",
+    "./guidance.json": "./data/guidance/guidance.json",
+    "./schema/guidance.schema.json": "./schema/guidance.schema.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "data",
+    "schema",
+    "scripts",
+    "LICENSE",
+    "LICENSE-DATA",
+    "NOTICE",
+    "skills",
+    "!**/__tests__",
+    "CONTRIBUTING.md",
+    "llms.txt",
+    "llms-full.txt",
+    "AGENTS.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "bob build && node -e \"require('fs').cpSync('data','lib/data',{recursive:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "validate": "node scripts/validate.mjs",
+    "build:data": "node scripts/build-dataset.mjs",
+    "check:data": "node scripts/build-dataset.mjs --check && node scripts/validate.mjs",
+    "verify:device": "node scripts/verify-on-device.mjs",
+    "bundle:sign": "node scripts/build-signed-bundle.mjs",
+    "prepack": "npm run build",
+    "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "android",
+    "oem",
+    "autostart",
+    "battery-optimization",
+    "dontkillmyapp",
+    "xiaomi",
+    "miui",
+    "hyperos",
+    "samsung",
+    "oneui",
+    "oppo",
+    "coloros",
+    "realme",
+    "oneplus",
+    "vivo",
+    "huawei",
+    "honor",
+    "rom-detection",
+    "dataset",
+    "react-native",
+    "expo",
+    "autostart-intent",
+    "xiaomi-autostart",
+    "miui-autostart",
+    "hyperos-autostart",
+    "battery-optimization-settings",
+    "ignore-battery-optimizations",
+    "background-activity",
+    "app-launch",
+    "sleeping-apps",
+    "deep-sleeping-apps",
+    "power-manager",
+    "protected-apps",
+    "oppo-autostart",
+    "coloros-startup-manager",
+    "realme-auto-launch",
+    "oxygenos",
+    "vivo-background",
+    "originos",
+    "funtouchos",
+    "iqoo",
+    "huawei-app-launch",
+    "emui",
+    "harmonyos",
+    "honor-magicos",
+    "magicos",
+    "samsung-sleeping-apps",
+    "one-ui",
+    "asus",
+    "meizu",
+    "flyme",
+    "lenovo",
+    "nokia",
+    "tecno",
+    "infinix",
+    "transsion",
+    "push-notifications",
+    "fcm",
+    "notifications-not-received",
+    "background-killed",
+    "settings-intent",
+    "android-intents",
+    "dont-kill-my-app",
+    "json-schema",
+    "signed-dataset",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farisbasha/react-native-push-doctor.git",
+    "directory": "packages/android-oem-settings"
+  },
+  "author": "Faris Basha (https://github.com/farisbasha)",
+  "license": "(MIT AND CC-BY-4.0)",
+  "bugs": {
+    "url": "https://github.com/farisbasha/react-native-push-doctor/issues"
+  },
+  "homepage": "https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/android-oem-settings#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "react-native-builder-bob": "^0.44.1"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {
+      "^.+\\.(t|j)sx?$": "babel-jest"
+    },
+    "modulePathIgnorePatterns": [
+      "<rootDir>/lib/"
+    ]
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "commonjs",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

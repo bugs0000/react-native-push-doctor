@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/farisbasha/react-native-push-doctor/cli/schema/config.schema.json",
+  "title": "push-doctor.config.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "profile": {
+      "description": "App type; policy rules re-rank severity by it (least severe of several wins).",
+      "oneOf": [
+        {
+          "enum": [
+            "chat",
+            "calling",
+            "alarm",
+            "delivery-orders",
+            "reminders",
+            "marketing"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "enum": [
+              "chat",
+              "calling",
+              "alarm",
+              "delivery-orders",
+              "reminders",
+              "marketing"
+            ]
+          }
+        }
+      ]
+    },
+    "failOn": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "description": "Exit 1 when a finding is at or above this severity (default high)."
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "failOn low, and \"could not evaluate\" findings fail too."
+    },
+    "rules": {
+      "type": "object",
+      "description": "Per-rule override: off or a severity.",
+      "additionalProperties": {
+        "enum": [
+          "off",
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      }
+    },
+    "profileWeights": {
+      "type": "object",
+      "description": "Severity shifts by exact rule id or \"prefix.*\" (CONTRACT custom profile weights).",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      }
+    },
+    "baseline": {
+      "type": "string",
+      "description": "Baseline file of accepted findings."
+    },
+    "plugins": {
+      "type": "array",
+      "description": "Modules exporting { name, rules: [...] }.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "android": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manifest": {
+          "type": "string"
+        },
+        "mergedManifest": {
+          "type": "string"
+        },
+        "mergerReport": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "targetSdk": {
+          "type": "integer"
+        },
+        "useMerged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "expo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "enum": [
+            "auto",
+            "cli",
+            "static"
+          ]
+        },
+        "configFile": {
+          "type": "string"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "updateUrl": {
+          "type": "string"
+        },
+        "publicKeys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "cacheDir": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

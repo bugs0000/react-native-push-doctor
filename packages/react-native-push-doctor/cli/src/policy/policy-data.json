@@ -1,0 +1,489 @@
+{
+  "$schema": "../../schema/policy-data.schema.json",
+  "schemaVersion": 1,
+  "version": "2026.12.08",
+  "date": "2026-12-08",
+  "sources": {
+    "apns-bg-updates": {
+      "title": "Pushing background updates to your app",
+      "url": "https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "don't try to send more than two or three per hour. [...] In the Signing and Capability tab, add the Background Modes capability, then select the Remote notification checkbox."
+    },
+    "apns-headers": {
+      "title": "Sending notification requests to APNs",
+      "url": "https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Required for watchOS 6 and later; recommended for macOS, iOS, tvOS, and iPadOS The value of this header must accurately reflect the contents of your notification's payload. [...] Always use priority 5 [...] Using priority 10 is an error. [...] The value of this key must not exceed 64 bytes. [...] it's limited to a maximum size of 4 KB (4096 bytes). The maxiumum size for a Voice over Internet Protocol (VoIP) notification is 5 KB (5120 bytes)."
+    },
+    "apns-payload": {
+      "title": "Generating a remote notification",
+      "url": "https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "The string values \"passive\" , \"active\" , \" time-sensitive\" , or \"critical\" correspond to the enumeration cases. [...] Set to 1 to enable the critical alert. [...] If the value is 1 , the system passes the notification to your notification service app extension before delivery. [...] To perform a silent background update, specify the value 1 and don't include the alert , badge , or sound keys in your payload. [...] A dictionary that contains sound information for critical alerts."
+    },
+    "battery-opt": {
+      "title": "Optimize for Doze and App Standby: acceptable use cases for exemption",
+      "url": "https://developer.android.com/training/monitoring-device-state/doze-standby",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Google Play policies prohibit apps from requesting direct exemption from Power Management features—Doze and App Standby—in Android 6.0 and above unless the core function of the app is adversely affected. [...] Instant messaging, chat, or calling app. Requires delivery of real-time messages to users while device is in Doze or app is in App Standby. Yes, using FCM Not Acceptable Use FCM RemoteNotification messages to wake the app and access the network."
+    },
+    "battery-opt-play": {
+      "title": "Google Play policy: Device and Network Abuse",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16559646",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Apps that are not eligible for allowlisting and attempt to bypass system power management."
+    },
+    "deps-status": {
+      "title": "GitHub: archived repositories",
+      "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "exact-alarm-guide": {
+      "title": "Schedule alarms (developer guide)",
+      "url": "https://developer.android.com/develop/background-work/services/alarms",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "The SCHEDULE_EXACT_ALARM permission is not pre-granted to fresh installs of apps targeting Android 13 (API level 33) and higher. [...] If your app targets Android 13 (API level 33) or higher, you have the option to declare either the SCHEDULE_EXACT_ALARM or the USE_EXACT_ALARM permission. [...] Your app should use exact alarms, and declare either SCHEDULE_EXACT_ALARM or USE_EXACT_ALARM permission, only if a user-facing function in your app requires precisely-timed actions."
+    },
+    "exact-alarm-schedule": {
+      "title": "Android 14: schedule exact alarms are denied by default",
+      "url": "https://developer.android.com/about/versions/14/changes/schedule-exact-alarms",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "SCHEDULE_EXACT_ALARM, the permission introduced in Android 12 for apps to schedule exact alarms, is no longer being pre-granted to most newly installed apps targeting Android 13 and higher (will be set to denied by default). [...] The SCHEDULE_EXACT_ALARM permission is required to initiate exact alarms via the following APIs or a SecurityException will be thrown: [...] Calendar or alarm clock apps need to send calendar reminders, wake-up alarms, or alerts when the app is no longer running. These apps can request the USE_EXACT_ALARM normal permission."
+    },
+    "exact-alarm-use-play": {
+      "title": "Google Play policy: USE_EXACT_ALARM",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16558241",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "USE_EXACT_ALARM is a restricted permission and apps must only declare this permission if their core functionality supports the need for an exact alarm. Apps that request this restricted permission are subject to review, and those that do not meet the acceptable use case criteria will be disallowed from publishing on Google Play. [...] Your app must use the USE_EXACT_ALARM functionality only when your app's core, user facing functionality requires precisely-timed actions, such as: The app is an alarm or timer app. The app is a calendar app that shows event notifications."
+    },
+    "expo-config": {
+      "title": "Expo CLI: expo config",
+      "url": "https://docs.expo.dev/more/expo-cli/",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "expo-sdk-versions": {
+      "title": "Expo SDK versions table",
+      "url": "https://docs.expo.dev/versions/v55.0.0/",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "55.0.0 7+ 36 36 15.1+ 26.2+ 54.0.0 7+ 36 36 15.1+ 16.1+ 53.0.0 7+ 35 35 15.1+ 16.0+"
+    },
+    "fcm-android-setup": {
+      "title": "FCM Android setup",
+      "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id"
+    },
+    "fcm-collapse": {
+      "title": "FCM: collapsible message types",
+      "url": "https://firebase.google.com/docs/cloud-messaging/customize-messages/collapsible-message-types",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "The FCM server can simultaneously store four different collapsible messages per device, each with a different collapse key. [...] FCM only allows a maximum of four different collapse keys to be used by FCM per registration token at any given time."
+    },
+    "fcm-default-channel": {
+      "title": "FCM Android setup: default notification icon and channel",
+      "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Within the application component, metadata elements to set a default notification icon and color. Android uses these values whenever incoming messages don't explicitly set icon or color. [...] If you prefer to create and use your own default channel, set default_notification_channel_id to the ID of your notification channel object as shown; FCM will use this value whenever incoming messages don't explicitly set a notification channel. [...] com.google.firebase.messaging.default_notification_icon [...] com.google.firebase.messaging.default_notification_channel_id"
+    },
+    "fcm-delivery": {
+      "title": "FCM: understanding message delivery",
+      "url": "https://firebase.google.com/docs/cloud-messaging/understand-delivery",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "fcm-ios-setup": {
+      "title": "FCM Apple platforms setup",
+      "url": "https://firebase.google.com/docs/cloud-messaging/ios/get-started",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "fcm-legacy-shutdown": {
+      "title": "FCM: migrate from legacy APIs to HTTP v1 (archived copy; live page removed)",
+      "url": "https://web.archive.org/web/20250506065920/https://firebase.google.com/docs/cloud-messaging/migrate-v1",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Sending messages (including upstream messages) with those APIs was deprecated on June 20, 2023, and shutdown begins on July 22, 2024."
+    },
+    "fcm-payload-size": {
+      "title": "FCM message types",
+      "url": "https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Maximum payload for both message types is 4096 bytes, except when sending messages from the Firebase console, which enforces a 1000 character limit."
+    },
+    "fcm-priority": {
+      "title": "FCM: Android message priority",
+      "url": "https://firebase.google.com/docs/cloud-messaging/android-message-priority",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "High priority messages on Android are meant for time sensitive, user visible content, and should result in user-facing notifications. If FCM detects a pattern in which messages don't result in user-facing notifications, your messages may be deprioritized to normal priority or delegated for handling by Google Play services. FCM uses 7 days of message behavior when determining whether to deprioritize or proxy messages; it makes this determination independently for every instance of your application."
+    },
+    "fcm-receive": {
+      "title": "FCM: receive messages on Android",
+      "url": "https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "fcm-reserved-keys": {
+      "title": "FCM message types: reserved words",
+      "url": "https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Make sure that you don't use any reserved words in your custom key-value pairs. Reserved words include from, message_type, or any word starting with google., gcm. or gcm.notification.."
+    },
+    "fcm-ttl": {
+      "title": "Expo: sending notifications (ttl)",
+      "url": "https://docs.expo.dev/push-notifications/sending-notifications/",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "On Android, we make our best effort to deliver messages with zero TTL immediately and do not throttle them. However, setting TTL to a low value (for example, zero) can prevent normal-priority notifications from ever reaching Android devices that are in doze mode. To guarantee that a notification is delivered, TTL must be long enough for the device to wake from doze mode. [...] Omit this field to use each provider's own default - 4 weeks."
+    },
+    "fcm-ttl-max": {
+      "title": "FCM: setting the lifespan of a message",
+      "url": "https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "The value must be a duration from 0 to 2,419,200 seconds (28 days), and it corresponds to the maximum period of time that FCM stores and attempts to deliver the message. By default, requests that don't contain this field, last for a maximum period of four weeks. [...] a ttl value of 0 means messages that can't be delivered immediately are discarded."
+    },
+    "fcm-v1-ref": {
+      "title": "FCM HTTP v1 REST reference: projects.messages",
+      "url": "https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "The key should not be a reserved word (\"from\", \"message_type\", or any word starting with \"google.\" or \"gcm.notification.\"). [...] data map (key: string, value: string) Input only. Arbitrary key/value payload, which must be UTF-8 encoded."
+    },
+    "fcm-v2": {
+      "title": "FCM: migrate from AndroidConfig to AndroidConfigV2 (Pre-GA)",
+      "url": "https://firebase.google.com/docs/cloud-messaging/send/v2-api",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Within android_v2, specify common parameters (such as ttl, collapse_key, data, and restricted_package_name), and provide one of the following union fields: remote_notification or background_sync. [...] Every application is permitted to suppress up to 25% of its RemoteNotification traffic while running in the background. [...] Note: Policy parameters such as the 20 second timeout and the 25% suppression threshold may change before General Availability (GA)."
+    },
+    "fcm-v2-exclusive": {
+      "title": "FCM REST reference: android_v2",
+      "url": "https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Mutually exclusive with android. Requests with both AndroidConfig and AndroidConfigV2 will be rejected."
+    },
+    "fgs-boot-15": {
+      "title": "Android 15 behavior changes: foreground services",
+      "url": "https://developer.android.com/about/versions/15/behavior-changes-15",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "BOOT_COMPLETED receivers are not allowed to launch the following types of foreground services: dataSync camera mediaPlayback phoneCall mediaProjection microphone (this restriction has been in place for microphone since Android 14) [...] If a BOOT_COMPLETED receiver tries to launch any of those types of foreground services, the system throws ForegroundServiceStartNotAllowedException. [...] The system permits an app's dataSync services to run for a total of 6 hours in a 24-hour period, after which the system calls the running service's Service.onTimeout(int, int) method (introduced in Android 15)."
+    },
+    "fgs-datasync-15": {
+      "title": "Android 15 behavior changes: dataSync timeout",
+      "url": "https://developer.android.com/about/versions/15/behavior-changes-15",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "This behavior also applies to the new mediaProcessing foreground service type. The system permits an app's dataSync services to run for a total of 6 hours in a 24-hour period, after which the system calls the running service's Service.onTimeout(int, int) method (introduced in Android 15)."
+    },
+    "fgs-play-declaration": {
+      "title": "Play Console Help: foreground service declaration",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13392821",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "When your apps target Android 14 and above, you'll need to declare any foreground service types that you use in a new declaration on the App content page (Monitor and improve > App content) in Play Console. [...] it will be mandatory to declare a foreground service type along with its appropriate foreground service permission. For example, if you're declaring the \"camera\" foreground service type, you must also declare the FOREGROUND_SERVICE_CAMERA permission."
+    },
+    "fgs-play-policy": {
+      "title": "Google Play policy: foreground services",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16559646",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "For apps targeting Android 14 and above, you must specify a valid foreground service type for each foreground service used in your app, and declare the foreground service permission that is appropriate for that type. [...] Apps are only allowed to declare a foreground service permission if the use:"
+    },
+    "fgs-special-use": {
+      "title": "Foreground service types: specialUse",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/service-types",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Covers any valid foreground service use cases that aren't covered by the other foreground service types. [...] The use cases you provide are free-form, and you should make sure to provide enough information to let the reviewer see why you need to use the specialUse type. [...] <service android:name=\"fooService\" android:foregroundServiceType=\"specialUse\"> <property android:name=\"android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE\" android:value=\"explanation_for_special_use\"/> </service>"
+    },
+    "fgs-types-14": {
+      "title": "Android 14: foreground service types are required",
+      "url": "https://developer.android.com/about/versions/14/changes/fgs-types-required",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "If your app targets Android 14, it must specify appropriate foreground service types. [...] If an app that targets Android 14 doesn't define types for a given service in the manifest, then the system will raise MissingForegroundServiceTypeException upon calling startForeground() for that service. [...] If apps that target Android 14 use a foreground service, they must declare a specific permission, based on the foreground service type, that Android 14 introduces. [...] If your app doesn't fulfill all of the runtime requirements for starting a foreground service, the system throws a SecurityException after you call startForeground() for that service."
+    },
+    "fsi-android14": {
+      "title": "Android 14 behavior changes: full-screen intent notifications",
+      "url": "https://developer.android.com/about/versions/14/behavior-changes-14",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "For apps targeting Android 14 (API level 34) or higher, apps that are allowed to use this permission are limited to those that provide calling and alarms only. [...] You can use the new API NotificationManager.canUseFullScreenIntent to check if your app has the permission; if not, your app can use the new intent ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT to launch the settings page where users can grant the permission."
+    },
+    "fsi-play": {
+      "title": "Play Console Help: foreground service and full-screen intent requirements",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13392821",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "If you use the USE_FULL_SCREEN_INTENT permission, you are required to complete the Play Console declaration starting May 31, 2024 to indicate if your app has a permitted core functionality and qualifies for automatic granting. Starting January 22, 2025, for apps targeting Android 14+, only apps that have calling or alarm functionalities will have this permission enabled by default. Otherwise, you must get user permission to use the USE_FULL_SCREEN_INTENT permission."
+    },
+    "fsi-play-policy": {
+      "title": "Google Play policy: permissions and APIs that access sensitive information",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16558241",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "For apps targeting Android 14 (API target level 34) and above, USE_FULL_SCREEN_INTENT is a special apps access permission. Apps will only be automatically granted to use the USE_FULL_SCREEN_INTENT permission if the core functionality of their app falls under one of the below categories that require high priority notifications: setting an alarm receiving phone or video calls Apps that request this permission are subject to review, and those that do not meet the above criteria will not be automatically granted this permission. In that case, apps must request permission from the user to use USE_FULL_SCREEN_INTENT."
+    },
+    "ios-aps-environment": {
+      "title": "aps-environment entitlement",
+      "url": "https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "This key specifies whether to use the development or production Apple Push Notification service (APNs) environment when registering for push notifications. [...] The development environment is also referred to as the sandbox environment."
+    },
+    "ios-critical-key": {
+      "title": "Critical alerts entitlement",
+      "url": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.critical-alerts",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "An entitlement that permits an app to receive critical alert notifications. [...] authorization to receive push notifications that cause the system to play a sound even when the app is locked, muted, or a person uses Do Not Disturb focus.",
+      "notes": "Requested through Apple request form https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement/"
+    },
+    "ios-time-sensitive-key": {
+      "title": "Time Sensitive interruption level",
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel/timesensitive",
+      "retrieved": "2026-12-07",
+      "verbatim": false,
+      "quote": "Paraphrase: time-sensitive notifications can break through Focus and Notification Summary; the app needs the Time Sensitive Notifications capability (entitlement key com.apple.developer.usernotifications.time-sensitive, not confirmed verbatim in Apple docs on 2026-12-07)."
+    },
+    "manifest-merge": {
+      "title": "Merge multiple manifest files",
+      "url": "https://developer.android.com/build/manage-manifests",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "nse": {
+      "title": "UNNotificationServiceExtension",
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Your app has configured the remote notification to display an alert. The remote notification's aps dictionary includes the mutable-content key with the value set to 1 . [...] You can't modify silent notifications or those that only play a sound or badge the app's icon."
+    },
+    "play-target-api": {
+      "title": "Play Console Help: target API level requirements",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Starting August 31, 2026: New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play; except for Wear OS, and Android Automotive OS apps, which must target Android 15 (API level 35) or higher, and Android TV and Android XR apps, which must target Android 14 (API level 34) or higher. Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running Android OS higher than your app's target API level. [...] You will be able to request an extension to November 1, 2026 if you need more time to update your app. [...] Android 16 (API level 36)* August 31, 2026 August 31, 2026 Android 15(API level 35) August 31, 2025 August 31, 2025 [...] Android 15(API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android TV app requirements Android OS version (API level) When are Android TV app submissions required to target this API level? New apps App updates Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android Automotive OS app requirements Android OS version (API level) When are Android Automotive OS app submissions required to target this level? New apps App updates Android 15 (API level 35) or higher August 31, 2026 August 31, 2026 Android 14 (API level 34) or higher August 31, 2025 August 31, 2025 [...] Android XR app requirements Android OS version (API level) When are Android XR app submissions required to target this level? New apps App updates Android 14 (API level 34) or higher August 31, 2026 August 31, 2026"
+    },
+    "post-notifications": {
+      "title": "Notification runtime permission",
+      "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Android 13 (API level 33) and higher supports a runtime permission for sending non-exempt (including Foreground Services (FGS)) notifications from an app: POST_NOTIFICATIONS. [...] We highly recommend that you target Android 13 or higher as soon as possible to benefit from the additional control and flexibility of this feature. If you continue to target 12L (API level 32) or lower, you lose some flexibility with requesting the permission in the context of your app's functionality. [...] To request the new notification permission from your app, update your app to target Android 13 and complete a similar process compared to requesting other runtime permissions"
+    },
+    "query-all-packages": {
+      "title": "Google Play policy: QUERY_ALL_PACKAGES",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10158779",
+      "retrieved": "2026-12-07",
+      "verbatim": true,
+      "quote": "Google Play restricts the use of high-risk or sensitive permissions, including the QUERY_ALL_PACKAGES permission, which gives visibility into the inventory of installed apps on a given device. [...] Permitted uses include device search, antivirus apps, file managers, and browsers. [...] Apps that fail to meet the policy requirements or do not submit the Permissions Declaration Form may be removed from Google Play. [...] The QUERY_ALL_PACKAGES permission only takes effect when your app targets Android API level 30 or later on devices running Android 11 or later."
+    },
+    "rn-template": {
+      "title": "React Native community template build.gradle per version",
+      "url": "https://github.com/react-native-community/template/blob/<version>-stable/template/android/build.gradle",
+      "retrieved": "2026-12-07",
+      "verbatim": false,
+      "quote": "RN 0.76: compileSdkVersion = 35, targetSdkVersion = 34; RN 0.77: compileSdkVersion = 35, targetSdkVersion = 34; RN 0.79: compileSdkVersion = 35, targetSdkVersion = 35; RN 0.81: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.82: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.83: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.84: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.85: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.86: compileSdkVersion = 36, targetSdkVersion = 36; RN 0.87: compileSdkVersion = 37, targetSdkVersion = 36; RN 0.88: compileSdkVersion = 37, targetSdkVersion = 36; RN 0.89: compileSdkVersion = 37, targetSdkVersion = 37"
+    },
+    "sdk-levels": {
+      "title": "<uses-sdk> element",
+      "url": "https://developer.android.com/guide/topics/manifest/uses-sdk-element",
+      "retrieved": "2026-12-07",
+      "verbatim": false
+    },
+    "expo-sdk-versions-latest": {
+      "title": "Expo SDK versions table (latest: SDK 56-58)",
+      "url": "https://docs.expo.dev/versions/latest/",
+      "retrieved": "2026-12-08",
+      "verbatim": true,
+      "quote": "Expo SDK version Android version compileSdkVersion targetSdkVersion iOS version Xcode version 58.0.0 7+ 37 36 16.4+ 26.4+ 57.0.0 7+ 36 36 16.4+ 26.4+ 56.0.0 7+ 36 36 16.4+ 26.4+"
+    }
+  },
+  "playTargetSdk": [
+    {
+      "id": "phone-2025",
+      "minTargetSdk": 35,
+      "effectiveDate": "2025-08-31",
+      "appliesTo": "new-apps-and-updates",
+      "extensionDate": "2025-11-01",
+      "sourceKey": "play-target-api"
+    },
+    {
+      "id": "phone-2026",
+      "minTargetSdk": 36,
+      "effectiveDate": "2026-08-31",
+      "appliesTo": "new-apps-and-updates",
+      "extensionDate": "2026-11-01",
+      "sourceKey": "play-target-api"
+    },
+    {
+      "id": "existing-2026",
+      "minTargetSdk": 35,
+      "effectiveDate": "2026-08-31",
+      "appliesTo": "existing-apps",
+      "sourceKey": "play-target-api"
+    }
+  ],
+  "sdkDefaults": {
+    "expo": {
+      "52": {
+        "targetSdk": 34,
+        "compileSdk": 35
+      },
+      "53": {
+        "targetSdk": 35,
+        "compileSdk": 35
+      },
+      "54": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "55": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "56": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "57": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "58": {
+        "targetSdk": 36,
+        "compileSdk": 37
+      }
+    },
+    "reactNative": {
+      "0.76": {
+        "targetSdk": 34,
+        "compileSdk": 35
+      },
+      "0.77": {
+        "targetSdk": 34,
+        "compileSdk": 35
+      },
+      "0.79": {
+        "targetSdk": 35,
+        "compileSdk": 35
+      },
+      "0.81": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.82": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.83": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.84": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.85": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.86": {
+        "targetSdk": 36,
+        "compileSdk": 36
+      },
+      "0.87": {
+        "targetSdk": 36,
+        "compileSdk": 37
+      },
+      "0.88": {
+        "targetSdk": 36,
+        "compileSdk": 37
+      }
+    }
+  },
+  "deprecatedLibraries": [
+    {
+      "package": "@notifee/react-native",
+      "status": "archived",
+      "severity": "medium",
+      "replacement": "react-native-notify-kit (maintained Notifee fork, same API)",
+      "message": "the invertase/notifee repository is archived (read-only); it gets no fixes for new Android/iOS behaviour.",
+      "url": "https://github.com/invertase/notifee",
+      "sourceKey": "deps-status"
+    },
+    {
+      "package": "react-native-push-notification",
+      "status": "archived",
+      "severity": "high",
+      "replacement": "expo-notifications, @react-native-firebase/messaging + react-native-notify-kit",
+      "message": "the zo0r/react-native-push-notification repository is archived (read-only); last npm release 8.1.1.",
+      "url": "https://github.com/zo0r/react-native-push-notification",
+      "sourceKey": "deps-status"
+    },
+    {
+      "package": "react-native-firebase",
+      "status": "deprecated",
+      "severity": "high",
+      "replacement": "@react-native-firebase/app + @react-native-firebase/messaging (v6+)",
+      "message": "the monolithic v5 package is deprecated on npm (\"Package no longer supported\").",
+      "url": "https://www.npmjs.com/package/react-native-firebase",
+      "sourceKey": "deps-status"
+    },
+    {
+      "package": "react-native-background-timer",
+      "status": "unmaintained",
+      "severity": "medium",
+      "replacement": "react-native-bg-timer-plus (drop-in: \"react-native-background-timer\": \"npm:react-native-bg-timer-plus@^2.5.0\")",
+      "message": "no npm release since 2.4.1 (2022) and no support for the New Architecture or Android 14+ foreground service rules.",
+      "url": "https://github.com/ocetnik/react-native-background-timer",
+      "sourceKey": "deps-status"
+    }
+  ],
+  "fgsTypePermissions": {
+    "camera": "android.permission.FOREGROUND_SERVICE_CAMERA",
+    "connectedDevice": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+    "dataSync": "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+    "health": "android.permission.FOREGROUND_SERVICE_HEALTH",
+    "location": "android.permission.FOREGROUND_SERVICE_LOCATION",
+    "mediaPlayback": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+    "mediaProcessing": "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+    "mediaProjection": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+    "microphone": "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+    "phoneCall": "android.permission.FOREGROUND_SERVICE_PHONE_CALL",
+    "remoteMessaging": "android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING",
+    "shortService": null,
+    "specialUse": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "systemExempted": "android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"
+  },
+  "fgsBootRestrictedTypes": [
+    "dataSync",
+    "camera",
+    "mediaPlayback",
+    "phoneCall",
+    "mediaProjection",
+    "microphone"
+  ]
+}

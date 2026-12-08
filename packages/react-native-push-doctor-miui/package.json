@@ -1,0 +1,145 @@
+{
+  "name": "react-native-push-doctor-miui",
+  "version": "0.1.0",
+  "description": "Opt-in add-on for react-native-push-doctor: check the Xiaomi MIUI / HyperOS autostart permission programmatically (returns 'unknown' instead of guessing), detect HyperOS/MIUI version, read battery-saver hints and open the exact autostart screen. Android only, New Architecture TurboModule.",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "react-native.config.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "llms.txt",
+    "llms-full.txt",
+    "AGENTS.md",
+    "skills",
+    "!android/build",
+    "!android/src/test",
+    "!**/__tests__",
+    "!**/__mocks__",
+    "!**/.*",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "bob build",
+    "test:android-core": "sh tools/android-core-check.sh",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "react-native-push-doctor",
+    "push-doctor",
+    "xiaomi",
+    "miui",
+    "hyperos",
+    "redmi",
+    "poco",
+    "autostart",
+    "auto-start",
+    "autostart permission",
+    "check autostart permission xiaomi programmatically react native",
+    "MIUI autostart status",
+    "miui autostart enabled",
+    "is autostart enabled",
+    "xiaomi autostart react native",
+    "hyperos autostart",
+    "AutoStartManagementActivity",
+    "com.miui.securitycenter",
+    "miui battery saver",
+    "battery saver no restrictions",
+    "xiaomi push notifications not working",
+    "notifications not working on xiaomi",
+    "react native push notifications not received xiaomi",
+    "fcm not delivered xiaomi",
+    "firebase messaging xiaomi killed",
+    "app killed in background xiaomi",
+    "dont kill my app",
+    "dontkillmyapp",
+    "background restrictions",
+    "oem battery optimization",
+    "notification diagnostics",
+    "push notification troubleshooting",
+    "miui version",
+    "hyperos version detection",
+    "ro.miui.ui.version.name",
+    "ro.mi.os.version.name",
+    "turbomodule",
+    "new architecture",
+    "android",
+    "notifee",
+    "react-native-firebase",
+    "onesignal",
+    "expo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farisbasha/react-native-push-doctor.git",
+    "directory": "packages/react-native-push-doctor-miui"
+  },
+  "author": "Faris Basha (https://github.com/farisbasha)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/farisbasha/react-native-push-doctor/issues"
+  },
+  "homepage": "https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor-miui#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.76.0",
+    "react-native-push-doctor": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-push-doctor": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "android-oem-settings": "0.1.0",
+    "react-native": "0.88.2",
+    "react-native-builder-bob": "^0.44.1",
+    "react-native-push-doctor": "0.1.0"
+  },
+  "codegenConfig": {
+    "name": "RNPushDoctorMiuiSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/native",
+    "android": {
+      "javaPackageName": "com.pushdoctor.miui"
+    }
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "name": "react-native-push-doctor",
+  "version": "0.1.0",
+  "description": "Find and fix why push notifications are not arriving on Android (Xiaomi/HyperOS/MIUI, Samsung, OPPO, vivo, Huawei, OnePlus...) and iOS. In-app diagnose() + one-tap fix(), battery optimization, autostart, FCM high priority downgraded detector, Play-policy lint CLI. TurboModule + Expo config plugin.",
+  "main": "./lib/commonjs/index.js",
+  "types": "./lib/typescript/commonjs/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.tsx",
+      "import": {
+        "types": "./lib/typescript/module/src/index.d.ts",
+        "default": "./lib/module/index.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/src/index.d.ts",
+        "default": "./lib/commonjs/index.js"
+      }
+    },
+    "./contract": {
+      "source": "./src/contract.ts",
+      "import": {
+        "types": "./lib/typescript/module/src/contract.d.ts",
+        "default": "./lib/module/contract.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/src/contract.d.ts",
+        "default": "./lib/commonjs/contract.js"
+      }
+    },
+    "./ui": {
+      "source": "./src/ui/index.ts",
+      "import": {
+        "types": "./lib/typescript/module/src/ui/index.d.ts",
+        "default": "./lib/module/ui/index.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/src/ui/index.d.ts",
+        "default": "./lib/commonjs/ui/index.js"
+      }
+    },
+    "./mock": {
+      "source": "./src/mock.ts",
+      "import": {
+        "types": "./lib/typescript/module/src/mock.d.ts",
+        "default": "./lib/module/mock.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/src/mock.d.ts",
+        "default": "./lib/commonjs/mock.js"
+      }
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./cli": "./cli/lib/index.js",
+    "./cli/schema/*": "./cli/schema/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "react-native-push-doctor": "./bin/react-native-push-doctor.js"
+  },
+  "files": [
+    "src",
+    "lib",
+    "mock/package.json",
+    "contract/package.json",
+    "ui/package.json",
+    "android",
+    "ios",
+    "bin",
+    "plugin/build",
+    "app.plugin.js",
+    "*.podspec",
+    "react-native.config.js",
+    "NOTICE",
+    "llms.txt",
+    "llms-full.txt",
+    "AGENTS.md",
+    "skills",
+    "cli/lib",
+    "cli/schema",
+    "cli/README.md",
+    "!ios/build",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*",
+    "CHANGELOG.md",
+    "!**/EXAMPLE.md",
+    "!lib/**/*.md"
+  ],
+  "scripts": {
+    "build": "bob build && tsc -p plugin/tsconfig.json && npm run build:cli",
+    "typecheck": "tsc --noEmit && tsc -p plugin/tsconfig.json --noEmit && npm run typecheck:cli",
+    "test": "node scripts/gen-queries.mjs --check && jest && npm run test:cli",
+    "clean": "del-cli lib plugin/build android/build cli/lib",
+    "prepack": "npm run build",
+    "build:cli": "tsc -p cli/tsconfig.json",
+    "typecheck:cli": "tsc -p cli/tsconfig.json --noEmit && tsc -p cli/test/tsconfig.conformance.json",
+    "test:cli": "jest -c cli/jest.config.js",
+    "prepare": "tsc -p plugin/tsconfig.json && npm run build:cli"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "push-notifications",
+    "notifications",
+    "fcm",
+    "firebase-messaging",
+    "apns",
+    "push notifications not working",
+    "notifications not received when app is killed",
+    "fcm not working on xiaomi",
+    "push notifications not working on xiaomi",
+    "miui",
+    "hyperos",
+    "miui autostart",
+    "autostart",
+    "auto start permission",
+    "battery optimization",
+    "ignore battery optimizations",
+    "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "dontkillmyapp",
+    "doze",
+    "app standby bucket",
+    "background restricted",
+    "oppo",
+    "coloros",
+    "realme",
+    "vivo",
+    "funtouch",
+    "originos",
+    "huawei",
+    "emui",
+    "honor",
+    "magicos",
+    "oneplus",
+    "oxygenos",
+    "samsung",
+    "one ui",
+    "sleeping apps",
+    "sony stamina",
+    "POST_NOTIFICATIONS",
+    "android 13 notification permission",
+    "notification channel",
+    "channel importance",
+    "fcm high priority downgraded",
+    "getOriginalPriority",
+    "USE_FULL_SCREEN_INTENT",
+    "SCHEDULE_EXACT_ALARM",
+    "USE_EXACT_ALARM",
+    "google play policy",
+    "ApplicationExitInfo",
+    "notification settings",
+    "open notification settings",
+    "ios notification settings",
+    "provisional authorization",
+    "focus mode",
+    "time sensitive notifications",
+    "background app refresh",
+    "diagnostics",
+    "doctor",
+    "turbomodule",
+    "new architecture",
+    "expo config plugin",
+    "react-native-firebase",
+    "expo-notifications",
+    "notifee",
+    "onesignal alternative"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farisbasha/react-native-push-doctor.git",
+    "directory": "packages/react-native-push-doctor"
+  },
+  "author": "Faris Basha (https://github.com/farisbasha)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/farisbasha/react-native-push-doctor/issues"
+  },
+  "homepage": "https://github.com/farisbasha/react-native-push-doctor#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "android-oem-settings": "0.1.0"
+  },
+  "devDependencies": {
+    "@expo/config-plugins": "^58.0.14",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@types/react": "^19.2.0",
+    "del-cli": "^8.0.1",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-builder-bob": "^0.44.1",
+    "react-test-renderer": "19.3.0",
+    "@testing-library/react-native": "^14.1.1",
+    "react-native-svg": "^15.16.2",
+    "react-native-safe-area-context": "^5.5.2",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "peerDependencies": {
+    "expo": ">=52.0.0",
+    "react": "*",
+    "react-native": ">=0.76.0",
+    "react-native-svg": ">=13.0.0",
+    "react-native-safe-area-context": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    },
+    "react-native-safe-area-context": {
+      "optional": true
+    }
+  },
+  "jest": {
+    "preset": "@react-native/jest-preset",
+    "testEnvironmentOptions": {
+      "customExportConditions": [
+        "require",
+        "react-native",
+        "source"
+      ]
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|@noble|android-oem-settings)/)"
+    ],
+    "modulePathIgnorePatterns": [
+      "<rootDir>/lib/",
+      "<rootDir>/plugin/build/",
+      "<rootDir>/cli/"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/__fixtures__/",
+      "<rootDir>/cli/"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.test.[jt]s?(x)"
+    ]
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "commonjs",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "PushDoctorSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.pushdoctor"
+    },
+    "ios": {
+      "modulesProvider": {
+        "PushDoctor": "PushDoctor"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "module": "./lib/module/index.js"
+}

@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in react-native-push-doctor, android-oem-settings or the MIUI add-on does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The fastest way to a fix is the **diagnose() report** from the affected phone:
+        `JSON.stringify(await diagnose({ profile: '<yours>' }), null, 2)`, or **Share report** in the notification health screen.
+        A maker settings screen that opens the wrong page or nothing at all? Use the **OEM screen report** form instead.
+  - type: checkboxes
+    attributes:
+      label: Before you submit
+      options:
+        - label: I am on the latest version of the package.
+          required: true
+        - label: I searched existing issues.
+          required: true
+        - label: The app was rebuilt after installing (not Expo Go).
+          required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - react-native-push-doctor (runtime / hook)
+        - react-native-push-doctor/ui (screen)
+        - react-native-push-doctor CLI (npx react-native-push-doctor)
+        - react-native-push-doctor config plugin
+        - android-oem-settings
+        - react-native-push-doctor-miui
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or commands. For the CLI, the exact command line.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: diagnose() report (runtime issues)
+      description: Paste the JSON report, or at least `report.device` and the item(s) involved. Remove anything private.
+      render: json
+  - type: textarea
+    id: fix-result
+    attributes:
+      label: fix() result (if a fix misbehaved)
+      description: The `FixResult` JSON, including `opened` and `attempts`.
+      render: json
+  - type: textarea
+    id: cli
+    attributes:
+      label: CLI output (CLI issues)
+      description: Output of the command with `--json`, or the text output with `--verbose`.
+      render: shell
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of `npx react-native info` (or `npx expo-env-info` for Expo).
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, OS and ROM version
+      placeholder: Redmi Note 13, Android 15 (API 35), HyperOS 2.0.12

@@ -1,0 +1,11 @@
+{
+  "name": "fixture-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react-native": "0.81.4",
+    "@react-native-firebase/app": "22.2.0",
+    "@react-native-firebase/messaging": "22.2.0",
+    "react-native-push-doctor": "0.1.0"
+  }
+}

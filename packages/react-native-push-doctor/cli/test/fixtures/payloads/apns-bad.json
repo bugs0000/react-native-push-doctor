@@ -1,0 +1,13 @@
+{
+  "headers": {
+    "apns-push-type": "alert",
+    "apns-collapse-id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "payload": {
+    "aps": {
+      "mutable-content": 1,
+      "badge": 3,
+      "interruption-level": "urgent"
+    }
+  }
+}

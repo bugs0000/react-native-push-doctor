@@ -1,0 +1,9 @@
+// Standalone JVM build of the Android-free probe core + its unit tests.
+// The TurboModule wrapper (needs codegen + react-android) compiles via the monorepo example app.
+pluginManagement {
+  repositories { gradlePluginPortal(); mavenCentral() }
+}
+dependencyResolutionManagement {
+  repositories { mavenCentral() }
+}
+rootProject.name = 'push-doctor-miui-core-check'

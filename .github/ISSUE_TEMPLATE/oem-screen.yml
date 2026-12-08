@@ -1,0 +1,124 @@
+name: OEM screen report (verified record)
+description: You opened a maker settings screen (autostart, battery, sleeping apps…) on a real phone. Tell us what happened; it becomes a verified dataset record.
+title: '[OEM] <maker> <purpose>: <opened | failed | wrong page>'
+labels: [dataset, oem-screen-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each answer maps to one field of a `verified[]` record in `android-oem-settings`.
+        **Only real phones count** (no emulators). Get the values from the notification health screen's developer view,
+        or from `report.device` and `result.attempts` in your app.
+  - type: input
+    id: candidate
+    attributes:
+      label: Candidate id(s)
+      description: From `fix()` → `result.attempts[].candidateId` (or `opened.candidateId`).
+      placeholder: xiaomi.autostart.securitycenter
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result (`result`)
+      options:
+        - opened (the promised screen opened)
+        - wrong-page (a different screen opened)
+        - failed (ActivityNotFoundException, SecurityException or nothing opened)
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Title of the screen that opened (`page`)
+      placeholder: Autostart
+  - type: input
+    id: device
+    attributes:
+      label: Device marketing name (`device`)
+      placeholder: Redmi Note 13
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model, Build.MODEL (`model`)
+      placeholder: 23129RAA4G
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Build.MANUFACTURER / Build.BRAND
+      placeholder: Xiaomi / Redmi
+    validations:
+      required: true
+  - type: dropdown
+    id: rom
+    attributes:
+      label: ROM (`rom`, as in report.device.rom)
+      options:
+        - hyperos
+        - miui
+        - oneui
+        - coloros
+        - realmeui
+        - oxygenos
+        - originos
+        - funtouchos
+        - emui
+        - harmonyos
+        - harmonyos-next
+        - magicos
+        - other (write it in the notes)
+    validations:
+      required: true
+  - type: input
+    id: rom-version
+    attributes:
+      label: ROM version (`romVersion`)
+      placeholder: 2.0.12
+    validations:
+      required: true
+  - type: input
+    id: sdk
+    attributes:
+      label: Android API level (`sdk`)
+      placeholder: '35'
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region (MIUI / HyperOS global, CN, EEA, India…)
+  - type: input
+    id: date
+    attributes:
+      label: Date tested (`date`, YYYY-MM-DD)
+      placeholder: '2026-12-08'
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was it opened?
+      options:
+        - From an app (fix() / openSettings())
+        - From adb (verify-on-device.mjs)
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: Full attempts list (optional)
+      description: '`result.attempts` JSON.'
+      render: json
+  - type: textarea
+    id: note
+    attributes:
+      label: Notes (`note`)
+      description: Anything else, e.g. which toggle you had to change on that screen.
+  - type: checkboxes
+    attributes:
+      label: Consent
+      options:
+        - label: This was tested on a real phone, and I agree that this report is published in the dataset under CC BY 4.0 with my GitHub name as `by`.
+          required: true

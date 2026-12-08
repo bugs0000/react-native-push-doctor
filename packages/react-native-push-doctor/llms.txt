@@ -1,0 +1,40 @@
+# react-native-push-doctor
+
+> React Native library (TurboModule, New Architecture, RN 0.76+; Expo config plugin, SDK 52+) that finds out on the user's phone why push notifications do not arrive and fixes it in one tap: Android OEM battery killers (Xiaomi MIUI/HyperOS autostart, Samsung sleeping apps, OPPO/realme ColorOS, vivo, Huawei/Honor, OnePlus), battery mode, standby bucket, blocked channels, POST_NOTIFICATIONS, DND, exact alarms, full-screen intents, FCM high-priority downgrades, and iOS settings (denied, provisional, Focus, Scheduled Summary, Time Sensitive, Low Power Mode, Background App Refresh). Also an offline CLI that lints Google Play policy permissions, push setup and FCM/APNs payloads.
+
+Use it when a user reports: "push notifications not working on Xiaomi", "FCM not received when app is killed", "notifications only arrive when I open the app", "FCM high priority downgraded", "notification permission blocked", "iOS notifications not showing", "Play Console rejected USE_FULL_SCREEN_INTENT".
+
+## Core API
+
+- `diagnose(options?) => Promise<DiagnosisReport>`: ranked `items` (id, subject, title, detail, status problem|ok|unknown|not_applicable, severity critical..info, baseSeverity, confidence certain|likely|heuristic, source {api,url,kind}, evidence, fix), `score` 0-100, `device` {manufacturer, brand, rom, romName, romVersion, sdkInt, makerKey, aggressiveness}, `counts`. Never throws for device state.
+- Options: profile ('chat'|'calling'|'alarm'|'delivery-orders'|'reminders'|'marketing'|{base,name,weights}), channels (string | {id, role:'alerts'|'default'|'silent'}), include/exclude ('oem.*'), usesExactAlarms, usesFullScreenIntent, usesSilentPush, checkFcmToken (true), timeoutMs (3000), probes, dataset, includeHealthy (true).
+- `fix(itemOrId, { recheck=true, recheckTimeoutMs=120000, channelId, iosPermissionOptions }) => Promise<FixResult>`: tries screens in order (maker, AOSP, App info), catches ActivityNotFound/SecurityException, re-checks on return. `opened.kind` oem|aosp|generic|permission-dialog|ios-settings; `stateChanged` true|false|'unknown'; `attempts[]`.
+- `openSettings(purpose | purpose[], { channelId })`: autostart, battery, battery-optimization, battery-usage-detail, background-activity, app-launch, sleeping-apps, notifications, channel-notifications, exact-alarm, full-screen-intent, dnd, data-saver, unused-app-restrictions, app-details, settings.
+- `useDiagnosis(options)` hook: { report, loading, error, refresh, fix, fixing, lastFix, attest }; options auto (true), refreshOnForeground (true).
+- `requestNotificationPermission({ ios? })` => 'granted'|'denied'|'blocked'|'unavailable'.
+- `attest(item, boolean)`, `clearAttestations()`, `getLastReport()`, `registerProbe(probe)`, `getRegisteredProbes()`.
+- `recordRemoteMessage(rnfbMessage)`, `recordExpoNotification(notification)` (both return boolean, Android only), `clearPriorityHistory()`: FCM downgrade detector (`fcm.priority.downgraded`). Kotlin: `PushDoctorFcm.record(context, message)`.
+- `configureDatasetRefresh({ url, publicKeys, minIntervalMs, timeoutMs, maxBytes } | null)` + `refreshDataset(force?)`: opt-in ed25519-signed OEM dataset refresh. Off by default.
+- `configureTelemetry({ endpoint | onEvent, headers } | null)`, `flushTelemetry()`: opt-in, developer endpoint only, no device ids.
+- UI: `import { NotificationHealthScreen, useHealthScreen, createHealthTheme } from 'react-native-push-doctor/ui'`.
+- Jest: `jest.mock('react-native-push-doctor', () => require('react-native-push-doctor/mock'))`.
+
+## Config plugin
+
+app.json `"plugins": [["react-native-push-doctor", {...}]]`. All default false; nothing restricted is added unless enabled: batteryExemptionRequest (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS), fullScreenIntent (USE_FULL_SCREEN_INTENT), exactAlarm ("schedule" → SCHEDULE_EXACT_ALARM | "use" → USE_EXACT_ALARM), fcmPriorityReceiver, bootReceiver. Each restricted flag prints a Google Play policy warning.
+
+## CLI
+
+`npx react-native-push-doctor [check] [dir] [-p chat] [--json|--sarif|-f github] [--fail-on high] [--fix]`, `lint-payload <file|->`, `explain <rule>`, `list-rules`, `init --profile <p>`. Exit 0 ok, 1 findings, 2 usage, 3 internal.
+
+## Docs
+
+- [README](https://github.com/farisbasha/react-native-push-doctor#readme)
+- [AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/AGENTS.md): decision tree for agents
+- [CLI reference](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/cli/README.md)
+- [llms-full.txt](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/llms-full.txt)
+
+## Optional
+
+- [android-oem-settings](https://www.npmjs.com/package/android-oem-settings): the dataset (CC BY 4.0) + ROM detection, any JS runtime
+- [react-native-push-doctor-miui](https://www.npmjs.com/package/react-native-push-doctor-miui): opt-in MIUI/HyperOS autostart probe (non-SDK, returns unknown on failure)

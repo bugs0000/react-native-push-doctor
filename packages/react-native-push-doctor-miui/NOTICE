@@ -1,0 +1,22 @@
+react-native-push-doctor-miui
+Copyright (c) 2026 Faris Basha. MIT License (see LICENSE).
+
+No third-party code is copied into this package. It re-implements, independently, facts and
+techniques documented by the projects below. They are credited here because the facts came
+from them.
+
+- XomaDev/MIUI-autostart (MIT, Copyright (c) 2021 Kumaraswamy B.G):
+  the name and 0/1 meaning of android.miui.AppOpsUtils.getApplicationAutoStart(Context, String).
+  https://github.com/XomaDev/MIUI-autostart
+- getActivity/DeviceCompat (Apache-2.0): MIUI / HyperOS system property names, the
+  "HyperOS before MIUI" detection order and the persist.sys.miui_optimization default.
+  https://github.com/getActivity/DeviceCompat
+- getActivity/XXPermissions (Apache-2.0): the pattern of reading MIUI's AppOpsManager OP_* field
+  with a numeric fallback, and the miui.intent.action.APP_PERM_EDITOR / SECURITY_CENTER intents.
+  https://github.com/getActivity/XXPermissions
+- DrKLO/Telegram (GPL-2.0): the MIUI op number OP_AUTO_START = 10008 (a fact; no code used).
+  https://github.com/DrKLO/Telegram
+- judemanutd/AutoStarter (MIT) and pvsvamsi/Disable-Battery-Optimizations (MIT): Xiaomi settings
+  screen components and actions.
+- LSPosed/AndroidHiddenApiBypass (Apache-2.0): NOT bundled. If an app opts in to the scoped
+  bypass, the app adds that dependency itself.

@@ -1,0 +1,42 @@
+// react-native-push-doctor-miui: Android-only TurboModule (New Architecture, RN >= 0.76).
+// Shape follows react-native-builder-bob's kotlin-library-new template:
+// https://github.com/callstack/react-native-builder-bob/tree/main/packages/create-react-native-library/templates
+ext.PushDoctorMiui = [
+  minSdkVersion    : 24,
+  compileSdkVersion: 36,
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+  return PushDoctorMiui[prop]
+}
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+apply plugin: "com.facebook.react"
+
+android {
+  namespace "com.pushdoctor.miui"
+  compileSdkVersion getExtOrDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrDefault("minSdkVersion")
+  }
+
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+  // NOTE: org.lsposed.hiddenapibypass is deliberately NOT a dependency (Play-safe default).
+  // Apps that opt in to the scoped bypass rung add it themselves; see README "Opt-in: scoped bypass".
+  testImplementation "junit:junit:4.13.2"
+}

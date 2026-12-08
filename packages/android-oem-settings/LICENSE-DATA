@@ -1,0 +1,15 @@
+The data files in this package (data/**/*.json and the data facts in
+dataset-src/) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "android-oem-settings dataset by Faris Basha
+(https://github.com/farisbasha/react-native-push-doctor), CC BY 4.0".
+
+The "aggressiveness" scores are taken from dontkillmyapp.com
+(https://dontkillmyapp.com, urbandroid-team/dont-kill-my-app), licensed
+CC BY 4.0. Each dataset entry lists its own sources in "sources".
+
+The code in this package (src/, scripts/) is licensed under the MIT License
+(see LICENSE).

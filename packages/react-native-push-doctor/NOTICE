@@ -1,0 +1,13 @@
+react-native-push-doctor
+Copyright (c) 2026 Faris Basha. MIT License (see LICENSE).
+
+This package bundles data from android-oem-settings (CC-BY-4.0). That
+dataset credits DontKillMyApp (CC-BY-4.0), AutoStarter (MIT),
+XXPermissions (Apache-2.0) and DeviceCompat (Apache-2.0). See
+android-oem-settings/NOTICE and the dataset's "attribution" field.
+
+Patterns studied (no code copied): react-native-permissions (MIT),
+@react-native-firebase/messaging (Apache-2.0), expo-notifications (MIT),
+react-native-notify-kit, tuf-js (MIT). The c2dm receiver guards
+(message_type == "gcm", google.message_id present) follow the same Android
+broadcast contract that @react-native-firebase/messaging uses.

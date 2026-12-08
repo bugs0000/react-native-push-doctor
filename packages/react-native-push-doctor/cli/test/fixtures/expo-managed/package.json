@@ -1,0 +1,13 @@
+{
+  "name": "fixture-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "expo": "~54.0.0",
+    "expo-notifications": "~0.32.0",
+    "expo-build-properties": "~1.0.0",
+    "@react-native-firebase/app": "22.2.0",
+    "@react-native-firebase/messaging": "22.2.0",
+    "react-native": "0.81.4"
+  }
+}

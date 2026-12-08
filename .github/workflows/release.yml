@@ -1,0 +1,90 @@
+# Publishes one package to npm with provenance (https://docs.npmjs.com/generating-provenance-statements).
+#
+# Owner setup (once):
+#   1. npmjs.com → Access Tokens → "Granular Access Token", read/write, packages:
+#      android-oem-settings, react-native-push-doctor, react-native-push-doctor-miui
+#      (or an Automation token for the first publish, while the packages do not exist yet).
+#   2. GitHub → Settings → Secrets and variables → Actions → New repository secret: NPM_TOKEN.
+#
+# Release: bump "version" in the package, move the CHANGELOG "Unreleased" notes under the new version, commit,
+# then push a tag "<package>@<version>", e.g. `git tag android-oem-settings@0.1.0 && git push origin android-oem-settings@0.1.0`.
+# Order for the first release: android-oem-settings → react-native-push-doctor → react-native-push-doctor-miui.
+name: Release
+
+on:
+  push:
+    tags: ['*@*']
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        required: true
+        type: choice
+        options: [android-oem-settings, react-native-push-doctor, react-native-push-doctor-miui]
+      dry-run:
+        description: Run npm publish --dry-run
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # GitHub release
+  id-token: write # npm provenance (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Resolve package and version
+        id: meta
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+            PKG="${TAG%@*}"
+            VERSION="${TAG##*@}"
+          else
+            PKG="${{ inputs.package }}"
+            VERSION=""
+          fi
+          DIR="packages/${PKG}"
+          test -f "${DIR}/package.json" || { echo "Unknown package ${PKG}"; exit 1; }
+          ACTUAL=$(node -p "require('./${DIR}/package.json').version")
+          if [ -n "${VERSION}" ] && [ "${VERSION}" != "${ACTUAL}" ]; then
+            echo "Tag version ${VERSION} != package.json version ${ACTUAL}"; exit 1
+          fi
+          echo "pkg=${PKG}" >> "$GITHUB_OUTPUT"
+          echo "version=${ACTUAL}" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - run: node docs/scripts/sync-readme.mjs --check
+      - name: Tarball contains lib/
+        run: |
+          npm pack --dry-run --json --workspace "${{ steps.meta.outputs.pkg }}" > pack.json
+          node -e 'const f=require("./pack.json")[0].files.map(x=>x.path); if(!f.some(p=>p.startsWith("lib/"))){console.error("lib/ missing from tarball");process.exit(1)} console.log(f.length+" files")'
+      - name: Publish with provenance
+        run: npm publish --workspace "${{ steps.meta.outputs.pkg }}" --provenance --access public ${{ (github.event_name == 'workflow_dispatch' && inputs.dry-run) && '--dry-run' || '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PKG: ${{ steps.meta.outputs.pkg }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' "packages/${PKG}/CHANGELOG.md" > notes.md
+          gh release create "${GITHUB_REF_NAME}" --title "${PKG} ${VERSION}" --notes-file notes.md

@@ -1,0 +1,31 @@
+# react-native-push-doctor
+
+> Find out on the user's phone why React Native push notifications do not arrive, and fix it in one tap. Covers Android OEM battery killers (Xiaomi MIUI/HyperOS autostart, Samsung sleeping apps, OPPO/realme ColorOS, vivo, Huawei/Honor, OnePlus), battery mode (Unrestricted/Optimized/Restricted), standby buckets, blocked or low-importance channels, Android 13 POST_NOTIFICATIONS, Do Not Disturb, exact alarms, full-screen intents, FCM high-priority downgrades, and iOS (denied, provisional, Focus, Scheduled Summary, Time Sensitive, Low Power Mode, Background App Refresh). TurboModule (New Architecture, RN 0.76+) + Expo config plugin (SDK 52+) + drop-in UI screen + offline Google Play policy lint CLI.
+
+This monorepo publishes three npm packages: react-native-push-doctor (runtime, UI, plugin, CLI), android-oem-settings (CC BY 4.0 dataset of OEM settings intents + ROM detection, any JS runtime), react-native-push-doctor-miui (opt-in Xiaomi autostart probe using non-SDK interfaces; returns "unknown" instead of guessing). Use it when a developer reports "push notifications not working on Xiaomi/Samsung/OPPO/vivo", "FCM not received when app is killed", "notifications only arrive when I open the app", "FCM high priority downgraded", "isIgnoringBatteryOptimizations", "Google Play rejected USE_FULL_SCREEN_INTENT / USE_EXACT_ALARM / REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", or "iOS notifications not showing". It does not display notifications; it works next to expo-notifications, React Native Firebase, Notifee or react-native-notify-kit.
+
+Key rules: unreadable settings are status "unknown", never a guessed "ok"; Play-restricted permissions are opt-in config-plugin flags (off by default); fix() reports which screen actually opened and re-checks when the user returns.
+
+## Docs
+
+- [README](https://github.com/farisbasha/react-native-push-doctor#readme): problems solved, quick start, comparison, full API, config plugin, UI, CLI, Play policy, limits, troubleshooting, FAQ, migration
+- [AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/AGENTS.md): which package to use and a "user says X → do Y" decision tree
+- [Package AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/AGENTS.md): install, copy-ready usage, rules for generated code
+- [CLI reference](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/cli/README.md): every option, rule id, exit code, JSON/SARIF format
+- [llms-full.txt](https://github.com/farisbasha/react-native-push-doctor/blob/main/llms-full.txt): all of the above in one file
+
+## API
+
+- [Contract (types)](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor/src/contract.ts): DiagnosisReport, DiagnosisItem, FixResult, DiagnoseOptions, profiles, item ids
+- [android-oem-settings README](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/README.md): getCandidates, detectRom, getManualSteps, data model
+- [react-native-push-doctor-miui README](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/react-native-push-doctor-miui/README.md): getMiuiAutostartState, miuiProbe, risks
+
+## Skills
+
+- [Claude Code skills](https://github.com/farisbasha/react-native-push-doctor/tree/main/skills): react-native-push-doctor, debug-push-notifications, play-policy-push-permissions, android-oem-settings, react-native-push-doctor-miui
+
+## Optional
+
+- [CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRIBUTING.md): adding verified OEM records and new screens
+- [CHANGELOG](https://github.com/farisbasha/react-native-push-doctor/blob/main/CHANGELOG.md)
+- [npm: react-native-push-doctor](https://www.npmjs.com/package/react-native-push-doctor)

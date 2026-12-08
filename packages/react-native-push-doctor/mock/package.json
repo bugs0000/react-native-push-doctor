@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Subpath shim for bundlers without package.json \"exports\" support (Metro before RN 0.79, TypeScript moduleResolution node10). Resolves react-native-push-doctor/mock.",
+  "main": "../lib/commonjs/mock.js",
+  "module": "../lib/module/mock.js",
+  "types": "../lib/typescript/commonjs/src/mock.d.ts",
+  "source": "../src/mock.ts"
+}

@@ -1,0 +1,462 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/farisbasha/react-native-push-doctor/cli/schema/report.schema.json",
+  "title": "react-native-push-doctor CLI JSON report (schemaVersion 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tool",
+    "command",
+    "generatedAt",
+    "project",
+    "profiles",
+    "policy",
+    "failOn",
+    "summary",
+    "score",
+    "exitCode",
+    "items",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "contractVersion"
+      ],
+      "properties": {
+        "name": {
+          "const": "react-native-push-doctor"
+        },
+        "version": {
+          "type": "string"
+        },
+        "contractVersion": {
+          "const": 1
+        }
+      }
+    },
+    "command": {
+      "enum": [
+        "check",
+        "lint-payload"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "root",
+        "inputs"
+      ],
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "object"
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "chat",
+          "calling",
+          "alarm",
+          "delivery-orders",
+          "reminders",
+          "marketing"
+        ]
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "version",
+        "date",
+        "origin"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        }
+      }
+    },
+    "failOn": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info",
+        "total",
+        "suppressed",
+        "failing"
+      ],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "exitCode": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Config/flag problems that did not stop the run (unknown rule ids)."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "detail",
+          "severity",
+          "baseSeverity",
+          "status",
+          "confidence",
+          "source",
+          "evidence",
+          "platform"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9@/_-]+(\\.[a-z0-9_-]+)+$",
+            "description": "Stable dotted id. Built-in CLI ids use the reserved namespaces manifest.*, policy.*, payload.*, plist.*, config.*"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "baseSeverity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "problem",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "certain",
+              "likely",
+              "heuristic"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "api",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "api": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "api",
+                  "heuristic",
+                  "userAttested",
+                  "probe",
+                  "dataset"
+                ]
+              }
+            }
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "platform": {
+            "enum": [
+              "android",
+              "ios"
+            ]
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "android",
+                "ios"
+              ]
+            }
+          },
+          "fix": {
+            "type": "object",
+            "required": [
+              "kind",
+              "label"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "open-settings",
+                  "request-permission",
+                  "request-restricted",
+                  "manual"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "permission": {
+                "type": "string"
+              },
+              "manualSteps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string"
+              },
+              "available": {
+                "type": "boolean"
+              }
+            }
+          },
+          "category": {
+            "enum": [
+              "notifications",
+              "power",
+              "oem",
+              "transport",
+              "special-access",
+              "device"
+            ]
+          },
+          "ruleCategory": {
+            "type": "string"
+          },
+          "docsUrl": {
+            "type": "string"
+          },
+          "fixHint": {
+            "type": "string"
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "file"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "attribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "library",
+                "via"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "library": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "via": {
+                  "enum": [
+                    "merger-report",
+                    "library-manifest",
+                    "app-manifest",
+                    "expo-config",
+                    "expo-plugin",
+                    "merged-manifest",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          },
+          "cliFix": {
+            "type": "object",
+            "required": [
+              "kind",
+              "safe"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "safe": {
+                "type": "boolean"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "automatic": {
+                "type": "boolean",
+                "description": "false: the target is a dynamic Expo config; --fix prints a manual step."
+              }
+            }
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "suppressed": {
+            "enum": [
+              "baseline",
+              "config"
+            ]
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "Metadata of the rules that produced items, keyed by rule id.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "title",
+          "category",
+          "defaultSeverity",
+          "docsUrl",
+          "sources"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "defaultSeverity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "docsUrl": {
+            "type": "string"
+          },
+          "fixHint": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "verbatim": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

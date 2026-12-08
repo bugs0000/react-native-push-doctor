@@ -1,0 +1,24 @@
+{
+  "message": {
+    "token": "device-token",
+    "data": {
+      "orderId": 42,
+      "from": "shop"
+    },
+    "android": {
+      "priority": "HIGH",
+      "ttl": "3600s"
+    },
+    "apns": {
+      "headers": {
+        "apns-push-type": "background",
+        "apns-priority": "10"
+      },
+      "payload": {
+        "aps": {
+          "content-available": 1
+        }
+      }
+    }
+  }
+}

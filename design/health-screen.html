@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification health: design mock (react-native-push-doctor/ui)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Design mock for <NotificationHealthScreen />.
+  Every token below equals the defaults in src/ui/theme.ts. Keep them in sync.
+  URL params: os=android|ios  theme=light|dark  state=problems|good|fixing|loading|error
+              view=screen|steps|dev  dir=rtl  svg=0 (no react-native-svg fallback)
+  No params = gallery of every variant.
+*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #D9DEE6; }
+body { font-family: -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+/* ---------- screen ---------- */
+.screen {
+  width: 390px; min-height: 844px; position: relative; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 15px; line-height: 1.4;
+  font-feature-settings: "tnum" 1;
+}
+.screen.android { --font: Roboto, system-ui, sans-serif; }
+.screen.ios { --font: -apple-system, "SF Pro Text", system-ui, sans-serif; }
+.screen[dir=rtl] { --font: "Noto Sans Arabic", Roboto, sans-serif; }
+
+.statusbar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 26px; font-size: 15px; font-weight: 600; }
+.android .statusbar { height: 32px; font-size: 13px; font-weight: 500; padding: 0 18px; }
+.statusbar .sb-icons { display: flex; gap: 6px; align-items: center; }
+.statusbar svg { display: block; }
+
+/* app bars */
+.appbar-android { height: 64px; display: flex; align-items: center; padding: 0 8px 0 4px; gap: 4px; }
+.appbar-android h1 { font-size: 22px; font-weight: 400; flex: 1; letter-spacing: 0; }
+.iconbtn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; color: var(--text); }
+.appbar-ios { padding: 4px 16px 0; }
+.appbar-ios .navrow { height: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--accent); font-size: 17px; }
+.appbar-ios .navrow .back { display: flex; align-items: center; gap: 2px; }
+.appbar-ios h1 { font-size: 34px; font-weight: 700; letter-spacing: .37px; line-height: 41px; padding: 2px 0 6px; }
+
+.content { padding: 8px 16px 40px; }
+.ios .content { padding-top: 6px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; gap: 18px; align-items: center; padding: 8px 4px 4px; }
+.ring-wrap { position: relative; width: 116px; height: 116px; flex: none; }
+.ring-wrap > svg { position: absolute; inset: 0; }
+.ring-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring-num { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -1px; }
+.android .ring-num { font-weight: 500; }
+.ring-cap { font-size: 12px; line-height: 14px; color: var(--textMuted); margin-top: -2px; }
+.hero-text h2 { font-size: 24px; line-height: 29px; font-weight: 700; letter-spacing: -.3px; }
+.android .hero-text h2 { font-weight: 500; letter-spacing: 0; }
+.hero-text p { color: var(--textMuted); margin-top: 6px; font-size: 15px; line-height: 20px; }
+.segbar { display: flex; gap: 3px; margin: 14px 4px 2px; }
+.segbar i { height: 8px; flex: 1; border-radius: 4px; display: block; }
+
+.meta { display: flex; align-items: center; justify-content: space-between; margin: 14px 4px 0; padding-top: 14px; border-top: 1px solid var(--border); gap: 12px; }
+.meta .dev { font-size: 13px; line-height: 18px; color: var(--textMuted); }
+.meta .dev b { color: var(--text); font-weight: 600; display: block; font-size: 14px; }
+.android .meta .dev b { font-weight: 500; }
+.recheck { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: 15px; padding: 10px 14px; margin-inline-end: -10px; border-radius: 999px; min-height: 44px; }
+.android .recheck { font-weight: 500; }
+.profile { display: inline-flex; align-items: center; gap: 8px; margin: 14px 4px 0; font-size: 13px; color: var(--textMuted); }
+.profile .pchip { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--surfaceMuted); color: var(--text); font-weight: 500; }
+
+/* banner (fixing) */
+.banner { display: flex; gap: 12px; align-items: center; margin: 16px 0 0; padding: 12px 14px; border-radius: var(--rMd); background: var(--accentSoft); color: var(--text); font-size: 14px; line-height: 19px; }
+.banner b { font-weight: 600; display: block; }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.25px solid var(--accentSoft2); border-top-color: var(--accent); flex: none; }
+
+/* ---------- sections ---------- */
+.section { margin-top: 26px; }
+.sec-head { display: flex; align-items: center; gap: 8px; padding: 0 4px 10px; }
+.sec-head h3 { font-size: 15px; font-weight: 600; flex: 1; letter-spacing: -.1px; }
+.android .sec-head h3 { font-weight: 500; letter-spacing: .1px; }
+.sec-head .count { font-size: 13px; color: var(--textMuted); }
+.glyph { width: 18px; height: 18px; flex: none; display: block; }
+
+/* issue card */
+.card { background: var(--surface); border-radius: var(--rLg); padding: 16px; position: relative; box-shadow: var(--shadow); }
+.card + .card { margin-top: 10px; }
+.card.critical { box-shadow: var(--shadow), inset 0 0 0 1.5px var(--criticalLine); }
+.card-top { display: flex; gap: 14px; align-items: flex-start; }
+.ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.android .ico { border-radius: 20px; }
+.card h4 { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.2px; }
+.android .card h4 { font-weight: 500; letter-spacing: 0; font-size: 16px; }
+.card p.body { color: var(--textMuted); margin-top: 4px; font-size: 15px; line-height: 20px; }
+.android .card p.body { font-size: 14px; }
+.conf { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; color: var(--textMuted); }
+.conf .dot { width: 6px; height: 6px; border-radius: 3px; }
+.actions { display: flex; gap: 8px; margin-top: 14px; padding-inline-start: 54px; flex-wrap: wrap; align-items: center; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: var(--rBtn); font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.android .btn { font-weight: 500; letter-spacing: .1px; font-size: 14px; min-height: 40px; padding: 0 20px; }
+.btn.primary { background: var(--accent); color: var(--onAccent); }
+.btn.tonal { background: var(--accentSoft); color: var(--accentText); }
+.btn.ghost { color: var(--accentText); padding: 0 10px; }
+.btn.ok { background: var(--okSoft); color: var(--okText); }
+.state-line { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: var(--rMd); font-size: 14px; line-height: 19px; margin-inline-start: 54px; }
+.state-line b { font-weight: 600; }
+.state-line.checking { background: var(--surfaceMuted); }
+.state-line.fixed { background: var(--okSoft); color: var(--okText); }
+.state-line.still { background: var(--highSoft); color: var(--highText); }
+.ask { margin-top: 14px; margin-inline-start: 54px; padding: 14px; border-radius: var(--rMd); background: var(--unknownSoft); }
+.ask b { display: block; font-weight: 600; font-size: 15px; color: var(--text); }
+.ask .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.note { margin-top: 12px; margin-inline-start: 54px; font-size: 13.5px; line-height: 19px; color: var(--textMuted); }
+
+/* inline guided steps */
+.steps { margin-top: 14px; margin-inline-start: 54px; display: grid; gap: 12px; }
+.step { display: flex; gap: 12px; align-items: center; }
+.step .n { width: 24px; height: 24px; border-radius: 12px; background: var(--surfaceMuted); font-size: 13px; font-weight: 600; display: grid; place-items: center; flex: none; }
+.step .t { font-size: 14px; line-height: 19px; }
+.step .t b { font-weight: 600; }
+
+/* grouped list (low / passed / info) */
+.group { background: var(--surface); border-radius: var(--rMd); overflow: hidden; box-shadow: var(--shadow); }
+.row { display: flex; gap: 14px; align-items: center; padding: 12px 16px; min-height: 52px; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; inset-inline-start: 52px; inset-inline-end: 0; height: 1px; background: var(--border); }
+.row .rt { flex: 1; }
+.row .rt b { display: block; font-weight: 500; font-size: 15px; line-height: 20px; }
+.ios .row .rt b { font-weight: 400; font-size: 16px; }
+.row .rt span { display: block; font-size: 13px; line-height: 18px; color: var(--textMuted); margin-top: 1px; }
+.row .rv { color: var(--textMuted); font-size: 14px; }
+.chev { color: var(--textFaint); }
+[dir=rtl] .chev, [dir=rtl] .flipx { transform: scaleX(-1); }
+.collapser { display: flex; align-items: center; gap: 10px; padding: 14px 16px; min-height: 52px; }
+.collapser .ct { flex: 1; font-size: 15px; font-weight: 500; }
+.ios .collapser .ct { font-size: 16px; font-weight: 400; }
+.collapser .cv { color: var(--textMuted); font-size: 14px; }
+
+.footer { display: flex; gap: 10px; margin-top: 26px; }
+.footer .btn { flex: 1; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 500; }
+.fine { text-align: center; color: var(--textFaint); font-size: 12px; line-height: 17px; margin-top: 18px; padding: 0 20px; }
+
+/* skeleton */
+.sk { background: var(--surfaceMuted); border-radius: 8px; }
+
+/* ---------- sheet ---------- */
+.scrim { position: absolute; inset: 0; background: rgba(8, 12, 22, .45); }
+.sheet { position: absolute; inset-inline: 0; bottom: 0; background: var(--surface); border-radius: 28px 28px 0 0; padding: 10px 20px 30px; box-shadow: 0 -8px 40px rgba(0,0,0,.18); }
+.ios .sheet { border-radius: 14px 14px 0 0; }
+.grab { width: 36px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 16px; }
+.sheet h3 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
+.android .sheet h3 { font-weight: 400; font-size: 24px; letter-spacing: 0; }
+.sheet .sub { color: var(--textMuted); margin-top: 6px; font-size: 14px; line-height: 19px; }
+.gsteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.gstep .art { aspect-ratio: 104/150; border-radius: 16px; background: var(--surfaceMuted); display: grid; place-items: center; overflow: hidden; }
+.gstep .cap { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
+.gstep .cap .n { width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: var(--onAccent); font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; }
+.gstep .cap span { font-size: 13.5px; line-height: 18px; }
+.gstep .cap span b { font-weight: 600; }
+.sheet .disclaim { margin-top: 18px; padding: 12px 14px; border-radius: var(--rMd); background: var(--surfaceMuted); color: var(--textMuted); font-size: 13px; line-height: 18px; }
+.sheet .sbtns { display: grid; gap: 8px; margin-top: 18px; }
+.sheet .sbtns .btn { width: 100%; min-height: 50px; }
+
+/* dev panel */
+.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; line-height: 17px; background: var(--surfaceMuted); border-radius: var(--rMd); padding: 12px 14px; white-space: pre; overflow: hidden; color: var(--text); margin-top: 10px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; margin-top: 14px; }
+.kv dt { color: var(--textMuted); }
+.kv dd { font-weight: 500; }
+.tabs { display: flex; gap: 6px; margin-top: 16px; }
+.tabs span { padding: 7px 12px; border-radius: 999px; font-size: 13px; background: var(--surfaceMuted); }
+.tabs span.on { background: var(--text); color: var(--bg); font-weight: 600; }
+
+/* ---------- gallery ---------- */
+.gallery { padding: 40px; display: grid; gap: 48px; }
+.gallery h2 { font: 600 20px/1.3 -apple-system, system-ui; color: #1B2333; }
+.gallery .rowg { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.gallery figure { display: grid; gap: 10px; }
+.gallery figcaption { font: 13px/1.3 -apple-system, system-ui; color: #4A5468; }
+.gallery .frame { border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #10141C, 0 24px 60px rgba(16,20,28,.35); margin: 10px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ======================= TOKENS (== src/ui/theme.ts defaults) ======================= */
+const THEMES = {
+  light: {
+    bg: '#F3F5F9', surface: '#FFFFFF', surfaceMuted: '#EEF1F6', border: '#DFE4EC',
+    text: '#141B2D', textMuted: '#566177', textFaint: '#8A93A6',
+    accent: '#3049D1', onAccent: '#FFFFFF', accentText: '#2A40BD', accentSoft: '#EBEEFC', accentSoft2: '#C9D2F7',
+    ok: '#1D8058', okText: '#136B47', okSoft: '#E5F3EC',
+    critical: '#C8283E', criticalSoft: '#FBEAEC', criticalLine: 'rgba(200,40,62,.28)',
+    high: '#C2500C', highText: '#9A3F06', highSoft: '#FCEFE6',
+    medium: '#A06F00', mediumSoft: '#FAF1DD',
+    low: '#66718A', lowSoft: '#EDF0F5',
+    unknown: '#3F485D', unknownSoft: '#ECEEF3',
+    info: '#566177', track: '#E1E5EC',
+    shadow: '0 0 0 1px #DFE4EC',
+  },
+  dark: {
+    bg: '#0F1524', surface: '#171F31', surfaceMuted: '#1F283C', border: '#29334A',
+    text: '#EDF1F8', textMuted: '#9DA8BD', textFaint: '#6D788F',
+    accent: '#8EA1FF', onAccent: '#0F1524', accentText: '#A7B6FF', accentSoft: '#222C4D', accentSoft2: '#36447A',
+    ok: '#4CC491', okText: '#6ED9A8', okSoft: '#15342A',
+    critical: '#FF7385', criticalSoft: '#3A1C26', criticalLine: 'rgba(255,115,133,.35)',
+    high: '#FF9550', highText: '#FFB07A', highSoft: '#3A2618',
+    medium: '#E7B94A', mediumSoft: '#342B16',
+    low: '#9DA8BD', lowSoft: '#232B3D',
+    unknown: '#C9D0DE', unknownSoft: '#252D40',
+    info: '#9DA8BD', track: '#273049',
+    shadow: '0 0 0 1px #29334A',
+  },
+};
+const RADII = { android: { rLg: '16px', rMd: '16px', rBtn: '999px' }, ios: { rLg: '12px', rMd: '12px', rBtn: '10px' } };
+
+/* ======================= ICONS (same paths ship in src/ui/icons.tsx) ======================= */
+const I = {
+  bellOff: '<path d="M8.6 4.1A6 6 0 0 1 18 9v3.6l1.6 2.6M6 9v3.6L4 17h11M10 20a2 2 0 0 0 4 0M3 3l18 18"/>',
+  bell: '<path d="M6 9a6 6 0 1 1 12 0v3.6L20 17H4l2-4.4zM10 20a2 2 0 0 0 4 0"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3M7 10v4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  zzz: '<path d="M4 6h6l-6 7h6M13 12h5l-5 6h5"/>',
+  history: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 4v4.5H8M12 8v4.5l3 1.5"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.6L20 15.5M20 20v-4.5h-4.5"/>',
+  share: '<path d="M12 15V3.5M8 7.5l4-4 4 4M6 11H5a1 1 0 0 0-1 1v7.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V12a1 1 0 0 0-1-1h-1"/>',
+  code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>',
+  more: '<circle cx="12" cy="5.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18.5" r="1.2"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  arrowBack: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  chevDown: '<path d="M5 9l7 7 7-7"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  focus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>',
+  bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+  layers: '<path d="M12 4 3 9l9 5 9-5zM3 14l9 5 9-5"/>',
+  sync: '<path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M18 3v4h-4M6 21v-4h4"/>',
+  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  shield: '<path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.2" r="1.1" fill="currentColor"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/>',
+  alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.6 1.6M4 5l3-2.5M20 5l-3-2.5"/>',
+  sound: '<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4zM16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  pause: '<rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/>',
+  question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/>',
+};
+const icon = (name, size = 22, sw = 1.8, extra = '') =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${I[name]}</svg>`;
+
+/* Severity glyphs: shape + colour, never colour alone. */
+function sevGlyph(sev, t) {
+  const c = t[sev] || t.info;
+  const shapes = {
+    critical: `<path d="M6.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H6.3l-3.8-3.8V5.3z" fill="${c}"/><path d="M9 5v4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="12.2" r="1.05" fill="#fff"/>`,
+    high: `<path d="M9 1.8 16.6 15a.9.9 0 0 1-.8 1.4H2.2a.9.9 0 0 1-.8-1.4z" fill="${c}"/><path d="M9 6.6v4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.05" fill="#fff"/>`,
+    medium: `<circle cx="9" cy="9" r="7.5" fill="${c}"/><path d="M9 5.2v4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="12.4" r="1.05" fill="#fff"/>`,
+    low: `<circle cx="9" cy="9" r="6.75" fill="none" stroke="${c}" stroke-width="2"/><circle cx="9" cy="9" r="2.4" fill="${c}"/>`,
+    unknown: `<circle cx="9" cy="9" r="7.5" fill="${c}"/><path d="M7 7.2a2 2 0 1 1 2.7 1.9c-.5.2-.7.6-.7 1.1v.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="9" cy="12.9" r="1" fill="#fff"/>`,
+    ok: `<circle cx="9" cy="9" r="7.5" fill="${c}"/><path d="M5.6 9.2l2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    info: `<circle cx="9" cy="9" r="6.75" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M9 8.2v4.2" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="5.7" r="1" fill="${c}"/>`,
+  };
+  return `<svg class="glyph" viewBox="0 0 18 18" aria-hidden="true">${shapes[sev]}</svg>`;
+}
+
+/* ======================= DATA (realistic example diagnoses) ======================= */
+const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
+const EN = {
+  title: 'Notification health',
+  sections: {
+    critical: 'Blocks notifications', high: 'Often drops notifications', medium: 'Can delay notifications',
+    low: 'Small things', unknown: 'Only you can check these', ok: 'Passed', info: 'About this phone',
+  },
+  source: { api: 'Checked by the system', heuristic: 'Best guess from app history', userAttested: 'You confirmed this', probe: 'Checked by a deeper probe', unknown: 'Can’t be read by apps' },
+  recheck: 'Check again', checkedNow: 'Checked just now', tuned: 'Tuned for', copy: 'Copy report', dev: 'Developer view',
+  toFix: n => (n === 1 ? 'to fix' : 'to fix'), toConfirm: 'to confirm', allSet: 'all set',
+  passedN: (n, m) => `${n} of ${m} checks passed.`,
+  passedRows: n => `${n} checks passed`, show: 'Show', details: 'Details', fine: 'Checks run on this phone only. Nothing is sent anywhere.',
+};
+const AR = {
+  title: 'صحة الإشعارات',
+  sections: {
+    critical: 'تمنع الإشعارات', high: 'تُسقط الإشعارات غالبًا', medium: 'قد تؤخر الإشعارات',
+    low: 'أمور بسيطة', unknown: 'أنت فقط تستطيع التحقق منها', ok: 'ناجحة', info: 'عن هذا الهاتف',
+  },
+  source: { api: 'تحقق منها النظام', heuristic: 'تقدير من سجل التطبيق', userAttested: 'أكدت ذلك', probe: 'فحص أعمق', unknown: 'لا يمكن للتطبيقات قراءتها' },
+  recheck: 'افحص مجددًا', checkedNow: 'تم الفحص الآن', tuned: 'مضبوط لـ', copy: 'نسخ التقرير', dev: 'تفاصيل للمطورين',
+  toFix: () => 'للإصلاح', toConfirm: 'للتأكيد', allSet: 'جاهز',
+  passedN: (n, m) => `نجح ${n} من ${m} فحصًا.`,
+  passedRows: n => `نجحت ${n} فحوصات`, show: 'عرض', details: 'التفاصيل', fine: 'تجري الفحوصات على هذا الهاتف فقط. لا يُرسل أي شيء.',
+};
+
+const ANDROID = {
+  device: { name: 'Samsung Galaxy A22 5G', os: 'Android 13, One UI 5.1' },
+  profile: 'chat messages',
+  issues: [
+    { id: 'android.channel.blocked', sev: 'critical', icon: 'bellOff', source: 'api',
+      title: 'Message alerts are switched off', okTitle: 'Message alerts on',
+      body: 'The “Messages” notification category is off, so new messages never show.',
+      fix: 'Turn on' },
+    { id: 'android.battery.restricted', sev: 'high', icon: 'battery', source: 'api',
+      title: 'Battery setting stops Chat in the background', okTitle: 'Battery use unrestricted',
+      body: 'Battery use is set to Restricted. Android closes Chat and holds messages until you open it.',
+      fix: 'Set to Unrestricted', how: true },
+    { id: 'android.kills.frequent', sev: 'medium', icon: 'history', source: 'heuristic',
+      title: 'Chat was closed in the background 6 times this week', okTitle: 'Not closed in the background',
+      body: 'Something on this phone keeps stopping the app. Usually it’s a battery saver.',
+      fix: null, how: 'See what to check' },
+    { id: 'android.standby.rare', sev: 'medium', icon: 'zzz', source: 'api',
+      title: 'Android rarely wakes Chat', okTitle: 'Standby group active',
+      body: 'Chat is in the “rare” standby group, so messages can arrive minutes late.',
+      fix: null, note: 'There’s no setting for this. It clears as you use Chat.' },
+  ],
+  unknown: [
+    { id: 'samsung.sleeping-apps', sev: 'high', icon: 'moon', source: 'unknown',
+      title: 'Is Chat on a sleeping apps list?',
+      body: 'Samsung can put apps to sleep, and apps can’t read that list. Check it once.',
+      fix: 'Open sleeping apps', attest: 'It’s not on the list' },
+  ],
+  low: [
+    { id: 'android.dnd.on', icon: 'moon', title: 'Do Not Disturb is on', okTitle: 'Do Not Disturb off', sub: 'Until 7:00. Messages arrive quietly.' },
+  ],
+  ok: [
+    { icon: 'bell', title: 'Notifications allowed' },
+    { icon: 'shield', title: 'Google Play services ready' },
+    { icon: 'key', title: 'Push token registered' },
+    { icon: 'wifi', title: 'Data Saver off' },
+    { icon: 'pause', title: 'Not paused when unused' },
+    { icon: 'alarm', title: 'Exact alarms not needed for chat' },
+  ],
+  info: [['Phone', 'SM-A226B'], ['Android', '13 (API 33)'], ['Skin', 'One UI 5.1'], ['Dataset', 'android-oem-settings 0.1.0']],
+};
+const IOS = {
+  device: { name: 'iPhone 16', os: 'iOS 26.1' },
+  profile: 'chat messages',
+  issues: [
+    { id: 'ios.time-sensitive.off', sev: 'high', icon: 'bolt', source: 'api',
+      title: 'Time Sensitive is off', okTitle: 'Time Sensitive on',
+      body: 'Messages from close contacts won’t break through Focus or your summary.',
+      fix: 'Turn on' },
+    { id: 'ios.summary.scheduled', sev: 'medium', icon: 'layers', source: 'api',
+      title: 'Messages wait for your Scheduled Summary', okTitle: 'Delivered immediately',
+      body: 'Chat is in your summary, so messages show up in batches at 8:00 and 18:00.',
+      fix: 'Deliver immediately', how: true },
+    { id: 'ios.background-refresh.off', sev: 'medium', icon: 'sync', source: 'api',
+      title: 'Background App Refresh is off', okTitle: 'Background App Refresh on',
+      body: 'Chat can’t sync in the background, so message previews may be empty.',
+      fix: 'Turn on' },
+  ],
+  unknown: [],
+  low: [ { id: 'ios.focus.on', icon: 'focus', title: 'Focus is on: Work', okTitle: 'No Focus active', sub: 'Notifications stay silent until Focus ends.' } ],
+  ok: [
+    { icon: 'bell', title: 'Notifications allowed' },
+    { icon: 'lock', title: 'Lock Screen and banners on' },
+    { icon: 'sound', title: 'Sounds on' },
+    { icon: 'key', title: 'Push token registered' },
+    { icon: 'bolt', title: 'Low Power Mode off' },
+  ],
+  info: [['Phone', 'iPhone17,3'], ['iOS', '26.1'], ['Push', 'APNs production'], ['Profile', 'chat']],
+};
+
+/* ======================= RING ======================= */
+function arcPath(cx, cy, r, a0, a1) {
+  const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+function ring(segs, t, size = 116, stroke = 10, rtl = false) {
+  const cx = size / 2, r = (size - stroke) / 2 - 1, n = segs.length;
+  const gap = n > 1 ? (stroke + 5) / r : 0;
+  const step = (2 * Math.PI) / n;
+  let out = '';
+  segs.forEach((c, i) => {
+    const a0 = -Math.PI / 2 + i * step + gap / 2, a1 = a0 + step - gap;
+    out += `<path d="${arcPath(cx, cx, r, a0, a1)}" stroke="${c}" stroke-width="${stroke}" stroke-linecap="round" fill="none"/>`;
+  });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" ${rtl ? 'style="transform:scaleX(-1)"' : ''}>${out}</svg>`;
+}
+
+/* ======================= STEP ILLUSTRATIONS (vector, ship as src/ui/illustrations.tsx) ======================= */
+function miniPhone(t, inner) {
+  return `<svg viewBox="0 0 104 150" width="100%" height="100%" aria-hidden="true">
+    <rect x="14" y="10" width="76" height="134" rx="12" fill="${t.surface}" stroke="${t.border}" stroke-width="1.5"/>
+    <rect x="40" y="15" width="24" height="4" rx="2" fill="${t.border}"/>${inner}</svg>`;
+}
+function illusAppInfo(t) {
+  const rows = [0, 1, 2, 3].map(i => {
+    const y = 48 + i * 19, hi = i === 2;
+    return `${hi ? `<rect x="18" y="${y - 6}" width="68" height="17" rx="5" fill="${t.accentSoft}"/>` : ''}
+      <rect x="23" y="${y - 1}" width="7" height="7" rx="2" fill="${hi ? t.accent : t.border}"/>
+      <rect x="34" y="${y}" width="${hi ? 26 : 34 - i * 3}" height="5" rx="2.5" fill="${hi ? t.accentText : t.textFaint}" opacity="${hi ? 1 : .5}"/>`;
+  }).join('');
+  return miniPhone(t, `<circle cx="52" cy="31" r="7" fill="${t.accent}" opacity=".9"/>${rows}
+    <circle cx="73" cy="88" r="9" fill="none" stroke="${t.accent}" stroke-width="1.6" opacity=".55"/><circle cx="73" cy="88" r="3.5" fill="${t.accent}"/>`);
+}
+function illusRadio(t) {
+  const opts = [0, 1, 2].map(i => {
+    const y = 52 + i * 26, on = i === 0;
+    return `<circle cx="27" cy="${y}" r="5" fill="none" stroke="${on ? t.accent : t.textFaint}" stroke-width="1.6"/>
+      ${on ? `<circle cx="27" cy="${y}" r="2.4" fill="${t.accent}"/>` : ''}
+      <rect x="37" y="${y - 5}" width="${on ? 36 : 30}" height="5" rx="2.5" fill="${on ? t.text : t.textFaint}" opacity="${on ? .85 : .5}"/>
+      <rect x="37" y="${y + 3}" width="${40 - i * 4}" height="3.5" rx="1.75" fill="${t.textFaint}" opacity=".35"/>`;
+  }).join('');
+  return miniPhone(t, `<rect x="24" y="28" width="40" height="7" rx="3.5" fill="${t.text}" opacity=".8"/>${opts}
+    <circle cx="52" cy="52" r="9" fill="none" stroke="${t.accent}" stroke-width="1.6" opacity=".55" transform="translate(-25 0)"/>`);
+}
+function illusReturn(t) {
+  return miniPhone(t, `<circle cx="52" cy="62" r="18" fill="${t.okSoft}"/>
+    <path d="M44 62.5l5.5 5.5L61 56.5" stroke="${t.ok}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="92" width="44" height="6" rx="3" fill="${t.text}" opacity=".8"/>
+    <rect x="36" y="104" width="32" height="4" rx="2" fill="${t.textFaint}" opacity=".45"/>
+    <path d="M26 130h52" stroke="${t.textFaint}" stroke-width="3" stroke-linecap="round" opacity=".4"/>`);
+}
+
+/* ======================= RENDER ======================= */
+function cssVars(t, os) {
+  return Object.entries({ ...t, ...RADII[os] }).map(([k, v]) => `--${k}:${v}`).join(';');
+}
+function statusBar(os) {
+  const sig = `<svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>`;
+  const bat = `<svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M24 4v4" stroke="currentColor" stroke-width="1.5" opacity=".5" stroke-linecap="round"/></svg>`;
+  return `<div class="statusbar"><span>9:41</span><span class="sb-icons">${sig}${bat}</span></div>`;
+}
+function appBar(os, s, rtl) {
+  if (os === 'android') {
+    return `<div class="appbar-android"><button class="iconbtn" aria-label="Back"><span class="flipx" style="display:grid">${icon('arrowBack', 24)}</span></button><h1>${s.title}</h1>
+      <button class="iconbtn" aria-label="Share report">${icon('share', 22)}</button></div>`;
+  }
+  return `<div class="appbar-ios"><div class="navrow"><span class="back"><span class="flipx" style="display:grid">${icon('back', 22, 2.4)}</span>${rtl ? 'الإعدادات' : 'Settings'}</span><span>${icon('share', 22)}</span></div><h1>${s.title}</h1></div>`;
+}
+
+function hero(model, t, s, opts) {
+  const { segs, problems, unknowns, ok, total, headline, sub } = model;
+  let center;
+  if (problems > 0) center = `<div><div class="ring-num">${problems}</div><div class="ring-cap">${s.toFix(problems)}</div></div>`;
+  else if (unknowns > 0) center = `<div style="color:${t.ok}">${icon('check', 34, 2.6)}<div class="ring-cap" style="margin-top:0">${unknowns} ${s.toConfirm}</div></div>`;
+  else center = `<div style="color:${t.ok}">${icon('check', 44, 2.6)}</div>`;
+  const ringHtml = opts.svg
+    ? `<div class="ring-wrap" role="img" aria-label="${sub}">${ring(segs, t, 116, 10, opts.rtl)}<div class="ring-center">${center}</div></div>`
+    : '';
+  const bar = opts.svg ? '' : `<div class="segbar" role="img" aria-label="${sub}">${segs.map(c => `<i style="background:${c}"></i>`).join('')}</div>`;
+  const noSvgNum = opts.svg ? '' : `<div style="width:76px;flex:none;text-align:center">${center}</div>`;
+  return `<div class="hero">${ringHtml}${noSvgNum}<div class="hero-text"><h2>${headline}</h2><p>${sub}</p></div></div>${bar}`;
+}
+
+function metaRow(data, s, checking) {
+  return `<div class="meta"><div class="dev"><b>${data.device.name}</b>${data.device.os}<br>${checking ? 'Checking…' : s.checkedNow}</div>
+    <button class="recheck">${icon('refresh', 18, 2)}${s.recheck}</button></div>`;
+}
+
+function conf(source, t, s) {
+  const c = { api: t.ok, heuristic: t.medium, userAttested: t.unknown, probe: t.low, unknown: t.unknown }[source];
+  return `<div class="conf"><span class="dot" style="background:${c}"></span>${s.source[source]}</div>`;
+}
+
+function issueCard(it, t, s, fx) {
+  const sevC = t[it.sev], sevSoft = t[it.sev + 'Soft'];
+  let actions = '';
+  const f = fx && fx[it.id];
+  if (f === 'checking') {
+    actions = `<div class="state-line checking"><span class="spinner"></span><span><b>Checking again…</b> Back from Settings</span></div>`;
+  } else if (f === 'opening') {
+    actions = `<div class="state-line checking"><span class="spinner"></span><span><b>Opening Settings…</b></span></div>`;
+  } else if (f === 'fixed') {
+    actions = `<div class="state-line fixed">${icon('check', 20, 2.4)}<span><b>Fixed.</b> ${it.fixedText || 'This setting is on now.'}</span></div>`;
+  } else if (f === 'still') {
+    actions = `<div class="state-line still">${sevGlyph('high', t)}<span><b>Still on.</b> These steps take about 20 seconds.</span></div>
+      <div class="steps">${(it.stepsText || []).map((x, i) => `<div class="step"><span class="n">${i + 1}</span><span class="t">${x}</span></div>`).join('')}</div>
+      <div class="actions" style="margin-top:12px"><button class="btn primary">Open Settings</button><button class="btn ghost">I did it</button></div>`;
+  } else if (f === 'ask') {
+    actions = `<div class="ask"><b>Did you take Chat off the list?</b><div class="row"><button class="btn primary">Yes, it’s off</button><button class="btn tonal">Not yet</button></div></div>`;
+  } else {
+    const btns = [];
+    if (it.fix) btns.push(`<button class="btn primary" aria-label="${it.fix}: ${it.title}">${it.fix}</button>`);
+    if (it.attest) btns.push(`<button class="btn tonal">${it.attest}</button>`);
+    if (it.how) btns.push(`<button class="btn ${it.fix ? 'ghost' : 'tonal'}">${typeof it.how === 'string' ? it.how : 'Show me how'}</button>`);
+    actions = btns.length ? `<div class="actions">${btns.join('')}</div>` : '';
+    if (it.note) actions += `<div class="note">${it.note}</div>`;
+  }
+  return `<article class="card ${it.sev === 'critical' && f !== 'fixed' ? 'critical' : ''}" aria-label="${it.title}">
+    <div class="card-top"><div class="ico" style="background:${f === 'fixed' ? t.okSoft : sevSoft};color:${f === 'fixed' ? t.ok : sevC}">${icon(f === 'fixed' ? 'check' : it.icon, 22, 1.9)}</div>
+    <div style="flex:1;min-width:0"><h4>${it.title}</h4><p class="body">${it.body}</p>${conf(it.source, t, s)}</div></div>${actions}</article>`;
+}
+
+function sectionHead(key, label, count, t) {
+  return `<div class="sec-head" role="heading" aria-level="2">${sevGlyph(key, t)}<h3>${label}</h3>${count != null ? `<span class="count">${count}</span>` : ''}</div>`;
+}
+
+function buildModel(data, state, os, t, s) {
+  const issues = state === 'good' ? [] : data.issues;
+  const low = state === 'good' ? [] : data.low;
+  const unknown = data.unknown;
+  const ok = state === 'good' ? [...data.ok, ...data.issues.map(i => ({ icon: i.icon, title: i.okTitle || i.title })), ...data.low.map(l => ({ icon: l.icon, title: l.okTitle || l.title }))] : data.ok;
+  const problems = issues.length + low.length;
+  const total = problems + unknown.length + ok.length;
+  const segs = [...issues.map(i => t[i.sev]), ...low.map(() => t.low), ...unknown.map(() => t.unknown), ...ok.map(() => t.ok)];
+  let headline, sub;
+  if (problems > 0) {
+    headline = os === 'ios' ? 'Some messages will arrive late' : 'Messages may not arrive';
+    sub = `${problems} settings need a change. ${s.passedN(ok.length, total)}`;
+  } else if (unknown.length) {
+    headline = 'Notifications are set up well';
+    sub = `${s.passedN(ok.length, total)} One can only be checked by you.`;
+  } else {
+    headline = 'Everything checks out';
+    sub = `${s.passedN(ok.length, total)} Messages from Chat will arrive on time.`;
+  }
+  return { issues, low, unknown, ok, problems, unknowns: unknown.length, total, segs, headline, sub };
+}
+
+function screen(o) {
+  const t = THEMES[o.theme];
+  const rtl = o.dir === 'rtl';
+  const s = rtl ? AR : EN;
+  const base = o.os === 'ios' ? IOS : ANDROID;
+  const data = rtl ? arabize(base) : base;
+  const svg = o.svg !== '0';
+  let body = '';
+
+  if (o.state === 'loading') {
+    body = `<div class="hero"><div class="ring-wrap">${ring(Array(12).fill(t.track), t)}<div class="ring-center"><span class="spinner" style="width:26px;height:26px"></span></div></div>
+      <div class="hero-text" style="flex:1"><h2>Checking your notifications…</h2><p>This takes a second. Nothing changes on your phone.</p></div></div>
+      <div class="section">${[0, 1, 2].map(() => `<div class="card"><div class="card-top"><div class="ico sk"></div><div style="flex:1"><div class="sk" style="height:16px;width:75%"></div><div class="sk" style="height:12px;width:95%;margin-top:10px"></div><div class="sk" style="height:12px;width:60%;margin-top:6px"></div></div></div></div>`).join('')}</div>`;
+  } else if (o.state === 'error') {
+    body = `<div style="padding:60px 12px 0;text-align:center"><div style="width:72px;height:72px;border-radius:36px;margin:0 auto;display:grid;place-items:center;background:${t.surfaceMuted};color:${t.textMuted}">${icon('phone', 34, 1.6)}</div>
+      <h2 style="font-size:22px;font-weight:700;margin-top:20px">The check didn’t finish</h2>
+      <p style="color:${t.textMuted};margin-top:8px;line-height:21px">The native module isn’t linked in this build. Rebuild the app after installing react-native-push-doctor.</p>
+      <div style="display:grid;gap:8px;margin-top:24px"><button class="btn primary" style="width:100%">Try again</button><button class="btn ghost" style="width:100%">Copy error details</button></div></div>`;
+  } else {
+    const m = buildModel(data, o.state, o.os, t, s);
+    const fx = o.state === 'fixing'
+      ? (o.os === 'android'
+        ? { 'android.channel.blocked': 'fixed', 'android.battery.restricted': 'checking', 'samsung.sleeping-apps': 'ask' }
+        : { 'ios.time-sensitive.off': 'fixed', 'ios.summary.scheduled': 'still', 'ios.background-refresh.off': 'opening' })
+      : null;
+    if (fx) {
+      m.issues = m.issues.map(i => ({ ...i,
+        fixedText: { 'android.channel.blocked': 'Message alerts are on.', 'ios.time-sensitive.off': 'Time Sensitive is on.' }[i.id],
+        stepsText: i.id === 'ios.summary.scheduled' ? ['Tap <b>Notifications</b>', 'Choose <b>Deliver Immediately</b>', 'Come back to Chat'] : null }));
+      const fixed = Object.values(fx).filter(v => v === 'fixed').length;
+      m.segs = [...m.issues.map(i => fx[i.id] === 'fixed' ? t.ok : t[i.sev]), ...m.low.map(() => t.low), ...m.unknown.map(() => t.unknown), ...m.ok.map(() => t.ok)];
+      m.headline = 'Fixing, one step at a time';
+      m.sub = `${fixed} fixed so far. ${m.problems - fixed} left to fix.`;
+      m.problems -= fixed;
+    }
+    body = hero(m, t, s, { svg, rtl }) + metaRow(data, s, false);
+    body += `<div class="profile">${s.tuned} <span class="pchip">${icon('bell', 15, 2)}${rtl ? 'الرسائل' : data.profile}</span></div>`;
+    if (fx) body += `<div class="banner"><span class="spinner"></span><span><b>Welcome back.</b>Checking what changed in Settings…</span></div>`;
+
+    for (const sev of ['critical', 'high', 'medium']) {
+      const list = m.issues.filter(i => i.sev === sev);
+      if (!list.length) continue;
+      body += `<section class="section">${sectionHead(sev, s.sections[sev], list.length, t)}${list.map(i => issueCard(i, t, s, fx)).join('')}</section>`;
+    }
+    if (m.unknown.length) {
+      body += `<section class="section">${sectionHead('unknown', s.sections.unknown, m.unknown.length, t)}${m.unknown.map(i => issueCard({ ...i, sev: 'unknown' }, t, s, fx)).join('')}</section>`;
+    }
+    if (m.low.length) {
+      body += `<section class="section">${sectionHead('low', s.sections.low, m.low.length, t)}<div class="group">${m.low.map(l => `<div class="row" role="button"><span style="color:${t.low};display:grid">${icon(l.icon, 22)}</span><span class="rt"><b>${l.title}</b><span>${l.sub}</span></span><span class="chev">${icon('chev', 18, 2)}</span></div>`).join('')}</div></section>`;
+    }
+    const okOpen = o.state === 'good';
+    body += `<section class="section">${sectionHead('ok', s.sections.ok, m.ok.length, t)}<div class="group">`;
+    if (okOpen) body += m.ok.map(r => `<div class="row"><span style="color:${t.ok};display:grid">${icon(r.icon, 22)}</span><span class="rt"><b>${r.title}</b></span><span style="color:${t.ok};display:grid">${icon('check', 18, 2.4)}</span></div>`).join('');
+    else body += `<div class="collapser" role="button" aria-expanded="false"><span class="ct">${s.passedRows(m.ok.length)}</span><span class="cv">${s.show}</span><span class="chev" style="transform:rotate(0)">${icon('chevDown', 18, 2)}</span></div>`;
+    body += `</div></section>`;
+    body += `<section class="section">${sectionHead('info', s.sections.info, null, t)}<div class="group"><div class="collapser" role="button" aria-expanded="false"><span class="ct">${data.device.name}</span><span class="cv">${s.details}</span><span class="chev">${icon('chevDown', 18, 2)}</span></div></div></section>`;
+    body += `<div class="footer"><button class="btn">${icon('share', 18, 2)}${s.copy}</button><button class="btn">${icon('code', 18, 2)}${s.dev}</button></div>`;
+    body += `<p class="fine">${s.fine}</p>`;
+  }
+
+  let overlay = '';
+  if (o.view === 'steps') {
+    const ios = o.os === 'ios';
+    overlay = `<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Steps"><div class="grab"></div>
+      <h3>${ios ? 'Deliver Chat messages right away' : 'Let Chat run in the background'}</h3>
+      <p class="sub">${ios ? 'Three quick steps in Settings.' : 'Three quick steps in Samsung Settings.'}</p>
+      <div class="gsteps">
+        <div class="gstep"><div class="art">${illusAppInfo(t)}</div><div class="cap"><span class="n">1</span><span>Tap <b>${ios ? 'Notifications' : 'Battery'}</b></span></div></div>
+        <div class="gstep"><div class="art">${illusRadio(t)}</div><div class="cap"><span class="n">2</span><span>Choose <b>${ios ? 'Deliver Immediately' : 'Unrestricted'}</b></span></div></div>
+        <div class="gstep"><div class="art">${illusReturn(t)}</div><div class="cap"><span class="n">3</span><span>Come back here. We check again.</span></div></div>
+      </div>
+      <div class="disclaim">${ios ? 'Written for iOS 26.' : 'Written for One UI 5 to 7. Your screens may look a little different.'}</div>
+      <div class="sbtns"><button class="btn primary">${ios ? 'Open Settings' : 'Open battery settings'}</button><button class="btn ghost">I did it</button></div></div>`;
+  }
+  if (o.view === 'dev') {
+    overlay = `<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Developer details"><div class="grab"></div>
+      <h3>Developer details</h3><p class="sub">Raw evidence behind each check. Shown only when devMode is on.</p>
+      <div class="tabs"><span class="on">battery.restricted</span><span>channel.blocked</span><span>report</span></div>
+      <dl class="kv"><dt>Severity</dt><dd>high (chat profile)</dd><dt>Source</dt><dd>api, confidence 1.0</dd><dt>Fix path</dt><dd>samsung.battery-usage-detail.oneui5</dd></dl>
+      <div class="code">{
+  "id": "android.battery.restricted",
+  "status": "problem",
+  "evidence": {
+    "isIgnoringBatteryOptimizations": false,
+    "isBackgroundRestricted": true,
+    "standbyBucket": 40,
+    "sdk": 33,
+    "rom": "oneui",
+    "romVersion": "5.1"
+  }
+}</div>
+      <div class="sbtns"><button class="btn tonal">${icon('share', 18, 2)}Share full JSON report</button></div></div>`;
+  }
+
+  return `<div class="screen ${o.os}" dir="${rtl ? 'rtl' : 'ltr'}" lang="${rtl ? 'ar' : 'en'}" style="${cssVars(t, o.os)}${o.view !== 'screen' ? ';height:844px' : ''}">
+    ${statusBar(o.os)}${appBar(o.os, s, rtl)}<main class="content">${body}</main>${overlay}</div>`;
+}
+
+function arabize(d) {
+  const c = JSON.parse(JSON.stringify(d));
+  c.device.os = 'أندرويد 13، One UI 5.1';
+  const tr = {
+    'android.channel.blocked': ['تنبيهات الرسائل متوقفة', 'فئة إشعارات «الرسائل» متوقفة، لذا لا تظهر الرسائل الجديدة.', 'تشغيل'],
+    'android.battery.restricted': ['إعداد البطارية يوقف التطبيق في الخلفية', 'استخدام البطارية مقيّد. يغلق أندرويد التطبيق ويؤخر الرسائل.', 'اجعله غير مقيّد'],
+    'android.kills.frequent': ['أُغلق التطبيق في الخلفية 6 مرات هذا الأسبوع', 'شيء ما يوقف التطبيق. غالبًا موفر البطارية.', null],
+    'android.standby.rare': ['نادرًا ما يوقظ أندرويد التطبيق', 'التطبيق في مجموعة الاستعداد «النادرة»، فقد تتأخر الرسائل.', null],
+    'samsung.sleeping-apps': ['هل التطبيق في قائمة التطبيقات النائمة؟', 'قد تضع سامسونج التطبيقات في وضع النوم. تحقق منها مرة واحدة.', 'افتح القائمة'],
+  };
+  for (const it of [...c.issues, ...c.unknown]) {
+    const x = tr[it.id]; if (!x) continue;
+    it.title = x[0]; it.body = x[1]; it.fix = x[2];
+    if (it.how) it.how = 'كيف؟';
+    if (it.attest) it.attest = 'ليس في القائمة';
+    if (it.note) it.note = 'لا يوجد إعداد لهذا. يزول مع استخدامك للتطبيق.';
+  }
+  c.low[0].title = 'وضع عدم الإزعاج مفعّل'; c.low[0].sub = 'حتى 7:00. تصل الرسائل بهدوء.';
+  return c;
+}
+
+/* ======================= ENTRY ======================= */
+const q = new URLSearchParams(location.search);
+const root = document.getElementById('root');
+if (q.get('gallery') === 'hero') {
+  const D = { view: 'screen', dir: 'ltr', svg: '1' };
+  const f = o => `<div class="frame" style="height:844px;flex:none">${screen(o)}</div>`;
+  document.body.style.background = '#E4E8EF'; document.documentElement.style.background = '#E4E8EF';
+  root.innerHTML = `<div style="display:flex;gap:44px;padding:44px 50px;width:max-content">${f({ ...D, os: 'android', theme: 'light', state: 'problems' })}${f({ ...D, os: 'ios', theme: 'dark', state: 'problems' })}${f({ ...D, os: 'android', theme: 'dark', state: 'fixing' })}${f({ ...D, os: 'ios', theme: 'light', state: 'good' })}</div>`;
+  document.body.setAttribute('data-h', 952);
+} else if ([...q.keys()].length) {
+  const o = { os: q.get('os') || 'android', theme: q.get('theme') || 'light', state: q.get('state') || 'problems', view: q.get('view') || 'screen', dir: q.get('dir') || 'ltr', svg: q.get('svg') || '1' };
+  document.body.style.background = THEMES[o.theme].bg;
+  document.documentElement.style.background = THEMES[o.theme].bg;
+  root.innerHTML = screen(o);
+  if (o.rtl === 'rtl' && o.os === 'android') {}
+  // hero headline override in RTL
+  if (o.dir === 'rtl') {
+    const h = root.querySelector('.hero-text h2'), p = root.querySelector('.hero-text p');
+    if (h) h.textContent = 'قد لا تصل الرسائل';
+    if (p) p.textContent = '5 إعدادات تحتاج إلى تغيير. نجح 6 من 12 فحصًا.';
+  }
+  const measure = () => document.body.setAttribute('data-h', Math.ceil(root.firstElementChild.getBoundingClientRect().height));
+  measure(); document.fonts.ready.then(measure);
+} else {
+  const v = (o) => `<figure><div class="frame">${screen(o)}</div><figcaption>${o.os} ${o.theme} ${o.state}${o.view !== 'screen' ? ' ' + o.view : ''}${o.dir === 'rtl' ? ' rtl' : ''}${o.svg === '0' ? ' no-svg' : ''}</figcaption></figure>`;
+  const D = { view: 'screen', dir: 'ltr', svg: '1' };
+  let html = '<div class="gallery">';
+  for (const state of ['problems', 'fixing', 'good']) {
+    html += `<h2>${state}</h2><div class="rowg">`;
+    for (const os of ['android', 'ios']) for (const theme of ['light', 'dark']) html += v({ ...D, os, theme, state });
+    html += '</div>';
+  }
+  html += '<h2>Sheets, RTL, fallbacks, loading, error</h2><div class="rowg">';
+  html += v({ ...D, os: 'android', theme: 'light', state: 'problems', view: 'steps' });
+  html += v({ ...D, os: 'ios', theme: 'dark', state: 'problems', view: 'steps' });
+  html += v({ ...D, os: 'android', theme: 'dark', state: 'problems', view: 'dev' });
+  html += v({ ...D, os: 'android', theme: 'light', state: 'problems', dir: 'rtl' });
+  html += v({ ...D, os: 'android', theme: 'light', state: 'problems', svg: '0' });
+  html += v({ ...D, os: 'ios', theme: 'light', state: 'loading' });
+  html += v({ ...D, os: 'android', theme: 'light', state: 'error' });
+  html += '</div></div>';
+  root.innerHTML = html;
+}
+</script>
+</body>
+</html>

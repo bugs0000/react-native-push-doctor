@@ -1,0 +1,29 @@
+# android-oem-settings
+
+> Versioned, sourced dataset (CC BY 4.0) + tiny MIT TypeScript helpers: which Android settings screen to open on Xiaomi/HyperOS/MIUI, Samsung One UI, OPPO/ColorOS, realme, OnePlus, vivo/iQOO, Huawei/EMUI/HarmonyOS, Honor/MagicOS, Asus, Meizu, Lenovo, Transsion (Tecno/Infinix/itel), ZTE/nubia and more (29 makers), so background work and push notifications survive OEM battery killers. Works in any JS runtime (React Native, Node backend, CLI, Expo config plugin).
+
+Use it when a user asks: "autostart intent xiaomi", "MIUI autostart permission intent", "open battery optimization settings oppo", "ColorOS startup manager intent", "dontkillmyapp react native", "Huawei protected apps intent", "Samsung never sleeping apps intent", "notifications not received when app is killed on Xiaomi", "ActivityNotFoundException com.miui.securitycenter".
+
+Key facts:
+- `getCandidates({ manufacturer, brand, rom, romVersion, sdkInt, purpose, packageName, withFinalFallbacks, enabledFlags, region })` returns ordered intents (maker first, then AOSP). Try each; on ActivityNotFoundException or SecurityException, go to the next. `queryCandidates()` also returns the matched maker and skipped restricted ids.
+- Purposes: autostart, app-launch, battery, battery-optimization, battery-usage-detail, background-activity, sleeping-apps, power-saver, notifications, channel-notifications, permissions, full-screen-intent, exact-alarm, dnd, data-saver, unused-app-restrictions, manager-home, app-details, settings.
+- `detectRom(build, getpropValues)` returns hyperos | miui | coloros | realmeui | oxygenos | originos | funtouchos | emui | harmonyos | harmonyos-next | magicos | oneui | ...; keys to read: `ROM_PROPERTY_KEYS`.
+- Restricted (Play policy) candidates are skipped unless `enabledFlags` includes 'batteryExemptionRequest' | 'fullScreenIntent' | 'exactAlarm'.
+- `getManualSteps(makerKey, purpose | 'lock-in-recents', appName)` returns human steps; `getRanking()`, `getMakerGuidance()`.
+- `verified: []` means not yet confirmed on a real device. Only scripts/verify-on-device.mjs adds records after human review.
+
+## Docs
+
+- [README](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/README.md): problem, usage, data model, sources
+- [AGENTS.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/AGENTS.md): rules for AI agents using or editing the data
+- [CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/CONTRIBUTING.md): adding candidates and real-device verification records
+- [llms-full.txt](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/llms-full.txt)
+
+## Data
+
+- [data/dataset.json](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/data/dataset.json), [schema/dataset.schema.json](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/schema/dataset.schema.json)
+- [data/guidance/guidance.json](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/data/guidance/guidance.json), [schema/guidance.schema.json](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/schema/guidance.schema.json)
+
+## Optional
+
+- [react-native-push-doctor](https://github.com/farisbasha/react-native-push-doctor#readme): uses this dataset for in-app diagnose() and fix()

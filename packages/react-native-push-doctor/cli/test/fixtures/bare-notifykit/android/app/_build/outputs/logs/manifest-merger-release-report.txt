@@ -1,0 +1,30 @@
+-- Merging decision tree log ---
+manifest
+ADDED from __ROOT__/android/app/src/main/AndroidManifest.xml:1:1-20:12
+MERGED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:1:1-15:12
+uses-permission#android.permission.INTERNET
+ADDED from __ROOT__/android/app/src/main/AndroidManifest.xml:3:5-67
+	android:name
+		ADDED from __ROOT__/android/app/src/main/AndroidManifest.xml:3:22-64
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from __ROOT__/android/app/src/main/AndroidManifest.xml:4:5-77
+MERGED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:2:3-71
+uses-permission#android.permission.USE_FULL_SCREEN_INTENT
+ADDED from __ROOT__/android/app/src/main/AndroidManifest.xml:5:5-81
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:3:3-66
+MERGED from [com.google.firebase:firebase-messaging:24.1.1] /Users/builder/.gradle/caches/8.13/transforms/abc/transformed/firebase-messaging-24.1.1/AndroidManifest.xml:24:5-68
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:4:3-79
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:5:3-75
+uses-permission#android.permission.SCHEDULE_EXACT_ALARM
+ADDED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:6:3-77
+uses-permission#com.google.android.c2dm.permission.RECEIVE
+ADDED from [com.google.firebase:firebase-messaging:24.1.1] /Users/builder/.gradle/caches/8.13/transforms/abc/transformed/firebase-messaging-24.1.1/AndroidManifest.xml:26:5-82
+service#app.notifee.core.ForegroundService
+ADDED from [:react-native-notify-kit] __ROOT__/node_modules/react-native-notify-kit/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:8:5-81
+service#io.invertase.firebase.messaging.ReactNativeFirebaseMessagingService
+ADDED from [:react-native-firebase_messaging] __ROOT__/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml:3:5-7:15
+service#com.google.firebase.messaging.FirebaseMessagingService
+ADDED from [com.google.firebase:firebase-messaging:24.1.1] /Users/builder/.gradle/caches/8.13/transforms/abc/transformed/firebase-messaging-24.1.1/AndroidManifest.xml:56:9-62:19

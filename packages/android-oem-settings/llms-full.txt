@@ -1,0 +1,357 @@
+# android-oem-settings
+
+> Versioned, sourced dataset (CC BY 4.0) + MIT TypeScript helpers: which Android settings screen (autostart, battery optimisation, background activity, app launch, sleeping apps) to open on Xiaomi/HyperOS/MIUI, Samsung One UI, OPPO/ColorOS, realme, OnePlus, vivo/iQOO, Huawei, Honor and 20+ more makers, with ordered fallbacks and ROM detection.
+
+This file is the "full" variant from https://llmstxt.org: every listed document, concatenated, with absolute links.
+Source: https://github.com/farisbasha/react-native-push-doctor
+
+
+---
+
+<!-- file: packages/android-oem-settings/README.md -->
+
+# android-oem-settings
+
+[![npm version](https://img.shields.io/npm/v/android-oem-settings?style=flat-square&color=3049D1)](https://www.npmjs.com/package/android-oem-settings)
+[![npm downloads](https://img.shields.io/npm/dm/android-oem-settings?style=flat-square)](https://www.npmjs.com/package/android-oem-settings)
+[![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue?style=flat-square)](#licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-push-doctor/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-push-doctor/actions/workflows/ci.yml)
+[![runtime](https://img.shields.io/badge/runtime-any%20JS%20(no%20React%20Native%20needed)-555?style=flat-square)](#use)
+
+**Your push notifications or background work stop on Xiaomi, Samsung, OPPO, vivo or Huawei phones, and you need to send the user to the right settings screen.** This package is a versioned, sourced dataset of those screens: autostart, battery optimisation, power manager, background activity, app launch, sleeping apps, plus a notification-settings fallback. Each screen comes as an ordered list of candidate intents, and a few tiny TypeScript helpers pick the right ones for the user's phone.
+
+- 29 makers, 174 maker candidates + 22 stock-Android (AOSP) candidates, 390 source citations. Every candidate has at least one source: a pinned GitHub permalink, a dontkillmyapp.com page, an OEM doc or developer.android.com.
+- The order covers ROM generations: HyperOS before MIUI, `com.oplus.battery` before `com.coloros.*` before `com.oppo.*`, `com.hihonor` before `com.huawei`, One UI before legacy Samsung.
+- `verified[]` records exist only where a real device opened the screen. Today that is **Samsung (One UI 5.1, SDK 33)**: 21 Samsung and AOSP screens opened on a Galaxy A22. Every other maker is **unverified**. Nothing is marked "works" because a blog post said so; [your device run](#verified-on-real-devices) can change that.
+- Known copy-paste typos found across the ecosystem have been fixed and documented: `fuelga498` / `fuelgaurd` → `fuelgaue`, `oppoguardelfr` → `oppoguardelf`, the Meizu `SHOW_APPSEC` action used as a class name, and Honor `com.huawei` vs `com.hihonor`.
+- Per-maker manual steps written in our own words, a dontkillmyapp-style "worst first" ranking, and links out.
+- No React Native needed. It works in any JS runtime, including a backend, CLI or Expo config plugin.
+
+Used by [`react-native-push-doctor`](https://github.com/farisbasha/react-native-push-doctor#readme) for `diagnose()` / `fix()`.
+
+## Questions this answers
+
+- "autostart intent xiaomi" / "MIUI autostart permission intent" / "HyperOS autostart settings intent"
+- "open battery optimization settings oppo" / "ColorOS startup manager intent" / "com.oplus.battery StartupAppListActivity"
+- "realme auto launch settings", "OnePlus battery optimization reset", "vivo background power consumption allow", "iQOO autostart"
+- "Huawei protected apps intent", "EMUI app launch manage manually", "Honor MagicOS startup manager"
+- "Samsung sleeping apps / deep sleeping apps / never sleeping apps intent", "One UI battery usage per app"
+- "dontkillmyapp react native", "react-native-autostart alternative", "notifications not received when app is killed on Xiaomi"
+- "ActivityNotFoundException com.miui.securitycenter", "SecurityException starting com.oplus.battery activity"
+
+## Why a dataset instead of another copied list
+
+Most libraries that open OEM settings screens carry a hard-coded `brand → [ComponentName]` switch, and most of
+those lists descend from [AutoStarter](https://github.com/judemanutd/AutoStarter) (last commit July 2021).
+Five libraries listing the same component is one source, not five confirmations. Facts below are from each
+project's source as of 7 Dec 2026.
+
+| | **android-oem-settings** | Typical copied list (AutoStarter and its descendants) |
+|---|---|---|
+| Format | Versioned JSON + JSON Schema, semver, signed refresh possible | Code (`switch` on brand) |
+| Sources | Every candidate cites a pinned permalink or doc (390 citations); the build fails if the cited text is missing | No per-entry citations |
+| ROM generations | Ordered newest first (HyperOS before MIUI, `com.oplus` before `com.coloros` before `com.oppo`), filtered by ROM, ROM version, SDK and region | One list per brand |
+| Maker matching | Brand first, then manufacturer (POCO/Redmi → Xiaomi, iQOO → vivo, old HONOR phones → Honor), locale-safe | `Build.BRAND.toLowerCase()`; the default locale breaks on Turkish devices (AutoStarter [#66](https://github.com/judemanutd/AutoStarter/issues/66)) |
+| Android 11+ package visibility | `<queries>` can be generated from the real package names in the data | AutoStarter declares prefixes such as `com.samsung.android` that are not real package names |
+| Purpose of each screen | Explicit `purpose` + `opensFor` (list or app page) | Mixed (AutoStarter [#81](https://github.com/judemanutd/AutoStarter/issues/81) "Mistaking Battery Optimization for Autostart") |
+| Real-device evidence | `verified[]` records (device, ROM, version, SDK, date, who, result); Samsung One UI 5.1 recorded so far | No per-entry verification metadata |
+| Licence | MIT code, CC BY 4.0 data | MIT / Apache-2.0 code |
+
+## Install
+
+```sh
+npm install android-oem-settings
+```
+
+## Use
+
+```ts
+import { getCandidates, getManualSteps, detectRom } from 'android-oem-settings';
+
+// Build fields + getprop values come from your native side (react-native-push-doctor reads them for you).
+const rom = detectRom({ brand: 'Redmi', manufacturer: 'Xiaomi' }, { 'ro.mi.os.version.name': 'OS2.0' });
+
+const hits = getCandidates({
+  manufacturer: 'Xiaomi',
+  brand: 'Redmi',
+  rom: rom.rom,              // 'hyperos'
+  romVersion: rom.romVersion, // '2.0'
+  sdkInt: 34,
+  purpose: 'autostart',
+  packageName: 'com.example.app', // fills {package}
+  withFinalFallbacks: true,       // ...then app details, then Settings
+});
+
+for (const hit of hits) {
+  // try startActivity(hit.intent); on ActivityNotFoundException / SecurityException, go to the next one
+}
+
+// When no screen opens (or to show text next to the button):
+getManualSteps('xiaomi', 'autostart', 'Example').steps;
+```
+
+Rules the helpers apply:
+
+1. Maker candidates come first, then AOSP. Within each group the dataset order is used, which runs newest ROM first.
+2. Candidates are filtered by `roms`, `minSdk` / `maxSdk`, `minRom` / `maxRom` and `region`. An unknown ROM version ignores the version bounds instead of dropping candidates.
+3. The maker is matched by **brand first**, then manufacturer, so POCO/Redmi map to Xiaomi, iQOO to vivo, and an old HONOR phone with manufacturer HUAWEI maps to Honor.
+4. Candidates that need a Play-policy-sensitive permission (`requires`, e.g. the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dialog) are **skipped** unless you pass that flag in `enabledFlags` (`'batteryExemptionRequest'`, `'fullScreenIntent'`, `'exactAlarm'`). They are listed in `queryCandidates().skippedRestricted`.
+5. Related purposes follow, flagged `related: true`: autostart ↔ app-launch, background-activity → battery-usage-detail, sleeping-apps → battery.
+6. Identical intents are tried only once. When an OEM row and an AOSP row are the same, the OEM row is kept.
+
+`queryCandidates()` returns the same list plus the matched maker, the ROM and the skipped ids.
+
+## Exports
+
+| Export | What |
+| --- | --- |
+| `dataset` (default) | The bundled `data/dataset.json`, typed `OemDataset` |
+| `getCandidates`, `queryCandidates`, `purposesWithOemScreens` | Candidate selection (above) |
+| `detectRom`, `ROM_DETECTION_RULES`, `ROM_PROPERTY_KEYS`, `normaliseRomVersion`, `compareVersions` | ROM detection from getprop values; the rule order is part of the contract |
+| `findMaker`, `selectCandidates`, `fillIntent`, `referencedPackages` | Lower-level selection (frozen contract) |
+| `guidance`, `getManualSteps`, `getRanking`, `getMakerGuidance` | Human steps, risk ranking, links (`data/guidance/guidance.json`) |
+| `validateDataset`, `assertValidDataset`, `isAcceptableUpdate`, `compareSemver` | Zero-dependency validation and update gate (same rules as the JSON Schema) |
+| `canonicalJson`, `signingPayload` | Canonical form for the ed25519 signature |
+| `android-oem-settings/dataset.json`, `/guidance.json`, `/schema/*.json` | Raw files |
+
+## Data model (short)
+
+```jsonc
+"xiaomi": {
+  "name": "Xiaomi", "aliases": { "brands": ["xiaomi", "redmi", "poco"], "manufacturers": ["xiaomi"] },
+  "roms": ["hyperos", "miui"], "aggressiveness": 5,
+  "candidates": [{
+    "id": "xiaomi.autostart.securitycenter",
+    "purpose": "autostart",
+    "intent": { "component": { "package": "com.miui.securitycenter", "class": "com.miui.permcenter.autostart.AutoStartManagementActivity" } },
+    "opensFor": "list",
+    "roms": ["hyperos", "miui"],
+    "sources": [{ "name": "...", "url": "https://github.com/<repo>/blob/<sha>/<path>#L<line>", "retrieved": "2026-12-07" }],
+    "verified": []
+  }]
+}
+```
+
+The full schema is in `schema/dataset.schema.json` (JSON Schema 2020-12, closed objects). Versioning:
+
+- `datasetVersion` follows semver. Adding candidates or verification records is a minor or patch bump. Changing the meaning of a field needs a new `schemaVersion`.
+- `generatedAt` is the build date.
+- A remote refresh is only accepted when it is signed, valid, has the same `schemaVersion` and a strictly newer `datasetVersion` (`isAcceptableUpdate`).
+
+## Verified on real devices
+
+A record in `verified[]` means `scripts/verify-on-device.mjs` launched that exact intent on a real phone and a
+person checked which page opened. Records are never written by hand or taken from documentation.
+
+| Maker | Device, ROM, SDK | Result |
+|---|---|---|
+| Samsung, plus the AOSP screens | Galaxy A22 (SM-A226B), One UI 5.1, SDK 33 | 21 opened the right page. 7 did not exist on this global ROM (the China-ROM and legacy Samsung paths, and the API 34-only full-screen intent page). 1 opened the wrong page (`aosp.dnd.policy-access-detail` lands on the general Do Not Disturb page). |
+| The other 28 makers (Xiaomi, OPPO, vivo, Huawei, Honor, OnePlus, realme, ...) | none yet | Unverified. Candidates are sourced, not device-tested. |
+
+A failed record is still useful: it tells the next app to skip that candidate on that ROM. To add a run for your
+phone, you need `adb` and any app of your own on the device:
+
+```sh
+node scripts/verify-on-device.mjs --package com.your.testapp --dry-run          # see what would run
+node scripts/verify-on-device.mjs --package com.your.testapp --by "your-github-name"
+```
+
+Then open a pull request with the results file. The full steps are in
+[CONTRIBUTING](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/CONTRIBUTING.md#adding-verified-records-device-run).
+
+## Where the data comes from
+
+The data is edited in `dataset-src/*.mjs` and built with `npm run build:data`. Each citation names a reference file at a pinned commit plus a short **needle**, the exact text to find in it. The build looks the needle up and writes the line number into the permalink, so a typo in our data fails the build. Resolved lines are cached in `dataset-src/source-lines.lock.json`, so CI can rebuild without the reference clones.
+
+Sources include:
+
+- dontkillmyapp.com (CC BY 4.0) and its `DontKillMyAppOptimizations` code
+- AutoStarter, notifee, XXPermissions (Apache-2.0: facts only, see NOTICE), react-native-notify-kit, react-native-background-guardian
+- Disable-Battery-Optimizations, auto_start_flutter, capacitor-dont-kill-my-app
+- Real apps that ship these intents: Threema, Traccar, Pano Scrobbler, Szkolny and others. Copyleft repos are used for facts only; no code was copied.
+- A `com.oplus.battery` 1.2.5 manifest (Android 15) for the OPLUS screens and their permission guards
+- The OPPO developer doc on background running, and developer.android.com
+
+## Signed bundles (remote refresh)
+
+```sh
+PUSH_DOCTOR_SIGNING_KEY=/outside/the/repo/private.pem PUSH_DOCTOR_SIGNING_KEY_ID=pd-dataset-2026-12 npm run bundle:sign
+```
+
+This checks that the data is fresh, validates it, signs with ed25519 (`node:crypto`), verifies the result with the public key and writes `dist/dataset.signed.json`, `.sha256` and `manifest.json`. The private key is only read from the environment path. It is never committed. The keypair under `src/__tests__/fixtures/` is a public **TEST-ONLY** key.
+
+## For AI agents
+
+[`llms.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/llms.txt), [`llms-full.txt`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/llms-full.txt), [`AGENTS.md`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/AGENTS.md) and the Claude Code skill in
+[`skills/android-oem-settings`](https://github.com/farisbasha/react-native-push-doctor/blob/main/packages/android-oem-settings/skills/android-oem-settings/SKILL.md). Rule of thumb: try candidates in order, catch
+`ActivityNotFoundException` and `SecurityException`, and never claim a screen is "verified" without a device record.
+
+## Licence
+
+- Code: MIT (`LICENSE`).
+- Data (`data/**`, `dataset-src/**` facts): CC BY 4.0 (`LICENSE-DATA`). Attribution: "android-oem-settings contributors, dontkillmyapp.com (CC BY 4.0)".
+- See `NOTICE` for third-party facts.
+
+---
+
+<!-- file: packages/android-oem-settings/AGENTS.md -->
+
+# AGENTS.md: android-oem-settings
+
+Rules for AI coding agents working in this package.
+
+## Using the package (in an app)
+- Call `getCandidates()` and try the intents **in order**. Catch `ActivityNotFoundException` and `SecurityException` and move on. Never hard-code one component.
+- Pass `withFinalFallbacks: true` so the list ends with app details, then Settings.
+- Do not enable restricted flags (`batteryExemptionRequest`, ...) unless the app's Play listing qualifies.
+- Show `getManualSteps()` text next to the button. Some screens (e.g. Huawei App launch) need a manual toggle anyway.
+
+## Editing the data
+- Edit `dataset-src/*.mjs` only, then run `npm run build:data`. `data/` is generated, and `npm run check:data` fails on drift.
+- Every candidate needs `src(REF, needle)` with text that exists in the pinned reference file (the build resolves the line). Add new files to `dataset-src/refs.mjs` with a commit SHA.
+- **Never add entries to `verified`** by hand or from documentation. Only `scripts/verify-on-device.mjs --apply` writes `dataset-src/verified.json`, after a real device run that a human reviewed.
+- Copyleft (GPL/AGPL) and unlicensed repos: facts only (names of actions and classes). Never copy code. Apache-2.0: facts are fine; adapted logic needs a NOTICE entry.
+- Ids `<maker>.<purpose>.<name>` are permanent (telemetry). Do not rename them. Add new ones instead.
+- Keep the try order: newest ROM / package generation first (`com.oplus.*` → `com.coloros.*` → `com.oppo.*`, `com.hihonor` → `com.huawei`).
+- `src/types.ts`, `src/rom.ts`, `src/select.ts`, `src/canonical.ts`, `schema/dataset.schema.json` and `scripts/validate.mjs` / `sign-dataset.mjs` are the **frozen contract** (see [CONTRACT.md](https://github.com/farisbasha/react-native-push-doctor/blob/main/CONTRACT.md)). Changes there are additive only and need a maintainer's review.
+
+## Checks before you finish
+```sh
+npm run check:data && npm run typecheck && npm test
+```
+
+## Never
+- Run `verify-on-device.mjs` against a device you were not asked to use.
+- Commit a private key. Signing uses `PUSH_DOCTOR_SIGNING_KEY` (a path outside the repo). The fixture key under `src/__tests__/fixtures/` is TEST-ONLY.
+
+---
+
+<!-- file: packages/android-oem-settings/CONTRIBUTING.md -->
+
+# Contributing to android-oem-settings
+
+Thank you! The most valuable contribution is a **real-device verification record**. The second most valuable is a **new sourced candidate**.
+
+## Ground rules
+
+1. **`verified` only means a real device opened the screen.** Not an emulator, not "it is in library X", not a blog post. Each record names the device, ROM, ROM version, SDK level, date and who ran it.
+2. **Every candidate needs at least one source**: a pinned permalink to a file in a public repo, an OEM doc, a dontkillmyapp.com page or developer.android.com.
+3. **Facts, not code.** Intent names and component names are facts. Do not paste code from copyleft (GPL/AGPL) or unlicensed repos. For Apache-2.0 sources, record the fact and add the project to `NOTICE` if you adapt logic.
+4. **Use your own words** for guidance text. Text taken from dontkillmyapp.com is CC BY 4.0: keep the attribution and the link.
+5. Edit `dataset-src/`, never `data/` by hand. `data/` is generated.
+
+## Adding verified records (device run)
+
+You need `adb`, one phone with USB debugging on, and any app installed on it whose package name you can use for `{package}` (a test app of your own is best).
+
+```sh
+# 1. See what would run, without touching a device
+node scripts/verify-on-device.mjs --package com.your.testapp --maker xiaomi --dry-run
+
+# 2. Run it (one maker; the maker is auto-detected from getprop when --maker is omitted)
+node scripts/verify-on-device.mjs --package com.your.testapp --by "your-github-name"
+#    options: --serial <id>  --purpose autostart  --ids a,b  --include-aosp
+#             --include-restricted  --matching-only  --settle-ms 2000
+#             --deny-package 'com.yourcompany.*'   (repeatable; or env PUSH_DOCTOR_VERIFY_DENY=a*,b*)
+```
+
+The tool only ever acts on the `--package` app: an intent that names another app package is skipped.
+On a shared phone, list the other apps' ids with `--deny-package` so a typo in `--package` cannot touch them.
+
+For each candidate the script only does four things:
+
+1. `cmd package resolve-activity`, as a hint.
+2. `am start -W`.
+3. Reads the focused window.
+4. Presses HOME.
+
+It never taps, never changes a setting and never installs anything. It writes `verify-results/<serial>-<date>.json` (gitignored). For each attempt you get the outcome (`launched`, `launched-other`, `security-exception`, `not-found`, `skipped`, `error`) and a **proposed** result:
+
+- `opened`: `am` succeeded and the target package has focus.
+- `failed`: `SecurityException` or the activity does not exist.
+- none: inconclusive, for example a bundle extra `am` cannot pass, or the launcher came back. No record is written for these.
+
+**Review the file.** Look at the phone while the run is going.
+
+- If a screen opened but is not the promised one (for example Samsung "Sleeping apps" instead of "Never sleeping apps"), set `"review": "wrong-page"` on that attempt.
+- Use `"review": "skip"` to drop an attempt.
+- Use `"review": "opened"` / `"failed"` to overrule the proposal. This only works where the attempt has a record.
+
+Then:
+
+```sh
+node scripts/verify-on-device.mjs --apply verify-results/<file>.json
+npm test
+```
+
+`--apply` merges the records into `dataset-src/verified.json` (duplicates are dropped) and rebuilds `data/dataset.json`. Open a PR with `dataset-src/verified.json` and the regenerated `data/`. Do **not** attach the raw results file if it contains anything private.
+
+Caveat: `am start` runs as the shell user, not as an app. A screen guarded by a signature permission can open from adb and still throw `SecurityException` for a normal app, and the other way round. Every record notes this. If you test from inside an app instead (for example the react-native-push-doctor example app), say so in the record's `note`.
+
+## Adding a candidate
+
+1. Find the maker in `dataset-src/makers.mjs` and add a `cand({...})` in try order. Put the newest ROM first.
+2. Cite it: `src('<REF KEY>', '<exact text from that file>', 'optional note')`. Add the file to `dataset-src/refs.mjs` (repo, **commit SHA**, path, licence) if it is new. Clone it read-only into `REFS_DIR` (default `../../../refs`). For single files, put a copy in `EXT_DIR` (default `../../../.ext-refs`).
+3. Run `npm run build:data`. The build fails if the quoted text is not in the file at that commit. The citation then gets a `#L<line>` permalink and an entry in `dataset-src/source-lines.lock.json`.
+4. Run `npm run check:data && npm test`.
+
+Ids follow `<maker>.<purpose>.<short-name>` and never change once published. Apps log them as telemetry.
+
+## Release
+
+Bump `dataset-src/version.mjs`:
+
+- patch: records or sources only
+- minor: new candidates or makers
+- major: a breaking data change
+
+Then rebuild, run the tests and the signed bundle (maintainers only, `npm run bundle:sign`).
+
+---
+
+<!-- file: packages/android-oem-settings/CHANGELOG.md -->
+
+# Changelog
+
+All notable changes to `android-oem-settings` (code and dataset) are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). The dataset's own `datasetVersion` follows the same
+rules: patch = verification records or sources only, minor = new candidates or makers, major = breaking data change.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-08
+
+First public release. `datasetVersion` 0.1.0, `schemaVersion` 1.
+
+### Added
+
+- Dataset of Android settings screens for 29 makers: 174 maker candidates and 22 stock-Android (AOSP)
+  candidates, with 390 source citations (pinned permalinks, dontkillmyapp.com, OEM and Android docs).
+- Purposes: autostart, battery, battery optimisation, per-app battery page, background activity, app launch,
+  sleeping apps, power saver, notifications, channel notifications, permissions, full-screen intent, exact alarm,
+  Do Not Disturb, Data Saver, unused-app restrictions, manager home, app details, settings.
+- ROM detection from system properties (HyperOS before MIUI, realme UI before ColorOS, HarmonyOS NEXT before
+  HarmonyOS, MagicOS, EMUI, One UI, Funtouch / OriginOS, HiOS / XOS, and others). A OnePlus on the ColorOS base
+  is shown as "OxygenOS / ColorOS" (`rom` stays `coloros`).
+- `getCandidates()` / `queryCandidates()` with ROM, SDK and region filters, related purposes, de-duplication and
+  Play-restricted candidates skipped unless enabled.
+- Per-maker manual steps in our own words, a "worst first" ranking and links (`guidance.json`).
+- JSON Schema 2020-12 for the dataset and guidance, zero-dependency validation, and an update gate
+  (`isAcceptableUpdate`) for signed remote refreshes.
+- Tools: dataset build with citation checks (`build:data`, `check:data`), signed bundle (`bundle:sign`), and a
+  read-only adb verification script (`verify:device`) that proposes `verified` records for human review. It acts
+  only on the `--package` app and refuses packages matched by `--deny-package <glob>` / `PUSH_DOCTOR_VERIFY_DENY`.
+
+### Fixed (compared with lists copied across the ecosystem)
+
+- `fuelga498` / `fuelgaurd` → `fuelgaue`, `oppoguardelfr` → `oppoguardelf`, the Meizu `SHOW_APPSEC` action used as
+  a class name, and Honor `com.huawei` vs `com.hihonor` package names.
+
+### Notes
+
+- `verified` records for Samsung One UI 5.1 (SDK 33) from a Galaxy A22 run: 21 screens opened, 7 not found, 1 wrong page.
+  Other makers have no records yet: a record is only added after a real device opened the screen.
+
+[Unreleased]: https://github.com/farisbasha/react-native-push-doctor/compare/android-oem-settings@0.1.0...HEAD
+[0.1.0]: https://github.com/farisbasha/react-native-push-doctor/releases/tag/android-oem-settings@0.1.0

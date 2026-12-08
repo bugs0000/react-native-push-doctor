@@ -1,0 +1,22 @@
+name: Feature request
+description: A new check, maker, rule, UI option or API.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What do your users or your CI see? Exact error text or symptom helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: Every check and rule cites an official doc (developer.android.com, developer.apple.com, firebase.google.com, Play policy) or a reproducible device result. Link it here if you have one.

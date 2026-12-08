@@ -1,0 +1,7 @@
+{
+  "to": "device-token",
+  "priority": "high",
+  "data": {
+    "a": "1"
+  }
+}
