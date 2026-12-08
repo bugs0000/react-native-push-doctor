@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           check() {
-            npm pack --dry-run --json --workspace "$1" > "pack-$1.json"
+            npm pack --dry-run --json --ignore-scripts --workspace "$1" > "pack-$1.json"
             node -e '
               const [pkg, ...need] = process.argv.slice(1);
               const files = require(`./pack-${pkg}.json`)[0].files.map((f) => f.path);
