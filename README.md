@@ -916,3 +916,11 @@ OEM screen data credits [dontkillmyapp.com](https://dontkillmyapp.com) (CC BY 4.
 DeviceCompat and others; see the dataset's `attribution` and each package's `NOTICE`.
 
 MIT © [Faris Basha](https://github.com/farisbasha). Dataset: CC BY 4.0.
+
+## More from the maintainer
+
+- [react-native-bg-timer-plus](https://github.com/farisbasha/react-native-bg-timer-plus): maintained drop-in
+  replacement for `react-native-background-timer` (same API, New + Old Architecture, native cancel, drift-free
+  intervals).
+- [@howincodes/expo-dynamic-app-icon](https://github.com/farisbasha/expo-dynamic-app-icon): change the app icon
+  at runtime in Expo apps (config plugin for iOS and Android).
