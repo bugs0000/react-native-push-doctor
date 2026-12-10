@@ -1378,6 +1378,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Tests
+
+- Every `SRC` entry in `src/sources.ts` is checked for a non-empty `api`, an `https:` URL on an allowed docs
+  host and a valid `kind` (#13).
+
 ## [0.1.0] - 2026-12-08
 
 First public release.
