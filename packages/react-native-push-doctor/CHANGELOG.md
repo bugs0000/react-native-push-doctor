@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Tests
 
+- GitHub Actions annotation formatting is covered for severity levels, escaping, locations, attribution, fix hints
+  and suppressed findings (#17).
 - Every `SRC` entry in `src/sources.ts` is checked for a non-empty `api`, an `https:` URL on an allowed docs
   host and a valid `kind` (#13).
 
